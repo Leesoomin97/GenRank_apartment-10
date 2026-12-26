@@ -1,0 +1,40 @@
+# Apartment 10 dependencies and build output
+/apartment-10/node_modules/
+/apartment-10/.next/
+/apartment-10/out/
+/apartment-10/build/
+
+# Environment files; keep the example template tracked
+/apartment-10/.env*
+!/apartment-10/.env.example
+
+# Logs and temporary/cache files
+*.log
+/logs/
+/.npm-cache*/
+/.create-next-app*/
+/tmp/
+/temp/
+
+# TypeScript and framework caches
+*.tsbuildinfo
+/apartment-10/next-env.d.ts
+
+# Vercel local configuration
+/apartment-10/.vercel/
+
+# Test coverage output
+/apartment-10/coverage/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Root environment files
+/.env
+/.env.*
+!/.env.example
+
+# Private reference material
+/references/
