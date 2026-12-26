@@ -11,6 +11,7 @@ import {
   type SavedRecommendation,
 } from "@/lib/shared/collection";
 import type { Recommendation, RoomItem } from "@/lib/shared/types";
+import { CollectionPanel } from "./CollectionPanel";
 import { Hotspot } from "./Hotspot";
 import { RecommendationHud } from "./RecommendationHud";
 import styles from "./RoomPrototype.module.css";
@@ -22,6 +23,7 @@ export function RoomPrototype() {
   const [selectedItem, setSelectedItem] = useState<RoomItem | null>(null);
   const [discoveredIds, setDiscoveredIds] = useState<string[]>([]);
   const [savedRecommendations, setSavedRecommendations] = useState<SavedRecommendation[]>([]);
+  const [collectionOpen, setCollectionOpen] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -51,6 +53,19 @@ export function RoomPrototype() {
     };
   }, [selectedItem]);
 
+  useEffect(() => {
+    if (!collectionOpen) return;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setCollectionOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [collectionOpen]);
+
   const handleSelectItem = (item: RoomItem) => {
     setDiscoveredIds((current) => (current.includes(item.id) ? current : [...current, item.id]));
     setCharacterVisible(true);
@@ -75,6 +90,19 @@ export function RoomPrototype() {
     setStorageMessage(writeSavedRecommendations(next) ? "보관함에 반영했어." : "브라우저 저장소를 사용할 수 없어. 잠시만 기억해 줘.");
   };
 
+  const handleDeleteSaved = (recommendationId: string) => {
+    const next = savedRecommendations.filter((item) => item.id !== recommendationId);
+    setSavedRecommendations(next);
+    writeSavedRecommendations(next);
+  };
+
+  const handleReviewSaved = (itemId: string) => {
+    const item = room06.items.find((roomItem) => roomItem.id === itemId);
+    if (!item) return;
+    setCollectionOpen(false);
+    handleSelectItem(item);
+  };
+
   const selectedFixture = selectedItem ? getRecommendationFixture(selectedItem.id) : undefined;
 
   return (
@@ -87,7 +115,15 @@ export function RoomPrototype() {
         <div className={styles.headerStatus} aria-live="polite">
           <span className={styles.liveDot} />
           <span>6F LOCAL PROTOTYPE</span>
-          <span className={styles.collectionCount}>보관함 {savedRecommendations.length}</span>
+          <button
+            className={styles.collectionButton}
+            type="button"
+            onClick={() => setCollectionOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={collectionOpen}
+          >
+            보관함 <span className={styles.collectionCount}>{savedRecommendations.length}</span>
+          </button>
         </div>
       </header>
 
@@ -137,6 +173,14 @@ export function RoomPrototype() {
           closeButtonRef={closeButtonRef}
           onClose={handleCloseHud}
           onToggleSave={handleToggleSave}
+        />
+      )}
+      {collectionOpen && (
+        <CollectionPanel
+          items={savedRecommendations}
+          onClose={() => setCollectionOpen(false)}
+          onReview={handleReviewSaved}
+          onDelete={handleDeleteSaved}
         />
       )}
     </main>

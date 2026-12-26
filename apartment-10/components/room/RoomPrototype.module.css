@@ -45,6 +45,8 @@
 }
 
 .liveDot { width: 7px; height: 7px; border-radius: 50%; background: #7ec7a4; box-shadow: 0 0 10px #7ec7a4; }
+.collectionButton { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; color: #f6e8c5; background: transparent; cursor: pointer; font: inherit; font-size: inherit; letter-spacing: inherit; }
+.collectionButton:hover, .collectionButton:focus-visible { color: #e6b967; outline: 1px solid #e6b967; outline-offset: 5px; }
 .collectionCount { padding: 7px 10px; border: 1px solid #334c54; color: #f6e8c5; }
 
 .roomShell {
@@ -139,6 +141,20 @@
 .rankSaved .saveButton { color: #9dd2a7; border-color: #709f83; }
 .hudFooter { margin-top: 16px; color: #84999c; font-size: 0.68rem; }
 .hudFooter a { color: #e6b967; text-decoration: underline; }
+.collectionHud { max-width: 820px; }
+.collectionSide { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 26px 10px; color: #e6b967; background: #101a22; border-right: 1px solid #3b555b; font-size: 0.65rem; letter-spacing: 0.12em; }
+.collectionIcon { display: grid; place-items: center; width: 58px; height: 58px; color: #17232b; background: #e6b967; box-shadow: 4px 4px 0 #071018; font-size: 1.7rem; }
+.collectionIntro { margin: 16px 0; color: #a8b9b6; font-size: 0.78rem; line-height: 1.5; }
+.emptyCollection { display: grid; gap: 8px; padding: 34px 20px; border: 1px dashed #587176; color: #a8b9b6; text-align: center; }
+.emptyCollection strong { color: #f6e8c5; }
+.collectionList { display: grid; gap: 8px; max-height: 420px; overflow: auto; }
+.collectionItem { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 11px; border: 1px solid #3c5960; background: #20323a; }
+.collectionInfo { min-width: 0; display: grid; gap: 4px; }
+.collectionInfo strong { overflow: hidden; color: #f6e8c5; text-overflow: ellipsis; white-space: nowrap; }
+.collectionInfo span, .collectionInfo small { color: #9eb2b1; font-size: 0.68rem; }
+.collectionActions { display: flex; gap: 6px; }
+.deleteButton { min-height: 34px; padding: 0 9px; border: 1px solid #79555a; color: #dca3a0; background: transparent; cursor: pointer; font: inherit; font-size: 0.72rem; }
+.deleteButton:hover, .deleteButton:focus-visible { border-color: #ef9a90; color: #ef9a90; }
 
 @keyframes pulse { 0%, 100% { transform: scale(0.9); opacity: 0.12; } 50% { transform: scale(1.12); opacity: 0.25; } }
 @keyframes blink { 50% { opacity: 0; } }
@@ -170,6 +186,8 @@
   .rankInfo span { font-size: 0.58rem; }
   .saveButton { min-height: 32px; font-size: 0.62rem; }
   .hudFooter { align-items: flex-start; flex-direction: column; }
+  .collectionItem { grid-template-columns: 20px minmax(0, 1fr); }
+  .collectionActions { grid-column: 2; }
 }
 
 @media (prefers-reduced-motion: reduce) {
