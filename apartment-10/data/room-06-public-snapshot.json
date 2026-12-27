@@ -1,0 +1,4068 @@
+[
+  {
+    "itemId": "check-shirt",
+    "question": "20대 남자 캐주얼 브랜드 추천해 줘",
+    "questionSlug": "fashion-casual-best-general",
+    "sourceLabel": "GenRank API 원본 응답 · 6층 자체 집계 (공식 종합 순위 아님)",
+    "measuredAt": "2026-12-27",
+    "periodStart": "2026-12-06",
+    "periodEnd": "2026-12-27",
+    "region": "ko / national",
+    "detailUrl": "https://www.genrank.com/ko-kr/q/fashion-casual-best-general",
+    "validResponseCount": 6,
+    "weeklyRecommendations": [
+      {
+        "id": "f27b24f0-80a4-42b9-90b9-96e2023144f9",
+        "name": "무신사 스탠다드",
+        "mentionCount": 6
+      },
+      {
+        "id": "47b65312-286a-45b9-9923-3ffcb93e0934",
+        "name": "유니클로",
+        "mentionCount": 5
+      },
+      {
+        "id": "1d915332-0df4-42cd-8044-ac18dbe56ca5",
+        "name": "디스이즈네버댓",
+        "mentionCount": 5
+      }
+    ],
+    "aiServiceResults": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "시마무라",
+            "rank": 1
+          },
+          {
+            "name": "글로벌워크",
+            "rank": 2
+          },
+          {
+            "name": "Adastria",
+            "rank": 3
+          },
+          {
+            "name": "유니클로",
+            "rank": 4
+          },
+          {
+            "name": "무신사 스탠다드",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "드로우핏",
+            "rank": 1
+          },
+          {
+            "name": "쿠어",
+            "rank": 2
+          },
+          {
+            "name": "유니클로",
+            "rank": 3
+          },
+          {
+            "name": "무신사 스탠다드",
+            "rank": 4
+          },
+          {
+            "name": "디스이즈네버댓",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "무신사 스탠다드",
+            "rank": 1
+          },
+          {
+            "name": "유니클로",
+            "rank": 2
+          },
+          {
+            "name": "인사일런스",
+            "rank": 3
+          },
+          {
+            "name": "쿠어",
+            "rank": 4
+          },
+          {
+            "name": "커버낫",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "name": "Google AI Overviews",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "무신사 스탠다드",
+            "rank": 1
+          },
+          {
+            "name": "쿠어",
+            "rank": 2
+          },
+          {
+            "name": "인사일런스",
+            "rank": 3
+          },
+          {
+            "name": "디스이즈네버댓",
+            "rank": 4
+          },
+          {
+            "name": "ESPIONAGE",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "name": "Naver AI Tab",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "무신사 스탠다드",
+            "rank": 1
+          },
+          {
+            "name": "커버낫",
+            "rank": 2
+          },
+          {
+            "name": "디스이즈네버댓",
+            "rank": 3
+          },
+          {
+            "name": "나이키",
+            "rank": 4
+          },
+          {
+            "name": "아디다스",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "name": "Naver AI Briefing",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "무신사 스탠다드",
+            "rank": 1
+          },
+          {
+            "name": "유니클로",
+            "rank": 2
+          },
+          {
+            "name": "커버낫",
+            "rank": 3
+          },
+          {
+            "name": "SPAO",
+            "rank": 4
+          },
+          {
+            "name": "디스이즈네버댓",
+            "rank": 5
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "title": "[2026] List of Popular Brands for Men in Their 20s (Thorough Explanation from Affordable to High-End Brands!)｜メンズファッションブランドナビ",
+        "url": "https://note.com/chibioji/n/n152c4666615f?hl=en",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "[2026] Summary of Popular Brands for Men in Their 30s [From Affordable to High-End, and Many More]｜メンズファッションブランドナビ",
+        "url": "https://note.com/chibioji/n/n93c0ec57bed7?hl=en",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=iHKvMBkLaiY",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "note.com",
+        "url": "https://note.com/chibioji/n/n152c4666615f?hl=ko",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=GCET2rQ2o5U",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "월간 랭킹 : 8월 판매 TOP 브랜드 | 무신사",
+        "url": "https://www.musinsa.com/content/1544171479741930124",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "[보도자료] 쿠팡, 2030 인기 브랜드 &#8216;커버낫&#8217; 입점…최대 30% 할인 기획전",
+        "url": "https://news.coupang.com/archives/42781/?print=pdf#page=1",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "패션산업을 보는 눈, 패션인사이트 <‘2세대 K캐주얼’ 감도와 팬덤으로 시장 재편>",
+        "url": "https://www.fi.co.kr/main/view.asp?idx=88506",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "남친룩은 뻔하다?! 요즘 여자들이 좋아하는 패션 브랜드 BEST 10",
+        "url": "https://www.youtube.com/watch?t=134&v=gwfmeGyyRFU",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "20대, 30대, 40대, 50대 남자옷 쇼핑몰 순위 Top3 추천",
+        "url": "https://m.blog.naver.com/kookkuuk/223811688211",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "나이대 별 진짜 잘 치는 브랜드 추천 ! ☑️20대] ▫️깔끔 미니멀 = 무탠다드 , 드로우핏 ▫️모던 ...",
+        "url": "https://www.instagram.com/reel/DaUtm4zzMIA/",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "가성비 남성 옷 브랜드 추천 Best 24 (컨템포러리, 분류별)",
+        "url": "https://luckysevens.tistory.com/657",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "요즘 남자들이 많이 입는 브랜드 27개를 모아봤습니다. 혹시 빠진 브랜드가 있다면 댓글로 달아주세요!",
+        "url": "https://www.instagram.com/p/DNS8iRjhrKk/",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "20대 초반 남자 브랜드 추천좀요",
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=mf&no=883780",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "10~20대를 위한 가성비 1티어 브랜드추천 & 가성비코디",
+        "url": "https://www.youtube.com/watch?t=50&v=8voFbgM2U24",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "2026 브랜드 총정리 ✅ 진짜 돈값하는 것만! (+디자인까지)",
+        "url": "https://www.youtube.com/watch?v=EgaUfM1lYZI",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "나이키 드라이 핏 파크 8 저지 긴팔 티셔츠 HV8232-010",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12936119185&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "아디다스 남성 뽀글이 후리스 져지 부클 트랙탑 플리스 양털 집업 자켓",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13856917725&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "언더아머 남성 콜드기어 레깅스 베이스레이어 타이즈 블랙 1366075-001",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6235978943&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "[국내 매장판] 리바이스 555 릴렉스 스트레이트 청바지 2color",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13608005029&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "[씬라이트] 스파오 후드 재킷 SPJPG4TC24",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12477373967&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "유니클로 남성 히트텍 하의 타이즈 바지 발열 내의 내복 보온",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11052127389&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "[N배송] 탑텐 남성 와이드 코듀로이 밴딩 팬츠_MSF4PP1005",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13751353180&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "폴로 랄프 로렌 남성 케이블 니트 코튼 스웨터(MNPOSWE16820218400)",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=5280023761&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "스톤아일랜드 패딩 크링클랩스 4100109 4100037 4100107 코듀라 경량 패딩",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12712101111&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "20대 남자 캐주얼 브랜드 추천해 줘 | GenRank.com",
+        "url": "https://www.genrank.com/ko-kr/q/fashion-casual-best-general",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "통장 요정도 감탄할 20대 남자 가성비 브랜드 TOP 5 (데일리룩 완벽 종결)",
+        "url": "https://blog.naver.com/qtt119_/224360654639",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "나이대별 옷 브랜드 추천 총정리 | 10대부터 60대 이상까지 남자·여자 코디 가이드",
+        "url": "https://blog.naver.com/77zone/224516037348",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "한국 남성 패션 브랜드 추천 | ASCLO",
+        "url": "https://asclo.com/asc/best-korean-mens-fashion-brand.html",
+        "modelName": "serpapi/naver-ai-overview"
+      }
+    ],
+    "aggregationNote": "기본 TOP 3은 GenRank의 최근 4주 cells_4w.cells를 entity_id별로 합산하고 0회는 제외했습니다. 동률은 브랜드명 가나다순, 그다음 entity_id 오름차순입니다. 이번 주 결과는 status=ok인 답변의 브랜드를 답변당 한 번만 세어 별도로 표시합니다. GenRank 공식 종합 순위가 아닙니다.",
+    "recommendations": [
+      {
+        "id": "genrank:fashion-casual-best-general:f27b24f0-80a4-42b9-90b9-96e2023144f9",
+        "rank": 1,
+        "name": "무신사 스탠다드",
+        "kind": "캐주얼 의류",
+        "note": "최근 4주 18회 언급 · 이번 주 6/6개 유효 답변 언급",
+        "mentionCount": 6,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 18,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 5,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 4,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": 1,
+            "mentioned": true
+          }
+        ],
+        "citations": [
+          {
+            "title": "[2026] List of Popular Brands for Men in Their 20s (Thorough Explanation from Affordable to High-End Brands!)｜メンズファッションブランドナビ",
+            "url": "https://note.com/chibioji/n/n152c4666615f?hl=en",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "[2026] Summary of Popular Brands for Men in Their 30s [From Affordable to High-End, and Many More]｜メンズファッションブランドナビ",
+            "url": "https://note.com/chibioji/n/n93c0ec57bed7?hl=en",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=iHKvMBkLaiY",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "note.com",
+            "url": "https://note.com/chibioji/n/n152c4666615f?hl=ko",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=GCET2rQ2o5U",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "월간 랭킹 : 8월 판매 TOP 브랜드 | 무신사",
+            "url": "https://www.musinsa.com/content/1544171479741930124",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "[보도자료] 쿠팡, 2030 인기 브랜드 &#8216;커버낫&#8217; 입점…최대 30% 할인 기획전",
+            "url": "https://news.coupang.com/archives/42781/?print=pdf#page=1",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "패션산업을 보는 눈, 패션인사이트 <‘2세대 K캐주얼’ 감도와 팬덤으로 시장 재편>",
+            "url": "https://www.fi.co.kr/main/view.asp?idx=88506",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "남친룩은 뻔하다?! 요즘 여자들이 좋아하는 패션 브랜드 BEST 10",
+            "url": "https://www.youtube.com/watch?t=134&v=gwfmeGyyRFU",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "20대, 30대, 40대, 50대 남자옷 쇼핑몰 순위 Top3 추천",
+            "url": "https://m.blog.naver.com/kookkuuk/223811688211",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "나이대 별 진짜 잘 치는 브랜드 추천 ! ☑️20대] ▫️깔끔 미니멀 = 무탠다드 , 드로우핏 ▫️모던 ...",
+            "url": "https://www.instagram.com/reel/DaUtm4zzMIA/",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "가성비 남성 옷 브랜드 추천 Best 24 (컨템포러리, 분류별)",
+            "url": "https://luckysevens.tistory.com/657",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "요즘 남자들이 많이 입는 브랜드 27개를 모아봤습니다. 혹시 빠진 브랜드가 있다면 댓글로 달아주세요!",
+            "url": "https://www.instagram.com/p/DNS8iRjhrKk/",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "20대 초반 남자 브랜드 추천좀요",
+            "url": "https://gall.dcinside.com/mgallery/board/view/?id=mf&no=883780",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "10~20대를 위한 가성비 1티어 브랜드추천 & 가성비코디",
+            "url": "https://www.youtube.com/watch?t=50&v=8voFbgM2U24",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "2026 브랜드 총정리 ✅ 진짜 돈값하는 것만! (+디자인까지)",
+            "url": "https://www.youtube.com/watch?v=EgaUfM1lYZI",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "나이키 드라이 핏 파크 8 저지 긴팔 티셔츠 HV8232-010",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12936119185&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "아디다스 남성 뽀글이 후리스 져지 부클 트랙탑 플리스 양털 집업 자켓",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13856917725&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "언더아머 남성 콜드기어 레깅스 베이스레이어 타이즈 블랙 1366075-001",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6235978943&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[국내 매장판] 리바이스 555 릴렉스 스트레이트 청바지 2color",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13608005029&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[씬라이트] 스파오 후드 재킷 SPJPG4TC24",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12477373967&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "유니클로 남성 히트텍 하의 타이즈 바지 발열 내의 내복 보온",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11052127389&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[N배송] 탑텐 남성 와이드 코듀로이 밴딩 팬츠_MSF4PP1005",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13751353180&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "폴로 랄프 로렌 남성 케이블 니트 코튼 스웨터(MNPOSWE16820218400)",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=5280023761&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "스톤아일랜드 패딩 크링클랩스 4100109 4100037 4100107 코듀라 경량 패딩",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12712101111&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "20대 남자 캐주얼 브랜드 추천해 줘 | GenRank.com",
+            "url": "https://www.genrank.com/ko-kr/q/fashion-casual-best-general",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "통장 요정도 감탄할 20대 남자 가성비 브랜드 TOP 5 (데일리룩 완벽 종결)",
+            "url": "https://blog.naver.com/qtt119_/224360654639",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "나이대별 옷 브랜드 추천 총정리 | 10대부터 60대 이상까지 남자·여자 코디 가이드",
+            "url": "https://blog.naver.com/77zone/224516037348",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "한국 남성 패션 브랜드 추천 | ASCLO",
+            "url": "https://asclo.com/asc/best-korean-mens-fashion-brand.html",
+            "modelName": "Naver AI Briefing"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C",
+          "title": "무신사 스탠다드 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      },
+      {
+        "id": "genrank:fashion-casual-best-general:47b65312-286a-45b9-9923-3ffcb93e0934",
+        "rank": 2,
+        "name": "유니클로",
+        "kind": "캐주얼 의류",
+        "note": "최근 4주 14회 언급 · 이번 주 5/6개 유효 답변 언급",
+        "mentionCount": 5,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 14,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 4,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 3,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 14,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": 2,
+            "mentioned": true
+          }
+        ],
+        "citations": [
+          {
+            "title": "[2026] List of Popular Brands for Men in Their 20s (Thorough Explanation from Affordable to High-End Brands!)｜メンズファッションブランドナビ",
+            "url": "https://note.com/chibioji/n/n152c4666615f?hl=en",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "[2026] Summary of Popular Brands for Men in Their 30s [From Affordable to High-End, and Many More]｜メンズファッションブランドナビ",
+            "url": "https://note.com/chibioji/n/n93c0ec57bed7?hl=en",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=iHKvMBkLaiY",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "note.com",
+            "url": "https://note.com/chibioji/n/n152c4666615f?hl=ko",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=GCET2rQ2o5U",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "월간 랭킹 : 8월 판매 TOP 브랜드 | 무신사",
+            "url": "https://www.musinsa.com/content/1544171479741930124",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "[보도자료] 쿠팡, 2030 인기 브랜드 &#8216;커버낫&#8217; 입점…최대 30% 할인 기획전",
+            "url": "https://news.coupang.com/archives/42781/?print=pdf#page=1",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "패션산업을 보는 눈, 패션인사이트 <‘2세대 K캐주얼’ 감도와 팬덤으로 시장 재편>",
+            "url": "https://www.fi.co.kr/main/view.asp?idx=88506",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "나이키 드라이 핏 파크 8 저지 긴팔 티셔츠 HV8232-010",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12936119185&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "아디다스 남성 뽀글이 후리스 져지 부클 트랙탑 플리스 양털 집업 자켓",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13856917725&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "언더아머 남성 콜드기어 레깅스 베이스레이어 타이즈 블랙 1366075-001",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6235978943&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[국내 매장판] 리바이스 555 릴렉스 스트레이트 청바지 2color",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13608005029&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[씬라이트] 스파오 후드 재킷 SPJPG4TC24",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12477373967&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "유니클로 남성 히트텍 하의 타이즈 바지 발열 내의 내복 보온",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11052127389&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[N배송] 탑텐 남성 와이드 코듀로이 밴딩 팬츠_MSF4PP1005",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13751353180&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "폴로 랄프 로렌 남성 케이블 니트 코튼 스웨터(MNPOSWE16820218400)",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=5280023761&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "스톤아일랜드 패딩 크링클랩스 4100109 4100037 4100107 코듀라 경량 패딩",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12712101111&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "20대 남자 캐주얼 브랜드 추천해 줘 | GenRank.com",
+            "url": "https://www.genrank.com/ko-kr/q/fashion-casual-best-general",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "통장 요정도 감탄할 20대 남자 가성비 브랜드 TOP 5 (데일리룩 완벽 종결)",
+            "url": "https://blog.naver.com/qtt119_/224360654639",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "나이대별 옷 브랜드 추천 총정리 | 10대부터 60대 이상까지 남자·여자 코디 가이드",
+            "url": "https://blog.naver.com/77zone/224516037348",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "한국 남성 패션 브랜드 추천 | ASCLO",
+            "url": "https://asclo.com/asc/best-korean-mens-fashion-brand.html",
+            "modelName": "Naver AI Briefing"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EC%9C%A0%EB%8B%88%ED%81%B4%EB%A1%9C",
+          "title": "유니클로 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      },
+      {
+        "id": "genrank:fashion-casual-best-general:f98cc992-2c95-47c4-9bf7-0925fe51eab7",
+        "rank": 3,
+        "name": "커버낫",
+        "kind": "캐주얼 의류",
+        "note": "최근 4주 13회 언급 · 이번 주 4/6개 유효 답변 언급",
+        "mentionCount": 4,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 13,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 8,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 5,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": 3,
+            "mentioned": true
+          }
+        ],
+        "citations": [
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=iHKvMBkLaiY",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "note.com",
+            "url": "https://note.com/chibioji/n/n152c4666615f?hl=ko",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=GCET2rQ2o5U",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "월간 랭킹 : 8월 판매 TOP 브랜드 | 무신사",
+            "url": "https://www.musinsa.com/content/1544171479741930124",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "[보도자료] 쿠팡, 2030 인기 브랜드 &#8216;커버낫&#8217; 입점…최대 30% 할인 기획전",
+            "url": "https://news.coupang.com/archives/42781/?print=pdf#page=1",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "패션산업을 보는 눈, 패션인사이트 <‘2세대 K캐주얼’ 감도와 팬덤으로 시장 재편>",
+            "url": "https://www.fi.co.kr/main/view.asp?idx=88506",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "나이키 드라이 핏 파크 8 저지 긴팔 티셔츠 HV8232-010",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12936119185&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "아디다스 남성 뽀글이 후리스 져지 부클 트랙탑 플리스 양털 집업 자켓",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13856917725&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "언더아머 남성 콜드기어 레깅스 베이스레이어 타이즈 블랙 1366075-001",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6235978943&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[국내 매장판] 리바이스 555 릴렉스 스트레이트 청바지 2color",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13608005029&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[씬라이트] 스파오 후드 재킷 SPJPG4TC24",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12477373967&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "유니클로 남성 히트텍 하의 타이즈 바지 발열 내의 내복 보온",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11052127389&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[N배송] 탑텐 남성 와이드 코듀로이 밴딩 팬츠_MSF4PP1005",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13751353180&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "폴로 랄프 로렌 남성 케이블 니트 코튼 스웨터(MNPOSWE16820218400)",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=5280023761&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "스톤아일랜드 패딩 크링클랩스 4100109 4100037 4100107 코듀라 경량 패딩",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12712101111&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "20대 남자 캐주얼 브랜드 추천해 줘 | GenRank.com",
+            "url": "https://www.genrank.com/ko-kr/q/fashion-casual-best-general",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "통장 요정도 감탄할 20대 남자 가성비 브랜드 TOP 5 (데일리룩 완벽 종결)",
+            "url": "https://blog.naver.com/qtt119_/224360654639",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "나이대별 옷 브랜드 추천 총정리 | 10대부터 60대 이상까지 남자·여자 코디 가이드",
+            "url": "https://blog.naver.com/77zone/224516037348",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "한국 남성 패션 브랜드 추천 | ASCLO",
+            "url": "https://asclo.com/asc/best-korean-mens-fashion-brand.html",
+            "modelName": "Naver AI Briefing"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://news.coupang.com/archives/42781/?print=pdf#page=1",
+          "title": "[보도자료] 쿠팡, 2030 인기 브랜드 &#8216;커버낫&#8217; 입점…최대 30% 할인 기획전",
+          "type": "press_release",
+          "matchLevel": "medium",
+          "reason": "브랜드명이 제목에 있고 같은 질문 분야의 브랜드 안내 자료입니다. 본문은 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      }
+    ]
+  },
+  {
+    "itemId": "hair-wax",
+    "question": "남자 헤어 왁스 추천해 줘",
+    "questionSlug": "beauty-haircare-best-hair-styling",
+    "sourceLabel": "GenRank API 원본 응답 · 6층 자체 집계 (공식 종합 순위 아님)",
+    "measuredAt": "2026-12-27",
+    "periodStart": "2026-12-06",
+    "periodEnd": "2026-12-27",
+    "region": "ko / national",
+    "detailUrl": "https://www.genrank.com/ko-kr/q/beauty-haircare-best-hair-styling",
+    "validResponseCount": 6,
+    "weeklyRecommendations": [
+      {
+        "id": "e1e525ba-4089-4f7a-888c-f50029b60a39",
+        "name": "다슈 포맨 오리지널 슈퍼 매트 헤어왁스",
+        "mentionCount": 2
+      },
+      {
+        "id": "31a0bc53-2cdd-4b56-8b51-1dca81c0f645",
+        "name": "다슈 플레이 3D 익스트림 홀딩 튜브 헤어왁스",
+        "mentionCount": 2
+      },
+      {
+        "id": "4e4d58dd-25f5-49ea-89c6-74218c4ec9f9",
+        "name": "스웨거 헤어 스터너 왁스 크림&소프트",
+        "mentionCount": 2
+      }
+    ],
+    "aiServiceResults": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "다슈 포맨 오리지널 슈퍼 매트 헤어왁스",
+            "rank": 1
+          },
+          {
+            "name": "다슈 플레이 3D 익스트림 홀딩 튜브 헤어왁스",
+            "rank": 2
+          },
+          {
+            "name": "두잉왓 볼륨 스타일링 매트 왁스",
+            "rank": 3
+          },
+          {
+            "name": "다슈 매트 왁스",
+            "rank": 4
+          },
+          {
+            "name": "갸스비 무빙러버 쿨웨트 헤어왁스",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "다슈 포맨 오리지널 슈퍼 매트 헤어왁스",
+            "rank": 2
+          },
+          {
+            "name": "갸스비 무빙러버 스파이키 에지",
+            "rank": 3
+          },
+          {
+            "name": "스웨거 헤어 스터너 왁스 크림&소프트",
+            "rank": 4
+          },
+          {
+            "name": "다슈 플레이 3D 익스트림 홀딩 튜브 헤어왁스",
+            "rank": 5
+          },
+          {
+            "name": "루젤 블루 워터솔루블 하드 포마드",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "스웨거 헤어 스터너 왁스 매트&하드",
+            "rank": 1
+          },
+          {
+            "name": "갸스비 무빙러버 그란지 매트",
+            "rank": 2
+          },
+          {
+            "name": "다슈 포맨 울트라 홀딩 파워 튜브 왁스",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "name": "Google AI Overviews",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "포뷰트 하드 홀딩 매트 왁스",
+            "rank": 1
+          },
+          {
+            "name": "박준뷰티랩 익스트림 매트 하드 살롱 헤어왁스",
+            "rank": 2
+          },
+          {
+            "name": "엘라스틴 맨인매트 하드 왁스",
+            "rank": 3
+          },
+          {
+            "name": "스웨거 헤어 스터너 왁스 크림&소프트",
+            "rank": 4
+          },
+          {
+            "name": "넘버쓰리 듀서왁스2 소프트",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "name": "Naver AI Tab",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "갸스비 무빙러버 울트라하드",
+            "rank": 1
+          },
+          {
+            "name": "어퍼컷 디럭스 포마드",
+            "rank": 2
+          },
+          {
+            "name": "갸스비 무빙러버 그란지 매트",
+            "rank": 3
+          },
+          {
+            "name": "포뷰트 웨이브 부스트 컬크림",
+            "rank": 4
+          },
+          {
+            "name": "도어스 비치오렌지 하드밤",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "name": "Naver AI Briefing",
+        "status": "ok",
+        "recommendations": []
+      }
+    ],
+    "citations": [
+      {
+        "title": "비 오고 습한 날에도 절대 안 무너지는 남자 헤어 왁스 추천 4",
+        "url": "https://www.esquirekorea.co.kr/article/1906229",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "남성 헤어 왁스 추천 비교 TOP 5 (다슈, 에펙션, 미쟝센, 청담남자, 슈돌츠)",
+        "url": "https://sensechoi.com/post/%EB%82%A8%EC%84%B1-%ED%97%A4%EC%96%B4-%EC%99%81%EC%8A%A4-%EC%B6%94%EC%B2%9C",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "스타일별로 골라 쓰는 남자 헤어 스타일링 아이템 5",
+        "url": "https://www.eyesmag.com/posts/164569/mens-hair-styling-products-5",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "2026 남자 헤어스타일링 하는 법 초보자 입문 가이드 > 자유게시판",
+        "url": "https://manking.kr/free/182",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "cjonstyle.com",
+        "url": "https://display.cjonstyle.com/nfront/content/pick/%ED%97%A4%EC%96%B4%EC%8A%A4%ED%83%80%EC%9D%BC%EB%A7%81-%EC%99%81%EC%8A%A4-%EC%B6%94%EC%B2%9C/index.html",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=5BouTKMTS3o",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "glowpick.com",
+        "url": "https://www.glowpick.com/categories/100?genders=6&ids=300&monthTerm=24",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "hwahae.co.kr",
+        "url": "https://www.hwahae.co.kr/rankings?english_name=category&theme_id=4496",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=Fgsu6J2aP2w",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=PVQ2GPtGNR8",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=u6a5B0LZqrY",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=pMMHJT3pXRQ",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "SWAGGER | Clean Beauty Brand SWAGGER",
+        "url": "https://www.swagger.kr/manual_hair.html",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "[갸스비] 무빙러버 왁스 80g 3종(택1) - 마켓컬리",
+        "url": "https://www.kurly.com/goods/5077695",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "다슈 포맨 울트라 홀딩 파워 튜브 왁스 120ml",
+        "url": "https://www.hairwax.co.kr/product/detail.html?cate_no=1117&display_group=1&product_no=5672",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "[1+1] 갸스비 무빙러버 울트라하드 헤어왁스 80g 남자 초강력 짧은머리",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9360883443&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "[N배송]어퍼컷 디럭스 포마드 수성포마드 바버샵 남자 헤어스타일링 100g",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=4187598475&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "[1+1] 갸스비 무빙러버 그란지매트 헤어왁스 80g 남자 무광 매트왁스",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9360898182&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "포뷰트 웨이브 부스트 남자 헤어 컬크림 150ml",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9316889922&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "[BEST 내츄럴 스타일링 제품] 도어스 비치오렌지 하드밤 80g 포마드 남성 헤어왁스",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9159915414&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "다슈 포 맨 오리지널 슈퍼 매트 왁스",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=250914147&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "갸스비 무빙러버 와일드쉐이크 헤어왁스 80g 2개 남자 포마드 가르마",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9360903258&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "제이숲 스타일제이 자연스러운 포맨 올인원 그루밍 소프트 왁스 포마드 150ml",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6804677802&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "남자 왁스 추천 남자 헤어 왁스 포마드 바르는법 바버 501 클래식 포마드 내돈내산 사용 후기",
+        "url": "https://blog.naver.com/berronica1000/224526895574",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "헤어왁스 헤어왁스의 모든것 (2026 개정판)",
+        "url": "https://blog.naver.com/zoke007/224526855675",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "남자 숏컷 스타일링, 어떤 제품을 사용해야 할까? 왁스부터 포마드까지!",
+        "url": "https://blog.naver.com/jaalbaba0113/224521696048",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "남자 왁스 추천 TOP 9 인기 남자 머리 왁스 모음",
+        "url": "https://lifeblog.co.kr/29558/%EC%B5%9C%EA%B3%A0-%EC%9D%B8%EA%B8%B0%EC%9E%88%EB%8A%94-%EB%82%A8%EC%9E%90-%EB%A8%B8%EB%A6%AC-%EC%99%81%EC%8A%A4-%EC%B6%94%EC%B2%9C-top-9/",
+        "modelName": "serpapi/naver-ai-overview"
+      }
+    ],
+    "aggregationNote": "기본 TOP 3은 GenRank의 최근 4주 cells_4w.cells를 entity_id별로 합산하고 0회는 제외했습니다. 동률은 브랜드명 가나다순, 그다음 entity_id 오름차순입니다. 이번 주 결과는 status=ok인 답변의 브랜드를 답변당 한 번만 세어 별도로 표시합니다. GenRank 공식 종합 순위가 아닙니다.",
+    "recommendations": [
+      {
+        "id": "genrank:beauty-haircare-best-hair-styling:e1e525ba-4089-4f7a-888c-f50029b60a39",
+        "rank": 1,
+        "name": "다슈 포맨 오리지널 슈퍼 매트 헤어왁스",
+        "kind": "헤어 스타일링",
+        "note": "최근 4주 13회 언급 · 이번 주 2/6개 유효 답변 언급",
+        "mentionCount": 2,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 13,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "비 오고 습한 날에도 절대 안 무너지는 남자 헤어 왁스 추천 4",
+            "url": "https://www.esquirekorea.co.kr/article/1906229",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "남성 헤어 왁스 추천 비교 TOP 5 (다슈, 에펙션, 미쟝센, 청담남자, 슈돌츠)",
+            "url": "https://sensechoi.com/post/%EB%82%A8%EC%84%B1-%ED%97%A4%EC%96%B4-%EC%99%81%EC%8A%A4-%EC%B6%94%EC%B2%9C",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "스타일별로 골라 쓰는 남자 헤어 스타일링 아이템 5",
+            "url": "https://www.eyesmag.com/posts/164569/mens-hair-styling-products-5",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 남자 헤어스타일링 하는 법 초보자 입문 가이드 > 자유게시판",
+            "url": "https://manking.kr/free/182",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "cjonstyle.com",
+            "url": "https://display.cjonstyle.com/nfront/content/pick/%ED%97%A4%EC%96%B4%EC%8A%A4%ED%83%80%EC%9D%BC%EB%A7%81-%EC%99%81%EC%8A%A4-%EC%B6%94%EC%B2%9C/index.html",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=5BouTKMTS3o",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "glowpick.com",
+            "url": "https://www.glowpick.com/categories/100?genders=6&ids=300&monthTerm=24",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "hwahae.co.kr",
+            "url": "https://www.hwahae.co.kr/rankings?english_name=category&theme_id=4496",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=Fgsu6J2aP2w",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=PVQ2GPtGNR8",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=u6a5B0LZqrY",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=pMMHJT3pXRQ",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=250914147&tr=aitab",
+          "title": "다슈 포 맨 오리지널 슈퍼 매트 왁스",
+          "type": "shopping",
+          "matchLevel": "medium",
+          "reason": "일반명사 표기 차이를 제외한 브랜드·세부 모델명이 일치합니다. 본문·도착지는 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      },
+      {
+        "id": "genrank:beauty-haircare-best-hair-styling:e9d54f5d-294c-417e-a743-92bd006c2b8c",
+        "rank": 2,
+        "name": "갸스비 무빙러버 그란지 매트",
+        "kind": "헤어 스타일링",
+        "note": "최근 4주 7회 언급 · 이번 주 2/6개 유효 답변 언급",
+        "mentionCount": 2,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 7,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 3,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "SWAGGER | Clean Beauty Brand SWAGGER",
+            "url": "https://www.swagger.kr/manual_hair.html",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "[갸스비] 무빙러버 왁스 80g 3종(택1) - 마켓컬리",
+            "url": "https://www.kurly.com/goods/5077695",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "다슈 포맨 울트라 홀딩 파워 튜브 왁스 120ml",
+            "url": "https://www.hairwax.co.kr/product/detail.html?cate_no=1117&display_group=1&product_no=5672",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "[1+1] 갸스비 무빙러버 울트라하드 헤어왁스 80g 남자 초강력 짧은머리",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9360883443&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[N배송]어퍼컷 디럭스 포마드 수성포마드 바버샵 남자 헤어스타일링 100g",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=4187598475&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[1+1] 갸스비 무빙러버 그란지매트 헤어왁스 80g 남자 무광 매트왁스",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9360898182&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "포뷰트 웨이브 부스트 남자 헤어 컬크림 150ml",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9316889922&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "[BEST 내츄럴 스타일링 제품] 도어스 비치오렌지 하드밤 80g 포마드 남성 헤어왁스",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9159915414&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "다슈 포 맨 오리지널 슈퍼 매트 왁스",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=250914147&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "갸스비 무빙러버 와일드쉐이크 헤어왁스 80g 2개 남자 포마드 가르마",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9360903258&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "제이숲 스타일제이 자연스러운 포맨 올인원 그루밍 소프트 왁스 포마드 150ml",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6804677802&tr=aitab",
+            "modelName": "Naver AI Tab"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9360898182&tr=aitab",
+          "title": "[1+1] 갸스비 무빙러버 그란지매트 헤어왁스 80g 남자 무광 매트왁스",
+          "type": "shopping",
+          "matchLevel": "strong",
+          "reason": "제목에 브랜드와 세부 모델명이 일치합니다. 본문·도착지는 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      },
+      {
+        "id": "genrank:beauty-haircare-best-hair-styling:31a0bc53-2cdd-4b56-8b51-1dca81c0f645",
+        "rank": 3,
+        "name": "다슈 플레이 3D 익스트림 홀딩 튜브 헤어왁스",
+        "kind": "헤어 스타일링",
+        "note": "최근 4주 7회 언급 · 이번 주 2/6개 유효 답변 언급",
+        "mentionCount": 2,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 7,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 5,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "비 오고 습한 날에도 절대 안 무너지는 남자 헤어 왁스 추천 4",
+            "url": "https://www.esquirekorea.co.kr/article/1906229",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "남성 헤어 왁스 추천 비교 TOP 5 (다슈, 에펙션, 미쟝센, 청담남자, 슈돌츠)",
+            "url": "https://sensechoi.com/post/%EB%82%A8%EC%84%B1-%ED%97%A4%EC%96%B4-%EC%99%81%EC%8A%A4-%EC%B6%94%EC%B2%9C",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "스타일별로 골라 쓰는 남자 헤어 스타일링 아이템 5",
+            "url": "https://www.eyesmag.com/posts/164569/mens-hair-styling-products-5",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 남자 헤어스타일링 하는 법 초보자 입문 가이드 > 자유게시판",
+            "url": "https://manking.kr/free/182",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "cjonstyle.com",
+            "url": "https://display.cjonstyle.com/nfront/content/pick/%ED%97%A4%EC%96%B4%EC%8A%A4%ED%83%80%EC%9D%BC%EB%A7%81-%EC%99%81%EC%8A%A4-%EC%B6%94%EC%B2%9C/index.html",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=5BouTKMTS3o",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "glowpick.com",
+            "url": "https://www.glowpick.com/categories/100?genders=6&ids=300&monthTerm=24",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "hwahae.co.kr",
+            "url": "https://www.hwahae.co.kr/rankings?english_name=category&theme_id=4496",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=Fgsu6J2aP2w",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=PVQ2GPtGNR8",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=u6a5B0LZqrY",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=pMMHJT3pXRQ",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EB%8B%A4%EC%8A%88%20%ED%94%8C%EB%A0%88%EC%9D%B4%203D%20%EC%9D%B5%EC%8A%A4%ED%8A%B8%EB%A6%BC%20%ED%99%80%EB%94%A9%20%ED%8A%9C%EB%B8%8C%20%ED%97%A4%EC%96%B4%EC%99%81%EC%8A%A4",
+          "title": "다슈 플레이 3D 익스트림 홀딩 튜브 헤어왁스 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      }
+    ]
+  },
+  {
+    "itemId": "keyboard",
+    "question": "기계식 키보드 입문용 추천해 줘",
+    "questionSlug": "electronics-peripherals-best-general-2",
+    "sourceLabel": "GenRank API 원본 응답 · 6층 자체 집계 (공식 종합 순위 아님)",
+    "measuredAt": "2026-12-27",
+    "periodStart": "2026-12-06",
+    "periodEnd": "2026-12-27",
+    "region": "ko / national",
+    "detailUrl": "https://www.genrank.com/ko-kr/q/electronics-peripherals-best-general-2",
+    "validResponseCount": 6,
+    "weeklyRecommendations": [
+      {
+        "id": "2c837f50-e7ad-4005-80e3-bc5e4f3d955e",
+        "name": "에이투 AG0302",
+        "mentionCount": 2
+      },
+      {
+        "id": "9715c3c1-8709-4c05-9fc8-e8a7b330a3e5",
+        "name": "AULA F87 Pro keyboard",
+        "mentionCount": 2
+      },
+      {
+        "id": "1024aba8-404a-4dce-8133-2db620a907d5",
+        "name": "앱코 K560",
+        "mentionCount": 1
+      }
+    ],
+    "aiServiceResults": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "앱코 K560",
+            "rank": 1
+          },
+          {
+            "name": "앱코 HACKER K660",
+            "rank": 2
+          },
+          {
+            "name": "앱코 축교환 레인보우 무빙 LED 기계식 키보드",
+            "rank": 3
+          },
+          {
+            "name": "조이트론 게이밍 기계식 키보드",
+            "rank": 4
+          },
+          {
+            "name": "한성컴퓨터 GK 시리즈",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "AULA F87 Pro keyboard",
+            "rank": 1
+          },
+          {
+            "name": "AULA F99",
+            "rank": 2
+          },
+          {
+            "name": "AULA F108",
+            "rank": 3
+          },
+          {
+            "name": "레이니75",
+            "rank": 8
+          }
+        ]
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "SPM PL87W (몽돌)",
+            "rank": 1
+          },
+          {
+            "name": "키크론 V1 Ultra",
+            "rank": 2
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "name": "Google AI Overviews",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "한성컴퓨터 GK798 PRO",
+            "rank": 1
+          },
+          {
+            "name": "앱코 AK108",
+            "rank": 2
+          },
+          {
+            "name": "앱코 ACH105 오피스워커",
+            "rank": 3
+          },
+          {
+            "name": "에이투 AG0301",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "name": "Naver AI Tab",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "한성컴퓨터 GK204 RAINBOW",
+            "rank": 1
+          },
+          {
+            "name": "AULA S2022",
+            "rank": 2
+          },
+          {
+            "name": "노달스튜디오 M87 Pro",
+            "rank": 3
+          },
+          {
+            "name": "에이투 AG0302",
+            "rank": 4
+          },
+          {
+            "name": "앱코 AF108PRO",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "name": "Naver AI Briefing",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "COX CK87",
+            "rank": 1
+          },
+          {
+            "name": "콕스 (COX) CK420",
+            "rank": 2
+          },
+          {
+            "name": "AULA F87 Pro keyboard",
+            "rank": 3
+          },
+          {
+            "name": "AULA F108 Pro",
+            "rank": 4
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "title": "2026년 게이밍 키보드 고르는법&추천｜무선 기계식 매크로 비교 순위 디시 - TILNOTE",
+        "url": "https://tilnote.io/en/pages/6b0e7881e964421aa77399ff",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "2026 기계식 키보드 입문 추천 갈축 적축 가성비 비교 - TILNOTE",
+        "url": "https://tilnote.io/en/pages/6a37c27a478fbed2736f1885",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "2026 가성비 기계식 키보드 추천 및 게이밍 입문 가이드",
+        "url": "https://news.jkn.co.kr/post/1159904",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "기계식 키보드 추천 (2026 순위) 독거미·조약돌·앱코 무선·가성비 비교",
+        "url": "https://choicemon.com/mechanical-keyboard-recommend/",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "2026 기계식 키보드 추천 가성비 게이밍 비교 가이드 : 테크/과학 : 재경일보",
+        "url": "https://news.jkn.co.kr/post/1106949",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "2026 가성비 기계식 키보드 추천 및 선택 가이드 : 테크/과학 : 재경일보",
+        "url": "https://news.jkn.co.kr/post/1070715",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=VUG4qwayUeE",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=ZCQMzLCF2Kc",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=4qP361nn33A",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "nosearch.com",
+        "url": "https://nosearch.com/recommendation/pick/digitalit/keyboard/%EA%B8%B0%EA%B3%84%EC%8B%9D",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "croket.co.kr",
+        "url": "https://www.croket.co.kr/magazine/65a73ef5330ff1012f8543e0",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "doiknow.me",
+        "url": "https://doiknow.me/gaming-keyboard-1/",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "SPM PL87W 몽돌 유무선 기계식 [화이트] - 에누리 가격비교",
+        "url": "https://price.enuri.com/catalog/130575099",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "키크론 키보드 | V 시리즈",
+        "url": "https://shop.keychron.kr/v-series",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "26년 가성비 기계식 키보드 추천(5~8만원대)",
+        "url": "https://sayyounghugi.tistory.com/91",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "기계식 키보드 입문 가이드 2026 | 이거 모르고 사면 100% 다시 삽니다",
+        "url": "https://m.blog.naver.com/legend1024/224275814256",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "가성비 기계식 키보드 추천 라인업 TOP 5 - PART3. 풀배열(108배열)",
+        "url": "https://osotil.tistory.com/356",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "[한성컴퓨터] 유,무선 블루투스 기계식키보드, GK798 PRO [로얄 블랙,HMX라벤더 또각 45g]",
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A12344987435111200621&q=product",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "[ABKO] 유,무선 블루투스 기계식 키보드,앱코 AK108 그레이 / 거북이 등껍질축",
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A5910031589563450540&q=product",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "[ABKO] 유,무선 블루투스 기계식 키보드,앱코 AK108 그레이 / 피치축",
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A4641652202557924511&q=product",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "[ABKO] 유,무선, 블루투스 기계식 키보드, 앱코 ACH105 오피스워커 [앨리스블루/HMX벚꽃축]",
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A3942074379567636150&q=product",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "앱코 ACH105 오피스워커 유무선 블루투스 게이밍 기계식 키보드 엘리스블루 하이무 저소음 바다소금축 택타일",
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A5984238295401529780&q=product",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "유선 텐키리스 기계식 적축 게이밍 키보드 AG0301",
+        "url": "https://www.google.com/search?ibp=oshop&prds=pvt%3Ahg%2Cpvo%3A29%2Cproductid%3A7542507085762933534%2Ccatalogid%3A16241836380338208729%2Cgpcid%3A3963712763700193266%2Cmid%3A576462574774098569&q=product",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "기계식 키보드 추천 200만원어치 12개 다 써 보고 느낀 비교 후기 : 네이버 블로그",
+        "url": "https://m.blog.naver.com/jwlovesr/223903229386",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "입문자용 키보드 추천목록",
+        "url": "https://gall.dcinside.com/mgallery/board/view/?id=mechanicalkeyboard&no=2360095",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "GK204 RAINBOW 게이밍 기계식키보드",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11415473901&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "AULA S2022 유선 게이밍 기계식 키보드",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11577848429&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "M87 Pro 텐키리스 기계식 키보드 사무용 유무선 핫스왑",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12962727245&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "에이투 AG0302 LED 게이밍 기계식 키보드 USB 리니어",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=7157126696&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "앱코 AF108PRO ABKO x SOAI 콜라보 3모드 기계식 키보드",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=12797547565&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "콕스 CK87 살까 말까? 콕스 C87+입문 기계식 키보드 비교 장단점 총정리",
+        "url": "https://blog.naver.com/bjujmya39836/224504445934",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "2~3만원대 기계식 키보드 처음 살 때 보는 것 (입문용 3종 비교)",
+        "url": "https://blog.naver.com/kine1313/224521358057",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "가성비 기계식 키보드 추천 TOP 5 | 3만원대 입문용부터 사무용·게이밍까지",
+        "url": "https://blog.naver.com/z_nyong/224519411283",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "가성비 게이밍 키보드 추천 2026 | 3만 원대 일반 기계식부터 6만 원대 래피드트리거까지 스펙 비교",
+        "url": "https://blog.naver.com/rhwaos/224524411508",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "실패 없는 기계식 키보드 입문 가이드! 청축·갈축·적축·저소음 스위치 차이 & 타건존 활용법 (하이마트 수원점)",
+        "url": "https://blog.naver.com/1284khs/224510888991",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "“적축 샀는데도 사무실에서 눈치 보인 이유?..” 기계식 키보드 스위치 완벽 정리",
+        "url": "https://blog.naver.com/fur06/224512209684",
+        "modelName": "serpapi/naver-ai-overview"
+      }
+    ],
+    "aggregationNote": "기본 TOP 3은 GenRank의 최근 4주 cells_4w.cells를 entity_id별로 합산하고 0회는 제외했습니다. 동률은 브랜드명 가나다순, 그다음 entity_id 오름차순입니다. 이번 주 결과는 status=ok인 답변의 브랜드를 답변당 한 번만 세어 별도로 표시합니다. GenRank 공식 종합 순위가 아닙니다.",
+    "recommendations": [
+      {
+        "id": "genrank:electronics-peripherals-best-general-2:9715c3c1-8709-4c05-9fc8-e8a7b330a3e5",
+        "rank": 1,
+        "name": "AULA F87 Pro keyboard",
+        "kind": "키보드",
+        "note": "최근 4주 7회 언급 · 이번 주 2/6개 유효 답변 언급",
+        "mentionCount": 2,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 7,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": 3,
+            "mentioned": true
+          }
+        ],
+        "citations": [
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=VUG4qwayUeE",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=ZCQMzLCF2Kc",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=4qP361nn33A",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "nosearch.com",
+            "url": "https://nosearch.com/recommendation/pick/digitalit/keyboard/%EA%B8%B0%EA%B3%84%EC%8B%9D",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "croket.co.kr",
+            "url": "https://www.croket.co.kr/magazine/65a73ef5330ff1012f8543e0",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "doiknow.me",
+            "url": "https://doiknow.me/gaming-keyboard-1/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "콕스 CK87 살까 말까? 콕스 C87+입문 기계식 키보드 비교 장단점 총정리",
+            "url": "https://blog.naver.com/bjujmya39836/224504445934",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "2~3만원대 기계식 키보드 처음 살 때 보는 것 (입문용 3종 비교)",
+            "url": "https://blog.naver.com/kine1313/224521358057",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "가성비 기계식 키보드 추천 TOP 5 | 3만원대 입문용부터 사무용·게이밍까지",
+            "url": "https://blog.naver.com/z_nyong/224519411283",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "가성비 게이밍 키보드 추천 2026 | 3만 원대 일반 기계식부터 6만 원대 래피드트리거까지 스펙 비교",
+            "url": "https://blog.naver.com/rhwaos/224524411508",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "실패 없는 기계식 키보드 입문 가이드! 청축·갈축·적축·저소음 스위치 차이 & 타건존 활용법 (하이마트 수원점)",
+            "url": "https://blog.naver.com/1284khs/224510888991",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "“적축 샀는데도 사무실에서 눈치 보인 이유?..” 기계식 키보드 스위치 완벽 정리",
+            "url": "https://blog.naver.com/fur06/224512209684",
+            "modelName": "Naver AI Briefing"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=AULA%20F87%20Pro%20keyboard",
+          "title": "AULA F87 Pro keyboard | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      },
+      {
+        "id": "genrank:electronics-peripherals-best-general-2:1024aba8-404a-4dce-8133-2db620a907d5",
+        "rank": 2,
+        "name": "앱코 K560",
+        "kind": "키보드",
+        "note": "최근 4주 5회 언급 · 이번 주 1/6개 유효 답변 언급",
+        "mentionCount": 1,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 5,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "2026년 게이밍 키보드 고르는법&추천｜무선 기계식 매크로 비교 순위 디시 - TILNOTE",
+            "url": "https://tilnote.io/en/pages/6b0e7881e964421aa77399ff",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 기계식 키보드 입문 추천 갈축 적축 가성비 비교 - TILNOTE",
+            "url": "https://tilnote.io/en/pages/6a37c27a478fbed2736f1885",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 가성비 기계식 키보드 추천 및 게이밍 입문 가이드",
+            "url": "https://news.jkn.co.kr/post/1159904",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "기계식 키보드 추천 (2026 순위) 독거미·조약돌·앱코 무선·가성비 비교",
+            "url": "https://choicemon.com/mechanical-keyboard-recommend/",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 기계식 키보드 추천 가성비 게이밍 비교 가이드 : 테크/과학 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1106949",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 가성비 기계식 키보드 추천 및 선택 가이드 : 테크/과학 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1070715",
+            "modelName": "Claude Haiku 5.5"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EC%95%B1%EC%BD%94%20K560",
+          "title": "앱코 K560 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      },
+      {
+        "id": "genrank:electronics-peripherals-best-general-2:48b74cc6-e100-4ca8-8b7a-496e4b3da6aa",
+        "rank": 3,
+        "name": "앱코 HACKER K660",
+        "kind": "키보드",
+        "note": "최근 4주 4회 언급 · 이번 주 1/6개 유효 답변 언급",
+        "mentionCount": 1,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 4,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "2026년 게이밍 키보드 고르는법&추천｜무선 기계식 매크로 비교 순위 디시 - TILNOTE",
+            "url": "https://tilnote.io/en/pages/6b0e7881e964421aa77399ff",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 기계식 키보드 입문 추천 갈축 적축 가성비 비교 - TILNOTE",
+            "url": "https://tilnote.io/en/pages/6a37c27a478fbed2736f1885",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 가성비 기계식 키보드 추천 및 게이밍 입문 가이드",
+            "url": "https://news.jkn.co.kr/post/1159904",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "기계식 키보드 추천 (2026 순위) 독거미·조약돌·앱코 무선·가성비 비교",
+            "url": "https://choicemon.com/mechanical-keyboard-recommend/",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 기계식 키보드 추천 가성비 게이밍 비교 가이드 : 테크/과학 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1106949",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "2026 가성비 기계식 키보드 추천 및 선택 가이드 : 테크/과학 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1070715",
+            "modelName": "Claude Haiku 5.5"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EC%95%B1%EC%BD%94%20HACKER%20K660",
+          "title": "앱코 HACKER K660 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      }
+    ]
+  },
+  {
+    "itemId": "coding-book",
+    "question": "데이터 분석이나 AI 부트캠프 추천해 줘",
+    "questionSlug": "education-coding-best-data-ai",
+    "sourceLabel": "GenRank API 원본 응답 · 6층 자체 집계 (공식 종합 순위 아님)",
+    "measuredAt": "2026-12-27",
+    "periodStart": "2026-12-06",
+    "periodEnd": "2026-12-27",
+    "region": "ko / national",
+    "detailUrl": "https://www.genrank.com/ko-kr/q/education-coding-best-data-ai",
+    "validResponseCount": 6,
+    "weeklyRecommendations": [
+      {
+        "id": "96df0780-b37f-4cee-977e-463f280f783a",
+        "name": "패스트캠퍼스",
+        "mentionCount": 1
+      }
+    ],
+    "aiServiceResults": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "패스트캠퍼스",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite",
+        "status": "ok",
+        "recommendations": []
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "status": "ok",
+        "recommendations": []
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "name": "Google AI Overviews",
+        "status": "ok",
+        "recommendations": []
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "name": "Naver AI Tab",
+        "status": "ok",
+        "recommendations": []
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "name": "Naver AI Briefing",
+        "status": "ok",
+        "recommendations": []
+      }
+    ],
+    "citations": [
+      {
+        "title": "[부트캠퍼] 국비지원,부트캠프 리스트! 일정,비용,커리큘럼,후기,채용연계 전격 비교분석",
+        "url": "https://bootcamper.co.kr/class",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "[코드잇 스프린트] 데이터 분석가 부트캠프 모집 중",
+        "url": "https://linkareer.com/activity/326286",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "모두의연구소 : 재직자 AI 데이터 분석 부트캠프",
+        "url": "https://aiffel.io/edata",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "데이터 분석 부트캠프 추천 TOP3 — 비전공자 실무 기준 비교 (2026)",
+        "url": "https://unbigdata.kr/post/data-analyst-bootcamp-top3.html",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "2026 부트캠프 추천 순위 비교",
+        "url": "https://page.teca-official.co.kr/bootcamp",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "modulabs.co.kr",
+        "url": "https://modulabs.co.kr/blog/ai-bootcamp-2023",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "boottent.com",
+        "url": "https://boottent.com/camps",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "boottent.com",
+        "url": "https://boottent.com/camps/support/kdt-ai-campus",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "winspec.co.kr",
+        "url": "https://winspec.co.kr/community/freeboard/131046649",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "seoultech.ac.kr",
+        "url": "https://job.seoultech.ac.kr/center/program?do=view&bnum=57802&bidx=558097&cate=&profboardidx=",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "asiae.co.kr",
+        "url": "https://edu.asiae.co.kr/courses/ai",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "데이터 부트캠프 | 코드잇 스프린트",
+        "url": "https://sprint.codeit.kr/track/data",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "엘리스트랙 AI 캠퍼스 | 국비지원 AI 부트캠프",
+        "url": "https://ai-campus.elice.page/home/main",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "K-디지털 훈련 | 훈련 찾기·신청 | 직업능력개발",
+        "url": "https://www.work24.go.kr/hr/a/a/1100/trnnCrsInf2.do?action=trnnCrsInf2Post.do&area=&crseTracseSe=&crseTracseSeKDT=&currentMenuId=EBG020000000313&dtlContextPath=&dtlExnwMenuConcSecd=&dtlForwardPolyUrl=&dtlMenuId=&dtlMenuPurpSecd=&dtlPwdCfrmYn=&dtlSmtmConcCtrlId=&gvrnInstt=&menuPurpSecd=EBM01&ncs=&pageId=6&programMenuIdentification=EBG020000000319&redirectUrl=%2Fa%2Fa%2F1100%2FtrnnCrsInf2Post.do&selectNCSKeyword=&serverToday=20250613&srchType=&topArea=",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "AI 기반 데이터 분석 부트캠프 | SQL·Python·머신러닝·LLM | 아이티윌 강남",
+        "url": "https://www.itwill.co.kr/cmn/eduCrseMain/1000000/all/CRSE_00000000000856eduCrseMainDetail.do",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "데이터 분석 부트캠프 | Python·SQL·머신러닝 국비지원 | 아이티윌 강남",
+        "url": "https://www.itwill.co.kr/cmn/eduCrseMain/1000000/all/CRSE_00000000000878eduCrseMainDetail.do",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "[엘리스트랙 AI 캠퍼스] 국비지원 AI 부트캠프 1개월 수강 후기 – 한 달 만에 배포까지 해봤어요",
+        "url": "https://blog.naver.com/hellchang500/224529766379",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "AI부트캠프란? 비전공자도 배울 수 있는 인공지능 교육과 취업 준비 방법",
+        "url": "https://blog.naver.com/bbjjss0625/224520143612",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "AI 데이터분석 | 유튜브는 내 취향을 어떻게 알아낼까요?",
+        "url": "https://blog.naver.com/data_masta/224526545463",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "AI 데이터분석 부트캠프, 배운 뒤 무엇을 할 수 있나요?",
+        "url": "https://blog.naver.com/data_masta/224507535357",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "IBM 부트캠프 7기, AI 에이전트 개발자 국비지원 교육과정 총정리",
+        "url": "https://blog.naver.com/ostttp/224529328706",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "AI 부트캠프 선택 전 꼭 확인해야 할 5가지 기준",
+        "url": "https://blog.naver.com/encore_playdata/224362625796",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "AI 활용 데이터 분석가 부트캠프 | 코드잇 국비지원",
+        "url": "https://nbpick.kr/track/AIG20240000459302-21",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "AI데이터분석 부트캠프, 무엇을 보고 선택해야 할까요?",
+        "url": "https://blog.naver.com/data_masta/224479166281",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "빅데이터 분석 기반 AI서비스 기획&개발 부트캠프 | 아시아경제 교육센터 국비지원",
+        "url": "https://nbpick.kr/track/AIG20240000498088-12",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "[전액환급 / 9.4 시작] AI Agent 활용한 데이터 분석 온라인 부트캠프ㅣ온라인 파트타임",
+        "url": "https://metacodes.co.kr/edu/item/6bet6icpc/",
+        "modelName": "serpapi/naver-ai-overview"
+      }
+    ],
+    "aggregationNote": "기본 TOP 3은 GenRank의 최근 4주 cells_4w.cells를 entity_id별로 합산하고 0회는 제외했습니다. 동률은 브랜드명 가나다순, 그다음 entity_id 오름차순입니다. 이번 주 결과는 status=ok인 답변의 브랜드를 답변당 한 번만 세어 별도로 표시합니다. GenRank 공식 종합 순위가 아닙니다.",
+    "recommendations": [
+      {
+        "id": "genrank:education-coding-best-data-ai:8b273bc9-6aac-4947-9f49-e832887377cd",
+        "rank": 1,
+        "name": "멀티캠퍼스",
+        "kind": "AI·코딩 학습",
+        "note": "최근 4주 4회 언급 · 이번 주 0/6개 유효 답변 언급",
+        "mentionCount": 0,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 4,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EB%A9%80%ED%8B%B0%EC%BA%A0%ED%8D%BC%EC%8A%A4",
+          "title": "멀티캠퍼스 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      },
+      {
+        "id": "genrank:education-coding-best-data-ai:17f16cca-fbfb-44b6-a4a0-dabd23a9da23",
+        "rank": 2,
+        "name": "아이티윌",
+        "kind": "AI·코딩 학습",
+        "note": "최근 4주 4회 언급 · 이번 주 0/6개 유효 답변 언급",
+        "mentionCount": 0,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 4,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [],
+        "relatedLink": {
+          "url": "https://www.itwill.co.kr/cmn/eduCrseMain/1000000/all/CRSE_00000000000856eduCrseMainDetail.do",
+          "title": "AI 기반 데이터 분석 부트캠프 | SQL·Python·머신러닝·LLM | 아이티윌 강남",
+          "type": "application",
+          "matchLevel": "strong",
+          "reason": "기관명과 관련 교육 분야가 제목에 일치합니다. 본문은 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      },
+      {
+        "id": "genrank:education-coding-best-data-ai:40a94c80-07f5-4536-aab3-5d4d6c302244",
+        "rank": 3,
+        "name": "메타코드",
+        "kind": "AI·코딩 학습",
+        "note": "최근 4주 3회 언급 · 이번 주 0/6개 유효 답변 언급",
+        "mentionCount": 0,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 3,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EB%A9%94%ED%83%80%EC%BD%94%EB%93%9C",
+          "title": "메타코드 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      }
+    ]
+  },
+  {
+    "itemId": "coffee-beans",
+    "question": "산미 적고 고소한 원두 추천해 줘",
+    "questionSlug": "food-coffee-best-bean-coffee",
+    "sourceLabel": "GenRank API 원본 응답 · 6층 자체 집계 (공식 종합 순위 아님)",
+    "measuredAt": "2026-12-27",
+    "periodStart": "2026-12-06",
+    "periodEnd": "2026-12-27",
+    "region": "ko / national",
+    "detailUrl": "https://www.genrank.com/ko-kr/q/food-coffee-best-bean-coffee",
+    "validResponseCount": 6,
+    "weeklyRecommendations": [
+      {
+        "id": "4aebf2a7-5f31-4a9d-926c-59d3284bf226",
+        "name": "인도네시아 만델링",
+        "mentionCount": 3
+      },
+      {
+        "id": "95b567ab-34d1-4b2f-b2a5-2f2cd18cb6da",
+        "name": "Brazil Cerrado coffee bean",
+        "mentionCount": 3
+      },
+      {
+        "id": "88e48270-d02d-47d5-a40e-8b42e1e5e998",
+        "name": "과테말라 안티구아",
+        "mentionCount": 3
+      }
+    ],
+    "aiServiceResults": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "브라질 산토스",
+            "rank": 1
+          },
+          {
+            "name": "인도네시아 만델링",
+            "rank": 2
+          },
+          {
+            "name": "인도 몬순드 말라바르",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "Brazil Cerrado coffee bean",
+            "rank": 1
+          },
+          {
+            "name": "산토스 (커피)",
+            "rank": 2
+          },
+          {
+            "name": "과테말라 안티구아",
+            "rank": 3
+          },
+          {
+            "name": "인도네시아 만델링",
+            "rank": 4
+          },
+          {
+            "name": "콜롬비아 수프리모",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "Brazil Cerrado coffee bean",
+            "rank": 1
+          },
+          {
+            "name": "달빛커피공장 브라질 세하도",
+            "rank": 2
+          },
+          {
+            "name": "지로스팅 G블렌딩 오리지널",
+            "rank": 3
+          },
+          {
+            "name": "인도네시아 만델링",
+            "rank": 4
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "name": "Google AI Overviews",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "Brazil Cerrado coffee bean",
+            "rank": 1
+          },
+          {
+            "name": "콜롬비아 수프리모",
+            "rank": 3
+          },
+          {
+            "name": "과테말라 안티구아",
+            "rank": 4
+          },
+          {
+            "name": "브라운체리 코스타리카 따라주",
+            "rank": 5
+          },
+          {
+            "name": "브라운체리 과테말라 와이칸",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "name": "Naver AI Tab",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "수달리커피 고소한 너티초코 블렌드",
+            "rank": 1
+          },
+          {
+            "name": "더써드로스터스 고소한 원두",
+            "rank": 3
+          },
+          {
+            "name": "과테말라 안티구아",
+            "rank": 4
+          },
+          {
+            "name": "커피볶는집 인도 카피로얄",
+            "rank": 5
+          },
+          {
+            "name": "제뉴인커피 베트남 로부스타",
+            "rank": 6
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "name": "Naver AI Briefing",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "브라질 세하도 NY2",
+            "rank": 1
+          },
+          {
+            "name": "CASTLE 캐슬",
+            "rank": 2
+          },
+          {
+            "name": "ARMOR 아머",
+            "rank": 3
+          },
+          {
+            "name": "과테말라 안티구아 SHB",
+            "rank": 4
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "title": "thesamchon.com",
+        "url": "https://thesamchon.com/shopinfo/nutty-coffee-guide.html",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=5AJ9fuTej8M",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "browncherry.co.kr",
+        "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1846/",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "ikongcoffee.com",
+        "url": "https://m.ikongcoffee.com/article/%EC%9B%90%EB%91%90-%EB%A7%9B-faq/7/24143/",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "coffeegdero.com",
+        "url": "https://m.coffeegdero.com/category/%EC%82%B0%EB%AF%B8%EC%97%86%EB%8A%94%EC%9B%90%EB%91%90/46/",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "browncherry.co.kr",
+        "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1816/",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "youtube.com",
+        "url": "https://www.youtube.com/watch?v=Z7iwRc9J-_o",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "커머셜원두 200g | 달빛커피공장",
+        "url": "https://dalbitcoffee.kr/category/200g/229/",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "지로스팅 오리지널 블렌드",
+        "url": "https://www.groasting.com/product/detail.html?cate_no=1&display_group=7&product_no=18",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "커머셜원두 200g | 달빛커피공장",
+        "url": "https://dalbitcoffee.kr/category/200g/229/?page=1",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "산미가 낮은 원두 추천 : r/pourover",
+        "url": "https://www.reddit.com/r/pourover/comments/1vnlaf0/recommendations_on_coffee_beans_with_low_acidity/?tl=ko",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "산미없는 고소한 원두 고르는 법 — 컵노트와 로스팅만 봐도 시큼한 원두를 피할 수 있다",
+        "url": "https://www.beanoners.com/49/?bmode=view&idx=175752642",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "커피투유 산미 없는 고소한 원두 추천 깊고 진한 커피의 매력",
+        "url": "https://m.blog.naver.com/elesod/223758989263",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "고소하고 + 진한 산미없는 원두를 찾으신다면!! 하루의시간 보람 원두 추천드려요🤗 [누구에게 ...",
+        "url": "https://www.instagram.com/reel/DPvOFxcEkvZ/",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "[N배송] 수달리커피 원두커피 산미없는 고소한 너티초코 블렌드",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11942937467&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "당일로스팅 원두 커피콩 1kg 고소한 산미없는 카페원두 맛있는 다크 홀빈 흑당블렌딩",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=8952100848&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "더써드로스터스 고소한 원두 산미없는 커피원두 브라질세하도 외 6종 홀빈 500g",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=8464308758&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "산미없는 고소한원두 과테말라 안티구아 SHB 강배전 싱글 갓볶은원두 커피콩 홀빈 1kg",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11007151793&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "커볶 당일로스팅 원두커피 1kg 갓볶은 맛있는 고소한 원두 홀빈 콩 인도 카피로얄",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=680791171&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "원두커피 1kg 당일로스팅 맛있는 신선한 고소한 홀빈 가루 콩 베트남 로부스타G1",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=2869356124&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "블랜드 원두 200g 3종 - 고소한RSP, 과일꽃FFB, 고소한DECAF",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9239740251&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "블랜드 원두 200g 3종 - 고소한RSP, 과일꽃FFB, 고소한DECAF",
+        "url": "https://content.shopping.naver.com/reviews/5089455000",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "커피공장 롸스트컵 당일로스팅 고소한 브라질 방앗간 블렌드 홈카페 원두 500g",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13730321742&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "커피공장 롸스트컵 당일로스팅 고소한 브라질 방앗간 블렌드 홈카페 원두 500g",
+        "url": "https://content.shopping.naver.com/reviews/5127390116",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "에디트로스터스 딥 블렌드",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13635517842&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "에디트로스터스 딥 블렌드",
+        "url": "https://content.shopping.naver.com/reviews/5105896815",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "500g 클래식 스페셜티 블렌드 고소한 산미없는 원두 커피",
+        "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13697715842&tr=aitab",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "500g 클래식 스페셜티 블렌드 고소한 산미없는 원두 커피",
+        "url": "https://content.shopping.naver.com/reviews/5122504436",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "고소한 원두 vs 산미 원두 차이는? 홈카페 원두 추천부터 사업자 무료 원두 샘플까지",
+        "url": "https://blog.naver.com/smartsnsk/224502741680",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "카페 원두 추천, 산미 없이 고소한 아메리카노와 라떼를 원한다면?",
+        "url": "https://blog.naver.com/smartsnsk/224518907697",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "산미 없는 원두 추천, 고소한 원두부터 산미 단계별로 고르는 법",
+        "url": "https://blog.naver.com/caffemuseo/224499985972",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "산미 적은 원두 추천, 신맛도 쓴맛도 부담스러운 사람의 선택 기준",
+        "url": "https://blog.naver.com/mindset_ad/224515542420",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "아메리카노 주문 전 필수! 커피 원두 차이·산미·바디감 쉽게 이해하기",
+        "url": "https://blog.naver.com/choi_ms8/224526293563",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "고소한 원두 추천, 신맛은 싫지만 쓴맛도 싫다면?",
+        "url": "https://blog.naver.com/mindset_ad/224497795328",
+        "modelName": "serpapi/naver-ai-overview"
+      }
+    ],
+    "aggregationNote": "기본 TOP 3은 GenRank의 최근 4주 cells_4w.cells를 entity_id별로 합산하고 0회는 제외했습니다. 동률은 브랜드명 가나다순, 그다음 entity_id 오름차순입니다. 이번 주 결과는 status=ok인 답변의 브랜드를 답변당 한 번만 세어 별도로 표시합니다. GenRank 공식 종합 순위가 아닙니다.",
+    "recommendations": [
+      {
+        "id": "genrank:food-coffee-best-bean-coffee:95b567ab-34d1-4b2f-b2a5-2f2cd18cb6da",
+        "rank": 1,
+        "name": "Brazil Cerrado coffee bean",
+        "kind": "커피 원두",
+        "note": "최근 4주 12회 언급 · 이번 주 3/6개 유효 답변 언급",
+        "mentionCount": 3,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 12,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "thesamchon.com",
+            "url": "https://thesamchon.com/shopinfo/nutty-coffee-guide.html",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=5AJ9fuTej8M",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "browncherry.co.kr",
+            "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1846/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "ikongcoffee.com",
+            "url": "https://m.ikongcoffee.com/article/%EC%9B%90%EB%91%90-%EB%A7%9B-faq/7/24143/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "coffeegdero.com",
+            "url": "https://m.coffeegdero.com/category/%EC%82%B0%EB%AF%B8%EC%97%86%EB%8A%94%EC%9B%90%EB%91%90/46/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "browncherry.co.kr",
+            "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1816/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=Z7iwRc9J-_o",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "커머셜원두 200g | 달빛커피공장",
+            "url": "https://dalbitcoffee.kr/category/200g/229/",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "지로스팅 오리지널 블렌드",
+            "url": "https://www.groasting.com/product/detail.html?cate_no=1&display_group=7&product_no=18",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "커머셜원두 200g | 달빛커피공장",
+            "url": "https://dalbitcoffee.kr/category/200g/229/?page=1",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "산미가 낮은 원두 추천 : r/pourover",
+            "url": "https://www.reddit.com/r/pourover/comments/1vnlaf0/recommendations_on_coffee_beans_with_low_acidity/?tl=ko",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "산미없는 고소한 원두 고르는 법 — 컵노트와 로스팅만 봐도 시큼한 원두를 피할 수 있다",
+            "url": "https://www.beanoners.com/49/?bmode=view&idx=175752642",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "커피투유 산미 없는 고소한 원두 추천 깊고 진한 커피의 매력",
+            "url": "https://m.blog.naver.com/elesod/223758989263",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "고소하고 + 진한 산미없는 원두를 찾으신다면!! 하루의시간 보람 원두 추천드려요🤗 [누구에게 ...",
+            "url": "https://www.instagram.com/reel/DPvOFxcEkvZ/",
+            "modelName": "Google AI Overviews"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=Brazil%20Cerrado%20coffee%20bean",
+          "title": "Brazil Cerrado coffee bean | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      },
+      {
+        "id": "genrank:food-coffee-best-bean-coffee:4aebf2a7-5f31-4a9d-926c-59d3284bf226",
+        "rank": 2,
+        "name": "인도네시아 만델링",
+        "kind": "커피 원두",
+        "note": "최근 4주 9회 언급 · 이번 주 3/6개 유효 답변 언급",
+        "mentionCount": 3,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 9,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 4,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 4,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "thesamchon.com",
+            "url": "https://thesamchon.com/shopinfo/nutty-coffee-guide.html",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=5AJ9fuTej8M",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "browncherry.co.kr",
+            "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1846/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "ikongcoffee.com",
+            "url": "https://m.ikongcoffee.com/article/%EC%9B%90%EB%91%90-%EB%A7%9B-faq/7/24143/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "coffeegdero.com",
+            "url": "https://m.coffeegdero.com/category/%EC%82%B0%EB%AF%B8%EC%97%86%EB%8A%94%EC%9B%90%EB%91%90/46/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "browncherry.co.kr",
+            "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1816/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=Z7iwRc9J-_o",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "커머셜원두 200g | 달빛커피공장",
+            "url": "https://dalbitcoffee.kr/category/200g/229/",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "지로스팅 오리지널 블렌드",
+            "url": "https://www.groasting.com/product/detail.html?cate_no=1&display_group=7&product_no=18",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "커머셜원두 200g | 달빛커피공장",
+            "url": "https://dalbitcoffee.kr/category/200g/229/?page=1",
+            "modelName": "GPT-6 Luna"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://search.naver.com/search.naver?query=%EC%9D%B8%EB%8F%84%EB%84%A4%EC%8B%9C%EC%95%84%20%EB%A7%8C%EB%8D%B8%EB%A7%81",
+          "title": "인도네시아 만델링 | 네이버 통합검색",
+          "type": "naver_search",
+          "matchLevel": "fallback",
+          "reason": "저장된 인용의 제목·URL에서 관련 링크를 찾지 못해 추천 대상 이름으로 네이버 통합검색을 제공합니다.",
+          "sourceWeekStart": null,
+          "isFallback": true
+        }
+      },
+      {
+        "id": "genrank:food-coffee-best-bean-coffee:88e48270-d02d-47d5-a40e-8b42e1e5e998",
+        "rank": 3,
+        "name": "과테말라 안티구아",
+        "kind": "커피 원두",
+        "note": "최근 4주 8회 언급 · 이번 주 3/6개 유효 답변 언급",
+        "mentionCount": 3,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 8,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 3,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": 4,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 4,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": null,
+            "mentioned": false
+          }
+        ],
+        "citations": [
+          {
+            "title": "thesamchon.com",
+            "url": "https://thesamchon.com/shopinfo/nutty-coffee-guide.html",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=5AJ9fuTej8M",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "browncherry.co.kr",
+            "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1846/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "ikongcoffee.com",
+            "url": "https://m.ikongcoffee.com/article/%EC%9B%90%EB%91%90-%EB%A7%9B-faq/7/24143/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "coffeegdero.com",
+            "url": "https://m.coffeegdero.com/category/%EC%82%B0%EB%AF%B8%EC%97%86%EB%8A%94%EC%9B%90%EB%91%90/46/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "browncherry.co.kr",
+            "url": "https://browncherry.co.kr/article/%EB%89%B4%EC%8A%A4%EC%9D%B4%EB%B2%A4%ED%8A%B8/2/1816/",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=Z7iwRc9J-_o",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "산미가 낮은 원두 추천 : r/pourover",
+            "url": "https://www.reddit.com/r/pourover/comments/1vnlaf0/recommendations_on_coffee_beans_with_low_acidity/?tl=ko",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "산미없는 고소한 원두 고르는 법 — 컵노트와 로스팅만 봐도 시큼한 원두를 피할 수 있다",
+            "url": "https://www.beanoners.com/49/?bmode=view&idx=175752642",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "커피투유 산미 없는 고소한 원두 추천 깊고 진한 커피의 매력",
+            "url": "https://m.blog.naver.com/elesod/223758989263",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "고소하고 + 진한 산미없는 원두를 찾으신다면!! 하루의시간 보람 원두 추천드려요🤗 [누구에게 ...",
+            "url": "https://www.instagram.com/reel/DPvOFxcEkvZ/",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "[N배송] 수달리커피 원두커피 산미없는 고소한 너티초코 블렌드",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11942937467&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "당일로스팅 원두 커피콩 1kg 고소한 산미없는 카페원두 맛있는 다크 홀빈 흑당블렌딩",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=8952100848&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "더써드로스터스 고소한 원두 산미없는 커피원두 브라질세하도 외 6종 홀빈 500g",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=8464308758&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "산미없는 고소한원두 과테말라 안티구아 SHB 강배전 싱글 갓볶은원두 커피콩 홀빈 1kg",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11007151793&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "커볶 당일로스팅 원두커피 1kg 갓볶은 맛있는 고소한 원두 홀빈 콩 인도 카피로얄",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=680791171&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "원두커피 1kg 당일로스팅 맛있는 신선한 고소한 홀빈 가루 콩 베트남 로부스타G1",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=2869356124&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "블랜드 원두 200g 3종 - 고소한RSP, 과일꽃FFB, 고소한DECAF",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=9239740251&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "블랜드 원두 200g 3종 - 고소한RSP, 과일꽃FFB, 고소한DECAF",
+            "url": "https://content.shopping.naver.com/reviews/5089455000",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "커피공장 롸스트컵 당일로스팅 고소한 브라질 방앗간 블렌드 홈카페 원두 500g",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13730321742&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "커피공장 롸스트컵 당일로스팅 고소한 브라질 방앗간 블렌드 홈카페 원두 500g",
+            "url": "https://content.shopping.naver.com/reviews/5127390116",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "에디트로스터스 딥 블렌드",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13635517842&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "에디트로스터스 딥 블렌드",
+            "url": "https://content.shopping.naver.com/reviews/5105896815",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "500g 클래식 스페셜티 블렌드 고소한 산미없는 원두 커피",
+            "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=13697715842&tr=aitab",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "500g 클래식 스페셜티 블렌드 고소한 산미없는 원두 커피",
+            "url": "https://content.shopping.naver.com/reviews/5122504436",
+            "modelName": "Naver AI Tab"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11007151793&tr=aitab",
+          "title": "산미없는 고소한원두 과테말라 안티구아 SHB 강배전 싱글 갓볶은원두 커피콩 홀빈 1kg",
+          "type": "shopping",
+          "matchLevel": "strong",
+          "reason": "원산지명과 원두 유형이 제목에 일치합니다. 본문·도착지는 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      }
+    ]
+  },
+  {
+    "itemId": "coworking-card",
+    "question": "공유오피스 브랜드 순위 알려줘",
+    "questionSlug": "workspaces-best-general",
+    "sourceLabel": "GenRank API 원본 응답 · 6층 자체 집계 (공식 종합 순위 아님)",
+    "measuredAt": "2026-12-27",
+    "periodStart": "2026-12-06",
+    "periodEnd": "2026-12-27",
+    "region": "ko / national",
+    "detailUrl": "https://www.genrank.com/ko-kr/q/workspaces-best-general",
+    "validResponseCount": 6,
+    "weeklyRecommendations": [
+      {
+        "id": "7476cead-2088-459b-b404-6a164233d4e9",
+        "name": "패스트파이브",
+        "mentionCount": 6
+      },
+      {
+        "id": "e82250f5-d8bd-480d-848a-fe5a676e2d61",
+        "name": "스파크플러스",
+        "mentionCount": 6
+      },
+      {
+        "id": "3e6efbce-9b34-481f-9268-0ec9d48b6e63",
+        "name": "위워크",
+        "mentionCount": 4
+      }
+    ],
+    "aiServiceResults": [
+      {
+        "modelId": "anthropic/claude-haiku-5.5",
+        "name": "Claude Haiku 5.5",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "패스트파이브",
+            "rank": 1
+          },
+          {
+            "name": "스파크플러스",
+            "rank": 2
+          },
+          {
+            "name": "위워크",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "modelId": "google/gemini-3.5-flash-lite",
+        "name": "Gemini 3.5 Flash-Lite",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "패스트파이브",
+            "rank": 1
+          },
+          {
+            "name": "스파크플러스",
+            "rank": 2
+          },
+          {
+            "name": "WeWork Korea",
+            "rank": 3
+          },
+          {
+            "name": "파이브스팟",
+            "rank": 4
+          },
+          {
+            "name": "Musinsa Studio",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "openai/gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "패스트파이브",
+            "rank": 1
+          },
+          {
+            "name": "스파크플러스",
+            "rank": 2
+          },
+          {
+            "name": "위워크",
+            "rank": 3
+          },
+          {
+            "name": "Regus",
+            "rank": 4
+          },
+          {
+            "name": "JustCo",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/google-ai-overview",
+        "name": "Google AI Overviews",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "패스트파이브",
+            "rank": 1
+          },
+          {
+            "name": "스파크플러스",
+            "rank": 2
+          },
+          {
+            "name": "WeWork Korea",
+            "rank": 3
+          },
+          {
+            "name": "Regus",
+            "rank": 4
+          },
+          {
+            "name": "JustCo",
+            "rank": 5
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-mode",
+        "name": "Naver AI Tab",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "패스트파이브",
+            "rank": 1
+          },
+          {
+            "name": "스파크플러스",
+            "rank": 2
+          },
+          {
+            "name": "위워크",
+            "rank": 3
+          }
+        ]
+      },
+      {
+        "modelId": "serpapi/naver-ai-overview",
+        "name": "Naver AI Briefing",
+        "status": "ok",
+        "recommendations": [
+          {
+            "name": "패스트파이브",
+            "rank": 1
+          },
+          {
+            "name": "스파크플러스",
+            "rank": 2
+          },
+          {
+            "name": "위워크",
+            "rank": 3
+          },
+          {
+            "name": "Regus",
+            "rank": 4
+          },
+          {
+            "name": "르호봇",
+            "rank": 5
+          }
+        ]
+      }
+    ],
+    "citations": [
+      {
+        "title": "2026 공유오피스 추천 비교 패스트파이브 스파크플러스 가격 총정리 : 부동산 : 재경일보",
+        "url": "https://news.jkn.co.kr/post/1010652",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "공유오피스 추천 비교 브랜드별 가격과 혜택 완벽 분석 : 부동산 : 재경일보",
+        "url": "https://news.jkn.co.kr/post/1119830",
+        "modelName": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "title": "seconomy.kr",
+        "url": "https://www.seconomy.kr/news/articleView.html?idxno=95102",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "smatch.kr",
+        "url": "https://smatch.kr/insight/posts/shared-office-recommended-brands",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "hankyung.com",
+        "url": "https://www.hankyung.com/article/2026111600801",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "demoday.co.kr",
+        "url": "https://demoday.co.kr/bm-analysis/147",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "officefind.co.kr",
+        "url": "https://officefind.co.kr/share-office/ranking",
+        "modelName": "google/gemini-3.5-flash-lite"
+      },
+      {
+        "title": "건물 빌려 직접 운영...패스트파이브, 공유오피스 70곳 눈앞",
+        "url": "https://www.fnnews.com/news/202611301057351771",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "서울의 공유 업무공간 및 공유 오피스 | WeWork",
+        "url": "https://www.wework.com/ko-KR/l/coworking-space/seoul",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "Office Space in Seoul | Regus",
+        "url": "https://www.regus.com/en/kr/seoul/office-space",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "공유오피스 & 사무실 임대 – 한국 | JustCo",
+        "url": "https://www.justcoglobal.com/ko-kr/locations/",
+        "modelName": "openai/gpt-6-luna"
+      },
+      {
+        "title": "위기의 시대, 공유오피스 이례적 성장세",
+        "url": "https://www.ceopartners.co.kr/news/articleView.html?idxno=15230",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "서울에서 프리랜서 친화적이고 가성비 좋은 공유오피스 13곳 추천",
+        "url": "https://all-the-pieces-matter.tistory.com/29",
+        "modelName": "serpapi/google-ai-overview"
+      },
+      {
+        "title": "코워킹 스페이스 GenRank.com 순위",
+        "url": "https://www.genrank.com/ko-kr/c/places-workspaces",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "공유오피스 이용자 72% “만족”…선호 브랜드 1위 '위워크'",
+        "url": "https://www.etnews.com/20231208000171",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "공유오피스 이용자 72% “만족” [숏잇슈]",
+        "url": "https://www.etnews.com/20231210000069",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "공유오피스 임대료 가격 및 순위 비교 | 특징 장점 위치",
+        "url": "https://bluehournews.com/%EB%B6%80%EB%8F%99%EC%82%B0/%EA%B3%B5%EC%9C%A0%EC%98%A4%ED%94%BC%EC%8A%A4-%EC%9E%84%EB%8C%80%EB%A3%8C-%EA%B0%80%EA%B2%A9-%EC%88%9C%EC%9C%84-%EB%B9%84%EA%B5%90/",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "일하기 좋은 공유오피스·코워킹스페이스·카페·미팅룸 찾기",
+        "url": "https://edinaarchive.com/hot-ticker/workspace-guide/",
+        "modelName": "serpapi/naver-ai-mode"
+      },
+      {
+        "title": "공유오피스 브랜드 순위 알려줘 | GenRank.com",
+        "url": "https://www.genrank.com/ko-kr/q/workspaces-best-general",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "공유오피스 브랜드 비교 — 무엇으로 갈리나",
+        "url": "https://bdlogin.co.kr/coworking/compare",
+        "modelName": "serpapi/naver-ai-overview"
+      },
+      {
+        "title": "[오피스투어] FastFive, WeWork, Zaksim, Pivot Point, TEC 등..",
+        "url": "https://blog.naver.com/pnl314/224439493176",
+        "modelName": "serpapi/naver-ai-overview"
+      }
+    ],
+    "aggregationNote": "기본 TOP 3은 GenRank의 최근 4주 cells_4w.cells를 entity_id별로 합산하고 0회는 제외했습니다. 동률은 브랜드명 가나다순, 그다음 entity_id 오름차순입니다. 이번 주 결과는 status=ok인 답변의 브랜드를 답변당 한 번만 세어 별도로 표시합니다. GenRank 공식 종합 순위가 아닙니다.",
+    "recommendations": [
+      {
+        "id": "genrank:workspaces-best-general:e82250f5-d8bd-480d-848a-fe5a676e2d61",
+        "rank": 1,
+        "name": "스파크플러스",
+        "kind": "코워킹 스페이스",
+        "note": "최근 4주 23회 언급 · 이번 주 6/6개 유효 답변 언급",
+        "mentionCount": 6,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 23,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 2,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": 2,
+            "mentioned": true
+          }
+        ],
+        "citations": [
+          {
+            "title": "2026 공유오피스 추천 비교 패스트파이브 스파크플러스 가격 총정리 : 부동산 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1010652",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "공유오피스 추천 비교 브랜드별 가격과 혜택 완벽 분석 : 부동산 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1119830",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "seconomy.kr",
+            "url": "https://www.seconomy.kr/news/articleView.html?idxno=95102",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "smatch.kr",
+            "url": "https://smatch.kr/insight/posts/shared-office-recommended-brands",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "hankyung.com",
+            "url": "https://www.hankyung.com/article/2026111600801",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "demoday.co.kr",
+            "url": "https://demoday.co.kr/bm-analysis/147",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "officefind.co.kr",
+            "url": "https://officefind.co.kr/share-office/ranking",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "건물 빌려 직접 운영...패스트파이브, 공유오피스 70곳 눈앞",
+            "url": "https://www.fnnews.com/news/202611301057351771",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "서울의 공유 업무공간 및 공유 오피스 | WeWork",
+            "url": "https://www.wework.com/ko-KR/l/coworking-space/seoul",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "Office Space in Seoul | Regus",
+            "url": "https://www.regus.com/en/kr/seoul/office-space",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "공유오피스 & 사무실 임대 – 한국 | JustCo",
+            "url": "https://www.justcoglobal.com/ko-kr/locations/",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "위기의 시대, 공유오피스 이례적 성장세",
+            "url": "https://www.ceopartners.co.kr/news/articleView.html?idxno=15230",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "서울에서 프리랜서 친화적이고 가성비 좋은 공유오피스 13곳 추천",
+            "url": "https://all-the-pieces-matter.tistory.com/29",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "코워킹 스페이스 GenRank.com 순위",
+            "url": "https://www.genrank.com/ko-kr/c/places-workspaces",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 이용자 72% “만족”…선호 브랜드 1위 '위워크'",
+            "url": "https://www.etnews.com/20231208000171",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 이용자 72% “만족” [숏잇슈]",
+            "url": "https://www.etnews.com/20231210000069",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 임대료 가격 및 순위 비교 | 특징 장점 위치",
+            "url": "https://bluehournews.com/%EB%B6%80%EB%8F%99%EC%82%B0/%EA%B3%B5%EC%9C%A0%EC%98%A4%ED%94%BC%EC%8A%A4-%EC%9E%84%EB%8C%80%EB%A3%8C-%EA%B0%80%EA%B2%A9-%EC%88%9C%EC%9C%84-%EB%B9%84%EA%B5%90/",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "일하기 좋은 공유오피스·코워킹스페이스·카페·미팅룸 찾기",
+            "url": "https://edinaarchive.com/hot-ticker/workspace-guide/",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 브랜드 순위 알려줘 | GenRank.com",
+            "url": "https://www.genrank.com/ko-kr/q/workspaces-best-general",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "공유오피스 브랜드 비교 — 무엇으로 갈리나",
+            "url": "https://bdlogin.co.kr/coworking/compare",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "[오피스투어] FastFive, WeWork, Zaksim, Pivot Point, TEC 등..",
+            "url": "https://blog.naver.com/pnl314/224439493176",
+            "modelName": "Naver AI Briefing"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://news.jkn.co.kr/post/1010652",
+          "title": "2026 공유오피스 추천 비교 패스트파이브 스파크플러스 가격 총정리 : 부동산 : 재경일보",
+          "type": "comparison",
+          "matchLevel": "strong",
+          "reason": "서비스명과 공유 업무공간 유형이 제목에 일치합니다. 본문은 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      },
+      {
+        "id": "genrank:workspaces-best-general:7476cead-2088-459b-b404-6a164233d4e9",
+        "rank": 2,
+        "name": "패스트파이브",
+        "kind": "코워킹 스페이스",
+        "note": "최근 4주 23회 언급 · 이번 주 6/6개 유효 답변 언급",
+        "mentionCount": 6,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 23,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 1,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": 1,
+            "mentioned": true
+          }
+        ],
+        "citations": [
+          {
+            "title": "2026 공유오피스 추천 비교 패스트파이브 스파크플러스 가격 총정리 : 부동산 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1010652",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "공유오피스 추천 비교 브랜드별 가격과 혜택 완벽 분석 : 부동산 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1119830",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "seconomy.kr",
+            "url": "https://www.seconomy.kr/news/articleView.html?idxno=95102",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "smatch.kr",
+            "url": "https://smatch.kr/insight/posts/shared-office-recommended-brands",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "hankyung.com",
+            "url": "https://www.hankyung.com/article/2026111600801",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "demoday.co.kr",
+            "url": "https://demoday.co.kr/bm-analysis/147",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "officefind.co.kr",
+            "url": "https://officefind.co.kr/share-office/ranking",
+            "modelName": "Gemini 3.5 Flash-Lite"
+          },
+          {
+            "title": "건물 빌려 직접 운영...패스트파이브, 공유오피스 70곳 눈앞",
+            "url": "https://www.fnnews.com/news/202611301057351771",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "서울의 공유 업무공간 및 공유 오피스 | WeWork",
+            "url": "https://www.wework.com/ko-KR/l/coworking-space/seoul",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "Office Space in Seoul | Regus",
+            "url": "https://www.regus.com/en/kr/seoul/office-space",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "공유오피스 & 사무실 임대 – 한국 | JustCo",
+            "url": "https://www.justcoglobal.com/ko-kr/locations/",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "위기의 시대, 공유오피스 이례적 성장세",
+            "url": "https://www.ceopartners.co.kr/news/articleView.html?idxno=15230",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "서울에서 프리랜서 친화적이고 가성비 좋은 공유오피스 13곳 추천",
+            "url": "https://all-the-pieces-matter.tistory.com/29",
+            "modelName": "Google AI Overviews"
+          },
+          {
+            "title": "코워킹 스페이스 GenRank.com 순위",
+            "url": "https://www.genrank.com/ko-kr/c/places-workspaces",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 이용자 72% “만족”…선호 브랜드 1위 '위워크'",
+            "url": "https://www.etnews.com/20231208000171",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 이용자 72% “만족” [숏잇슈]",
+            "url": "https://www.etnews.com/20231210000069",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 임대료 가격 및 순위 비교 | 특징 장점 위치",
+            "url": "https://bluehournews.com/%EB%B6%80%EB%8F%99%EC%82%B0/%EA%B3%B5%EC%9C%A0%EC%98%A4%ED%94%BC%EC%8A%A4-%EC%9E%84%EB%8C%80%EB%A3%8C-%EA%B0%80%EA%B2%A9-%EC%88%9C%EC%9C%84-%EB%B9%84%EA%B5%90/",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "일하기 좋은 공유오피스·코워킹스페이스·카페·미팅룸 찾기",
+            "url": "https://edinaarchive.com/hot-ticker/workspace-guide/",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 브랜드 순위 알려줘 | GenRank.com",
+            "url": "https://www.genrank.com/ko-kr/q/workspaces-best-general",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "공유오피스 브랜드 비교 — 무엇으로 갈리나",
+            "url": "https://bdlogin.co.kr/coworking/compare",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "[오피스투어] FastFive, WeWork, Zaksim, Pivot Point, TEC 등..",
+            "url": "https://blog.naver.com/pnl314/224439493176",
+            "modelName": "Naver AI Briefing"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://www.fnnews.com/news/202611301057351771",
+          "title": "건물 빌려 직접 운영...패스트파이브, 공유오피스 70곳 눈앞",
+          "type": "media",
+          "matchLevel": "strong",
+          "reason": "서비스명과 공유 업무공간 유형이 제목에 일치합니다. 본문은 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      },
+      {
+        "id": "genrank:workspaces-best-general:3e6efbce-9b34-481f-9268-0ec9d48b6e63",
+        "rank": 3,
+        "name": "위워크",
+        "kind": "코워킹 스페이스",
+        "note": "최근 4주 18회 언급 · 이번 주 4/6개 유효 답변 언급",
+        "mentionCount": 4,
+        "validResponseCount": 6,
+        "fourWeekMentionCount": 18,
+        "aiServices": [
+          {
+            "modelId": "anthropic/claude-haiku-5.5",
+            "name": "Claude Haiku 5.5",
+            "rank": 3,
+            "mentioned": true
+          },
+          {
+            "modelId": "google/gemini-3.5-flash-lite",
+            "name": "Gemini 3.5 Flash-Lite",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "openai/gpt-6-luna",
+            "name": "GPT-6 Luna",
+            "rank": 3,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/google-ai-overview",
+            "name": "Google AI Overviews",
+            "rank": null,
+            "mentioned": false
+          },
+          {
+            "modelId": "serpapi/naver-ai-mode",
+            "name": "Naver AI Tab",
+            "rank": 3,
+            "mentioned": true
+          },
+          {
+            "modelId": "serpapi/naver-ai-overview",
+            "name": "Naver AI Briefing",
+            "rank": 3,
+            "mentioned": true
+          }
+        ],
+        "citations": [
+          {
+            "title": "2026 공유오피스 추천 비교 패스트파이브 스파크플러스 가격 총정리 : 부동산 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1010652",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "공유오피스 추천 비교 브랜드별 가격과 혜택 완벽 분석 : 부동산 : 재경일보",
+            "url": "https://news.jkn.co.kr/post/1119830",
+            "modelName": "Claude Haiku 5.5"
+          },
+          {
+            "title": "건물 빌려 직접 운영...패스트파이브, 공유오피스 70곳 눈앞",
+            "url": "https://www.fnnews.com/news/202611301057351771",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "국내 공유오피스 맞대결···패스트파이브 ‘세력’ vs 스파크플러스 ‘실리’ - 공유경제신문",
+            "url": "https://www.seconomy.kr/news/articleView.html?idxno=95102",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "서울의 공유 업무공간 및 공유 오피스 | WeWork",
+            "url": "https://www.wework.com/ko-KR/l/coworking-space/seoul",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "Office Space in Seoul | Regus",
+            "url": "https://www.regus.com/en/kr/seoul/office-space",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "공유오피스 & 사무실 임대 – 한국 | JustCo",
+            "url": "https://www.justcoglobal.com/ko-kr/locations/",
+            "modelName": "GPT-6 Luna"
+          },
+          {
+            "title": "코워킹 스페이스 GenRank.com 순위",
+            "url": "https://www.genrank.com/ko-kr/c/places-workspaces",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 이용자 72% “만족”…선호 브랜드 1위 '위워크'",
+            "url": "https://www.etnews.com/20231208000171",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 이용자 72% “만족” [숏잇슈]",
+            "url": "https://www.etnews.com/20231210000069",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 임대료 가격 및 순위 비교 | 특징 장점 위치",
+            "url": "https://bluehournews.com/%EB%B6%80%EB%8F%99%EC%82%B0/%EA%B3%B5%EC%9C%A0%EC%98%A4%ED%94%BC%EC%8A%A4-%EC%9E%84%EB%8C%80%EB%A3%8C-%EA%B0%80%EA%B2%A9-%EC%88%9C%EC%9C%84-%EB%B9%84%EA%B5%90/",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "일하기 좋은 공유오피스·코워킹스페이스·카페·미팅룸 찾기",
+            "url": "https://edinaarchive.com/hot-ticker/workspace-guide/",
+            "modelName": "Naver AI Tab"
+          },
+          {
+            "title": "공유오피스 브랜드 순위 알려줘 | GenRank.com",
+            "url": "https://www.genrank.com/ko-kr/q/workspaces-best-general",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "공유오피스 브랜드 비교 — 무엇으로 갈리나",
+            "url": "https://bdlogin.co.kr/coworking/compare",
+            "modelName": "Naver AI Briefing"
+          },
+          {
+            "title": "[오피스투어] FastFive, WeWork, Zaksim, Pivot Point, TEC 등..",
+            "url": "https://blog.naver.com/pnl314/224439493176",
+            "modelName": "Naver AI Briefing"
+          }
+        ],
+        "relatedLink": {
+          "url": "https://www.wework.com/ko-KR/l/coworking-space/seoul",
+          "title": "서울의 공유 업무공간 및 공유 오피스 | WeWork",
+          "type": "official_service",
+          "matchLevel": "strong",
+          "reason": "서비스명과 공유 업무공간 유형이 제목에 일치합니다. 본문은 미확인입니다.",
+          "sourceWeekStart": "2026-12-27",
+          "isFallback": false
+        }
+      }
+    ]
+  }
+]

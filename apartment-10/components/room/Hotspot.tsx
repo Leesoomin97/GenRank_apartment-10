@@ -31,7 +31,7 @@ export function Hotspot({ item, discovered, onSelect }: HotspotProps) {
     >
       <span className={styles.hotspotGlow} aria-hidden="true" />
       <span className={styles.hotspotImage}>
-        <Image src={item.assetPath} alt="" fill sizes="15vw" />
+        <Image src={item.assetPath} alt="" fill unoptimized sizes="(max-width: 700px) 15vw, 10vw" />
       </span>
       <span className={styles.hotspotLabel}>{item.label}</span>
       {discovered && <span className={styles.discoveredMark}>✓</span>}

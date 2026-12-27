@@ -12,7 +12,7 @@ type CollectionPanelProps = {
 
 export function CollectionPanel({ items, onClose, onReview, onDelete }: CollectionPanelProps) {
   return (
-    <div className={styles.hudBackdrop} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+    <div className={`${styles.hudBackdrop} ${styles.collectionBackdrop}`} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section className={`${styles.hud} ${styles.collectionHud}`} role="dialog" aria-modal="true" aria-labelledby="collection-title">
         <div className={styles.collectionSide} aria-hidden="true">
           <span className={styles.collectionIcon}>★</span>
