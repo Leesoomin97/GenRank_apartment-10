@@ -1,81 +1,44 @@
 # Apartment 10
 
-Apartment 10 is a Next.js prototype for exploring the rooms and recommendations
-of ten fictional Brooklyn apartment residents. This stage contains only the
-local Next.js initialization; service features, GenRank API access, Supabase,
-and deployment are intentionally not configured yet.
+Next.js 기반 인터랙티브 아파트 프로토타입입니다. 현재는 **6층 이선의 방**만 구현되어 있으며, 나머지 층·데이터베이스·자동 갱신·배포는 아직 구현되지 않았습니다. 전체 개발 지침은 [상위 AGENTS.md](../AGENTS.md)를 따릅니다.
 
-The authoritative development rules are in the parent repository file
-[`../AGENTS.md`](../AGENTS.md). Read it in full before making changes.
+## 실행 환경
 
-## Runtime
-
-- Node.js `26.13.1` (see [.node-version](./.node-version))
-- npm `11.20.0`
-
-## Install and run
-
-From `D:\Genrank\apartment-10`:
+- Node.js 26.13.1 (`.node-version`), npm 11.20.0
+- Next.js 16.5.3, React 19.3.1, TypeScript, CSS
+- 프로젝트 루트: `D:\Genrank\apartment-10`
 
 ```powershell
+cd D:\Genrank\apartment-10
+$env:npm_config_cache = 'D:\npm-cache'
+$env:TEMP = 'D:\npm-temp'
+$env:TMP = 'D:\npm-temp'
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in a browser.
+브라우저에서 `http://localhost:3000`을 엽니다. 기존에 의존성이 설치되어 있으면 `npm install`은 생략할 수 있습니다. 위 환경변수 설정은 현재 PowerShell 세션에만 적용됩니다.
 
-## Verification
+## 검증
 
 ```powershell
-npm install
-npm run dev
 npm run lint
-npx tsc --noEmit
+npm exec --no -- tsc --noEmit
 npm run build
 ```
 
-## Environment files
+## 6층 데이터
 
-`.env.example` contains only the future server-side variable names.
-`.env.local` is ignored by Git and contains empty values until credentials are
-set locally. Never put secrets in `NEXT_PUBLIC_*` variables.
+화면은 커밋된 `data/room-06-public-snapshot.json`을 서버에서 읽습니다. 이 파일은 저장된 GenRank 응답에서 **화면 표시에 필요한 질문·추천 집계·AI 서비스 결과·인용 링크만 가공한 스냅샷**입니다. 추천 TOP 3은 최근 4주 언급 합계로 자체 집계하며 GenRank 공식 종합 순위가 아닙니다. GenRank API를 실시간 호출하지 않습니다.
 
-## Current scope
+원본 `data/api-responses/questions-results-6f-ko.json`은 Git에서 제외됩니다. 원본 응답을 이미 로컬에 보유한 경우에만 다음 명령으로 공개 스냅샷을 다시 생성할 수 있습니다. 생성된 파일에 비밀값이나 원문 전체가 포함되지 않았는지 검토 후 커밋해야 합니다.
 
-This stage stops at the runnable project skeleton. It does not implement rooms,
-call GenRank, connect Supabase, or deploy the app.
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+node scripts/export-room-06-snapshot.cjs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+추천 카드 저장, 탐방 기록, 캐릭터 위치는 브라우저별 LocalStorage에만 저장되며 로그인·동기화·개인정보 DB는 없습니다. `.env.example`은 서버 측 변수 이름만 보여 주며 `.env.local`은 Git에서 제외됩니다. 비밀값을 브라우저 코드나 공개 저장소에 넣지 마세요.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 현재 범위
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+6층 방·소품 6개·추천 대화창·근거 팝업·보관함·캐릭터 드래그를 제공합니다. DB 연결, 다른 층, 자동 갱신 및 배포는 후속 단계입니다.

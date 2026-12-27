@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">이선의 작업실 임시 배경</title>
+  <desc id="desc">딥블루와 카키 톤의 개발자 작업실</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#243d4b"/><stop offset="1" stop-color="#172c36"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6e5946"/><stop offset="1" stop-color="#342b29"/></linearGradient>
+    <linearGradient id="window" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9ec7d0"/><stop offset="1" stop-color="#38586d"/></linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#wall)"/>
+  <rect y="700" width="1600" height="300" fill="url(#floor)"/>
+  <path d="M0 710h1600" stroke="#1a2024" stroke-width="24"/>
+  <rect x="110" y="125" width="360" height="330" rx="8" fill="#0f2029" stroke="#d0aa69" stroke-width="14"/>
+  <rect x="135" y="150" width="310" height="280" fill="url(#window)"/>
+  <path d="M290 150v280M135 290h310" stroke="#b4d3d3" stroke-width="10" opacity=".7"/>
+  <circle cx="375" cy="215" r="40" fill="#e9c77c" opacity=".7"/>
+  <rect x="850" y="340" width="560" height="36" fill="#a2794f" stroke="#1b252a" stroke-width="10"/>
+  <path d="M900 375v330M1360 375v330" stroke="#382e2c" stroke-width="24"/>
+  <rect x="930" y="210" width="180" height="125" fill="#101a24" stroke="#6fa5a1" stroke-width="8"/>
+  <rect x="1140" y="190" width="220" height="145" fill="#101a24" stroke="#8b83c5" stroke-width="8"/>
+  <path d="M950 235h130M950 265h90M1160 220h170M1160 250h120M1160 280h150" stroke="#72c0be" stroke-width="8" opacity=".8"/>
+  <rect x="760" y="600" width="140" height="94" rx="20" fill="#355c63"/>
+  <path d="M800 600v-65h60v65" fill="none" stroke="#d19b5b" stroke-width="10"/>
+  <rect x="1180" y="530" width="150" height="100" fill="#274d4a"/>
+  <path d="M1180 530c50-80 100-80 150 0" fill="#4c8a70"/>
+  <circle cx="650" cy="210" r="55" fill="#d5a35d" opacity=".45"/>
+  <path d="M650 265v190M590 455h120" stroke="#d5a35d" stroke-width="12"/>
+  <rect x="40" y="650" width="1520" height="50" fill="#15232a" opacity=".75"/>
+</svg>

@@ -38,3 +38,6 @@ Desktop.ini
 
 # Private reference material
 /references/
+
+# Local GenRank API response fixtures (may contain unpublished source data)
+/apartment-10/data/api-responses/
