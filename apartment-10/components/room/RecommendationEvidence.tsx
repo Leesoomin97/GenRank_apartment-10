@@ -35,7 +35,7 @@ export function RecommendationEvidence({ fixture, closeButtonRef, onClose }: Rec
         <div className={styles.hudBody}>
           <div className={`${styles.hudTopline} ${styles.evidenceTopline}`}>
             <h2 className={`${styles.nameplate} ${styles.evidenceHeading}`} id="evidence-title">GENRANK INSIGHT</h2>
-            <button ref={closeButtonRef} className={styles.closeButton} type="button" onClick={onClose} aria-label="추천 근거 닫기">닫기 ×</button>
+            <button ref={closeButtonRef} className={styles.closeButton} type="button" onClick={onClose} aria-label="닫기">×</button>
           </div>
           <div className={styles.evidenceScroll}>
             <div className={styles.evidenceFacts}>

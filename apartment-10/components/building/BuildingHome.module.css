@@ -4,7 +4,7 @@
 .buildingFrame { position: relative; width: 100vw; background: transparent; }
 .time { color: #e2b878; font-size: .82rem; letter-spacing: .12em; }
 .subtitle { color: #ffe9b8; font-size: clamp(.92rem, 2.2vw, 1.35rem); }
-.copy { display: grid; gap: 10px; max-width: 680px; margin: 18px auto 0; color: #d8c8b0; font-family: var(--font-pixel); font-size: .86rem; line-height: 1.7; }
+.copy { display: grid; gap: 10px; max-width: 680px; margin: 18px auto 0; color: #d8c8b0; font-family: var(--font-pixel); font-size: .95rem; line-height: 1.7; }
 .guide { margin-top: 24px; color: #f5d995; font-size: .82rem; }
 .buildingImage { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .introOverlay { position: absolute; top: 2.5%; left: 50%; z-index: 4; width: min(94%, 820px); padding: 18px 24px 22px; border: 0; color: #fff0c9; background: #080a19b8; text-align: center; pointer-events: none; transform: translateX(-50%); }
@@ -38,6 +38,17 @@
   .floorNumber { left: -44%; font-size: clamp(1.35rem, 7vw, 2rem); }
   .floorHint { display: none !important; }
   .buildingSection { width: 100vw; padding: 0; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .introOverlay { top: 1.5%; width: min(90%, 620px); padding: 8px 16px 10px; }
+  .introOverlay h1 { margin: 4px 0; font-size: clamp(2rem, 6vw, 3.4rem); }
+  .subtitle { font-size: clamp(.8rem, 2.8vw, 1.15rem); }
+  .introOverlay .copy { gap: 4px; margin-top: 8px; font-size: clamp(.62rem, 1.65vw, .85rem); line-height: 1.45; }
+  .introOverlay .guide { margin-top: 8px; font-size: .7rem; }
+  .floorNumber { font-size: clamp(1.15rem, 4vw, 2rem); }
+  .floorNavigation { right: clamp(8px, 4vw, 28px); gap: clamp(30px, 10vh, 64px); }
+  .floorNavigation button { width: clamp(82px, 18vh, 112px); height: clamp(82px, 18vh, 112px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .floorHotspot { transition: none; }

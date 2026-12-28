@@ -1,0 +1,58 @@
+.serviceContent {
+  min-height: 100%;
+}
+
+.rotateNotice {
+  display: none;
+}
+
+@media (max-width: 700px) and (orientation: portrait) and (pointer: coarse) {
+  .serviceContent {
+    display: none;
+  }
+
+  .rotateNotice {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-content: center;
+    gap: 12px;
+    padding: 24px;
+    color: #fff0c9;
+    background: #171a31;
+    font-family: var(--font-pixel);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .rotateTitle {
+    margin-bottom: 4px;
+    color: #f5c77e;
+    font-size: clamp(1.5rem, 8vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  .rotateNotice p:not(.rotateTitle) {
+    font-size: clamp(.82rem, 4vw, 1.1rem);
+  }
+
+  .rotateIcon {
+    width: 62px;
+    height: 42px;
+    margin: 0 auto 4px;
+    border: 3px solid #f5c77e;
+    transform: rotate(-18deg);
+    box-shadow: 4px 4px 0 #10162c;
+  }
+
+  .rotateIcon span {
+    display: block;
+    width: 4px;
+    height: 4px;
+    margin: 5px auto;
+    background: #f5c77e;
+    box-shadow: 0 12px 0 #f5c77e;
+  }
+}

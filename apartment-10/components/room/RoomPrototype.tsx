@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { RoomConfig } from "@/lib/shared/types";
 import {
   readSavedRecommendations,
@@ -12,6 +13,7 @@ import {
 } from "@/lib/shared/collection";
 import { readFloorExploration, writeFloorExploration, type FloorExploration } from "@/lib/shared/exploration";
 import type { Recommendation, RecommendationFixture, RoomItem, VoteSummary, VoteType } from "@/lib/shared/types";
+import type { VoteComparisonLoadState } from "@/lib/shared/voteComparison";
 import { CollectionPanel } from "./CollectionPanel";
 import { DialoguePortrait } from "./DialoguePortrait";
 import { DraggableCharacter } from "./DraggableCharacter";
@@ -28,7 +30,8 @@ type RoomPrototypeProps = {
 };
 
 export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
-  const ROOM_ITEM_IDS = room.items.map((item) => item.id);
+  const router = useRouter();
+  const ROOM_ITEM_IDS = useMemo(() => room.items.map((item) => item.id), [room.items]);
   const [welcomeVisible, setWelcomeVisible] = useState(true);
   const [selectedItem, setSelectedItem] = useState<RoomItem | null>(null);
   const [discoveredIds, setDiscoveredIds] = useState<string[]>([]);
@@ -40,6 +43,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
   const [questionOpen, setQuestionOpen] = useState(false);
   const [questionInput, setQuestionInput] = useState("");
   const [votes, setVotes] = useState<Record<string, VoteSummary>>({});
+  const [voteLoadState, setVoteLoadState] = useState<VoteComparisonLoadState>("idle");
   const [voteStatus, setVoteStatus] = useState("");
   const [voteBusy, setVoteBusy] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
@@ -89,7 +93,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
     return () => {
       window.clearTimeout(restoreTimer);
     };
-  }, []);
+  }, [ROOM_ITEM_IDS, room.floor]);
 
   useEffect(() => {
     if (!selectedItem) return;
@@ -145,7 +149,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
     return () => { document.body.style.overflow = previousOverflow; };
   }, [selectedItem, collectionOpen, clearOpen, questionOpen]);
 
-  const handleSelectItem = (item: RoomItem) => {
+  const handleSelectItem = useCallback((item: RoomItem) => {
     if (!explorationLoadedRef.current) {
       explorationRef.current = readFloorExploration(room.floor, ROOM_ITEM_IDS);
       explorationLoadedRef.current = true;
@@ -167,7 +171,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
     setWelcomeVisible(false);
     setEvidenceOpen(false);
     setSelectedItem(item);
-  };
+  }, [ROOM_ITEM_IDS, room.floor]);
 
   const handleWelcomeContinue = () => setWelcomeVisible(false);
 
@@ -190,12 +194,26 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
     writeSavedRecommendations(next);
   };
 
-  const handleReviewSaved = (itemId: string) => {
-    const item = room.items.find((roomItem) => roomItem.id === itemId);
+  const handleReviewSaved = (savedItem: SavedRecommendation) => {
+    if (savedItem.floor !== room.floor) {
+      router.push(`/floor/${savedItem.floor}?itemId=${encodeURIComponent(savedItem.itemId)}`);
+      return;
+    }
+    const item = room.items.find((roomItem) => roomItem.id === savedItem.itemId);
     if (!item) return;
     setCollectionOpen(false);
     handleSelectItem(item);
   };
+
+  useEffect(() => {
+    const itemId = new URLSearchParams(window.location.search).get("itemId");
+    if (!itemId) return;
+    const item = room.items.find((roomItem) => roomItem.id === itemId);
+    if (!item) return;
+    window.history.replaceState(null, "", `/floor/${room.floor}`);
+    const timer = window.setTimeout(() => handleSelectItem(item), 0);
+    return () => window.clearTimeout(timer);
+  }, [handleSelectItem, room.floor, room.items]);
 
   const selectedFixture = selectedItem ? recommendations.find((fixture) => fixture.itemId === selectedItem.id) : undefined;
 
@@ -219,6 +237,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
   useEffect(() => {
     if (!selectedFixture) return;
     const controller = new AbortController();
+    const loadingTimer = window.setTimeout(() => setVoteLoadState("loading"), 0);
     const entityIds = selectedFixture.recommendations.map((recommendation) => recommendation.id.split(":").slice(2).join(":"));
     const params = new URLSearchParams({ floor: String(room.floor), itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityIds: entityIds.join(",") });
     fetch(`/api/votes?${params}`, { signal: controller.signal })
@@ -231,11 +250,20 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
           next[recommendation.id] = body.summaries?.[entityId] ?? { up: 0, down: 0, viewerVote: null };
         }
         setVotes(next);
+        setVoteLoadState("success");
         setVoteStatus("");
       })
-      .catch((error: unknown) => { if (!(error instanceof DOMException && error.name === "AbortError")) setVoteStatus(error instanceof Error ? error.message : "투표 정보를 불러오지 못했습니다."); });
-    return () => controller.abort();
-  }, [selectedFixture]);
+      .catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          setVoteLoadState("error");
+          setVoteStatus(error instanceof Error ? error.message : "투표 정보를 불러오지 못했습니다.");
+        }
+      });
+    return () => {
+      window.clearTimeout(loadingTimer);
+      controller.abort();
+    };
+  }, [room.floor, selectedFixture]);
 
   const handleVote = useCallback(async (recommendation: Recommendation, voteType: VoteType) => {
     if (!selectedFixture || voteBusy) return;
@@ -279,7 +307,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
       </header>
 
       <section className={styles.roomShell} aria-label={`${room.floor}층 ${room.residentName}의 방`}>
-        <div className={styles.roomStage}>
+        <div className={styles.roomStage} onClick={() => { if (welcomeVisible) setWelcomeVisible(false); }}>
           <div className={styles.roomScene} ref={roomSceneRef}>
             <Image className={styles.roomBackground} src={room.backgroundPath} alt={`${room.floor}층 ${room.residentName}의 픽셀 아트 방`} fill priority unoptimized sizes="100vw" />
             <div className={styles.hotspotLayer} aria-label="방 안의 소품">
@@ -299,7 +327,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
             />
           </div>
         </div>
-        <div className={styles.mobileItems} aria-label="6층 소품 바로 선택">
+        <div className={styles.mobileItems} aria-label={`${room.floor}층 소품 바로 선택`}>
           {room.items.map((item) => (
             <button key={item.id} className={styles.mobileItemButton} type="button" onClick={() => handleSelectItem(item)} aria-label={`${item.label} 소품 열기`}>
               <Image src={item.assetPath} alt="" width={28} height={28} unoptimized />
@@ -348,6 +376,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
           onShowEvidence={() => setEvidenceOpen(true)}
           onToggleSave={handleToggleSave}
           votes={votes}
+          voteLoadState={voteLoadState}
           onVote={handleVote}
           voteStatus={voteStatus}
         />

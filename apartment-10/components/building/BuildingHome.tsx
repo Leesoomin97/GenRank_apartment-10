@@ -34,7 +34,7 @@ function rememberScroll() {
 
 function FloorHotspot({ windowData }: { windowData: FloorWindow }) {
   const [loading, setLoading] = useState(false);
-  const isActive = windowData.floor === 6 || windowData.floor === 7;
+  const isActive = true;
 
   return (
     <>
@@ -92,16 +92,16 @@ export function BuildingHome() {
   return (
     <main className={styles.page}>
       <div className={styles.semanticIntro}>
-        APARTMENT 10 · 열 명의 이웃과 함께하는 열 가지 취향. 원하는 제품과 서비스의 AI 추천 결과를 빠르게 확인하고 관련 페이지로 이동해 보세요. 추천·비추천 투표로 브루클린 이웃들과 다른 유저들의 선택을 도와주세요. 불이 켜진 창문을 눌러 이웃을 만나보세요.
+        APARTMENT 10 · 과연 모두가 AI의 추천에 만족할까요? 열 명의 이웃과 함께 제품과 서비스를 탐색하며 AI 추천 결과를 확인해 보세요. 추천·비추천 투표로 브루클린 이웃들과 다른 유저들의 선택을 도와주세요. 불이 켜진 창문을 눌러 이웃을 만나보세요.
       </div>
       <section className={styles.buildingSection} aria-label="Apartment 10 층 선택">
         <div className={styles.buildingFrame}>
           <Image data-building-image className={styles.buildingImage} src="/assets/building/apartment-exterior.png" alt="저녁의 브루클린 10층 아파트 외관" width={887} height={1774} priority unoptimized sizes="100vw" />
           <header className={styles.introOverlay}>
               <h1>APARTMENT 10</h1>
-              <p className={styles.subtitle}>열 명의 이웃과 함께하는 열 가지 취향</p>
+              <p className={styles.subtitle}>과연 모두가 AI의 추천에 만족할까요?</p>
               <div className={styles.copy}>
-                <p>원하는 제품과 서비스의 AI 추천 결과를 빠르게 확인하고 관련 페이지로 이동해 보세요.</p>
+                <p>열 명의 이웃과 함께 제품과 서비스를 탐색하며 AI 추천 결과를 확인해 보세요.</p>
                 <p>추천·비추천 투표로 브루클린 이웃들과 다른 유저들의 선택을 도와주세요.</p>
               </div>
               <p className={styles.guide}>불이 켜진 창문을 눌러 이웃을 만나보세요.</p>

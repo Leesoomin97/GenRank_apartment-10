@@ -25,12 +25,21 @@ function isSavedRecommendation(value: unknown): value is SavedRecommendation {
   );
 }
 
+function normalizeSavedFloor(item: SavedRecommendation): SavedRecommendation {
+  const match = /^floor-(\d+)-/.exec(item.itemId);
+  if (!match) return item;
+  const floor = Number(match[1]);
+  return Number.isInteger(floor) && floor >= 1 && floor <= 10 && item.floor !== floor
+    ? { ...item, floor }
+    : item;
+}
+
 export function readSavedRecommendations(): SavedRecommendation[] {
   try {
     const raw = window.localStorage.getItem(COLLECTION_STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(isSavedRecommendation) : [];
+    return Array.isArray(parsed) ? parsed.filter(isSavedRecommendation).map(normalizeSavedFloor) : [];
   } catch {
     return [];
   }

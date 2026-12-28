@@ -91,10 +91,11 @@
 
 .hudBackdrop { position: fixed; inset: 0; z-index: 20; background: transparent; }
 .hud { position: absolute; right: 0; bottom: 0; left: 0; height: var(--dialogue-hud-height); border: 4px double #f0cb88; color: #fff3d9; background: #1b203d; box-shadow: inset 0 0 0 3px #12172e, 0 -8px 20px #11132180; }
+.recommendationHud { height: clamp(440px, 50dvh, 520px); }
 .hudBody { position: relative; z-index: 2; width: calc(100% - clamp(240px, 24vw, 400px)); height: 100%; display: flex; flex-direction: column; overflow: hidden; padding: 10px clamp(12px, 2vw, 32px) 8px; }
 .hudTopline { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex: 0 0 auto; }
 .closeButton, .saveButton, .deleteButton { border: 1px solid #e7c788; color: #fff0c9; background: #202744; cursor: pointer; font: inherit; }
-.closeButton { min-height: 36px; padding: 5px 12px; font-size: .76rem; }
+.closeButton { width: 36px; height: 36px; display: inline-grid; place-items: center; padding: 0; font-size: 1.35rem; font-weight: 800; line-height: 1; }
 .closeButton:hover, .closeButton:focus-visible, .saveButton:hover, .saveButton:focus-visible, .deleteButton:hover, .deleteButton:focus-visible { outline: 2px solid #f5c77e; outline-offset: 2px; color: #f5c77e; }
 .dialogue { flex: 0 0 auto; margin: 16px 0 24px; font-size: clamp(.88rem, 1.35vw, 1.45rem); line-height: 1.5; }
 .recommendationHeader { flex: 0 0 auto; margin-bottom: 12px; }
@@ -125,8 +126,19 @@
 .voteUpActive { color: #17213d; border-color: #f5c77e; background: #f5c77e; }
 .voteDownActive { color: #fff0c9; border-color: #a76558; background: #713f3c; }
 .voteStatus { margin: 4px 0 0; color: #d1c5b5; font-size: .62rem; }
+.neighborComparison { flex: 0 0 auto; margin: 8px 0 10px; padding: 8px 10px; border: 1px solid #d9b875; color: #fff0c9; background: #242d52; line-height: 1.5; }
+.neighborComparisonMobile { display: none; }
+.neighborComparisonHeading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.neighborComparisonHeading strong { color: #f0cb88; font-size: .9rem; font-weight: 700; }
+.neighborComparisonHeading span { color: #d2c3ad; font-size: .6rem; }
+.neighborComparison p { margin-top: 4px; font-size: 1.1rem; line-height: 1.45; }
+.recommendationScroll { min-width: 0; min-height: 0; flex: 1 1 auto; overflow-y: auto; scrollbar-width: none; }
+.recommendationScroll::-webkit-scrollbar { display: none; }
+.recommendationHud .hudBody { overflow: hidden; }
 .characterSpeechBubble { position: absolute; right: 82%; top: 3%; z-index: 4; width: clamp(280px, 22vw, 340px); height: 76px; display: grid; place-content: center; gap: 2px; padding: 8px 14px; border: 3px solid #e7c788; color: #fff0c9; background: #1b203d; box-shadow: 4px 4px 0 #10162c; cursor: pointer; font: inherit; font-size: clamp(1.125rem, 1.35vw, 1.25rem); line-height: 1.25; text-align: center; }
 .characterSpeechBubble::after { content: ""; position: absolute; right: -12px; bottom: 15px; width: 16px; height: 16px; border-top: 3px solid #e7c788; border-right: 3px solid #e7c788; background: #1b203d; transform: rotate(45deg); }
+.characterSpeechBubbleRight { right: auto; left: 82%; }
+.characterSpeechBubbleRight::after { right: auto; left: -12px; transform: rotate(225deg); }
 .characterSpeechBubble:focus-visible { outline: 2px solid #f5c77e; outline-offset: 2px; }
 .questionHud { height: clamp(260px, 28dvh, 280px); }
 .questionHud .hudBody { width: calc(100% - clamp(240px, 24vw, 400px)); padding-top: 12px; }
@@ -151,7 +163,7 @@
 .citationList { display: grid; gap: 5px; margin: 0; padding: 0 0 6px 20px; }
 .citationList li { line-height: 1.3; }
 .citationList small { display: block; overflow: hidden; color: #a9a4a8; text-overflow: ellipsis; white-space: nowrap; }
-.dialoguePortrait { position: absolute; right: 0; bottom: -3px; z-index: 1; width: clamp(240px, 24vw, 400px); height: auto; max-height: 145%; object-fit: contain; object-position: bottom right; image-rendering: pixelated; pointer-events: none; }
+.dialoguePortrait { position: absolute; right: 0; bottom: -3px; z-index: 1; width: clamp(240px, 24vw, 400px); height: auto; object-fit: contain; object-position: bottom right; image-rendering: pixelated; pointer-events: none; }
 
 .evidenceBackdrop, .clearBackdrop { display: grid; place-items: center; padding: 12px; background: #080c1bbc; }
 .evidenceHud { position: fixed; top: 50%; right: auto; bottom: auto; left: 50%; width: min(900px, 92vw); max-width: 900px; height: min(680px, 85dvh); max-height: 85dvh; overflow: hidden; transform: translate(-50%, -50%); }
@@ -242,6 +254,10 @@
   .voteButton { min-height: 36px; font-size: .56rem; }
   .characterSpeechBubble { right: auto; left: 82%; width: 210px; height: 62px; font-size: .78rem; }
   .characterSpeechBubble::after { right: auto; left: -12px; transform: rotate(225deg); }
+  .characterSpeechBubbleRight { right: auto; left: 82%; }
+  .characterSpeechBubbleRight::after { right: auto; left: -12px; transform: rotate(225deg); }
+  .characterSpeechBubbleLeft { right: 82%; left: auto; }
+  .characterSpeechBubbleLeft::after { right: -12px; left: auto; transform: rotate(45deg); }
   .questionHud { height: min(280px, 42dvh); }
   .questionHud .hudBody { width: 100%; }
   .questionForm { width: 100%; }
@@ -268,6 +284,99 @@
   .metaGrid { margin: 2px 0 4px; }
   .rankCard { min-height: 43px; }
   .evidenceHud { height: min(680px, 85dvh); }
+}
+
+@media (max-width: 900px) and (orientation: landscape) and (pointer: coarse) {
+  .page { --dialogue-hud-height: max(220px, min(68dvh, 300px)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .siteHeader { flex-basis: 39px; gap: 8px; padding: 0 8px; }
+  .brand, .floorTitle, .collectionButton { font-size: .72rem; }
+  .roomStage { flex: 1; min-height: 0; }
+  .roomScene { width: min(100%, calc((100dvh - 39px) * 1672 / 941)); }
+  .mobileItems { display: none; }
+  .hud, .welcomeHud { border: 3px double #f0cb88; background: #1b203d; }
+  .welcomeHud { height: max(105px, min(27dvh, 133px)); min-height: 0; padding: 10px 160px 10px 14px; }
+  .welcomeHud p { margin-top: 8px; font-size: .72rem; line-height: 1.45; }
+  .welcomeHud .portraitAnchor { height: max(105px, min(27dvh, 133px)); }
+  .hudBody { padding: 6px 8px; }
+  .dialoguePortrait { top: auto; right: 0; bottom: -3px; width: 182px; max-height: 230px; }
+  .nameplate { min-width: 60px; padding: 3px 8px; font-size: .72rem; }
+  .hudBody { width: 78%; padding: 2px 8px 8px; overflow-y: auto; scrollbar-width: none; border: 0; }
+  .hudBody::-webkit-scrollbar { display: none; }
+  .dialoguePortrait { width: 182px; max-height: none; }
+  .recommendationHud .hudBody { height: auto; max-height: calc(100dvh - 4px); display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
+  .dialogue { max-width: calc(100% - 150px); margin: 5px 0 8px; font-size: .7rem; }
+  .hud:not(.questionHud) .dialogue { font-size: .9rem; font-weight: 400; line-height: 1.5; }
+  .recommendationHeader { margin-bottom: 4px; }
+  .recommendationHud { height: auto; min-height: 0; max-height: calc(100dvh - 4px); }
+  .recommendationHud .hudBody { padding-top: 2px; padding-bottom: 4px; }
+  .recommendationHud .recommendationScroll { min-height: 0; flex: none; overflow-y: auto; }
+  .recommendationHud .nameplate { font-size: .72rem; }
+  .welcomeHud p, .hud.recommendationHud .dialogue, .questionHud .dialogue { font-size: .7rem; font-weight: 400; line-height: 1.5; }
+  .hud.recommendationHud .dialogue { margin-top: 3px; margin-bottom: 6px; line-height: 1.2; }
+  .recommendationHeader h2 { font-size: .44rem; font-weight: 700; line-height: 1.2; }
+  .recommendationHeader .eyebrow { margin-bottom: 6px; font-size: .44rem; font-weight: 800; line-height: 1.2; }
+  .recommendationHeader { margin-bottom: 3px; }
+  .rankings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .rankCard { min-height: 0; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; row-gap: 2px; column-gap: 4px; padding: 2px 4px; }
+  .rankNumber { width: 18px; height: 19px; font-size: .64rem; }
+  .rankInfo { gap: 2px; align-self: center; }
+  .rankInfo strong { display: -webkit-box; overflow: visible; font-size: .55rem; font-weight: 700; line-height: 1.2; white-space: normal; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: unset; }
+  .rankInfo span { font-size: .44rem; line-height: 1.1; }
+  .rankNameRow { display: block; line-height: 1.2; }
+  .rankNameRow strong { display: inline; overflow: visible; }
+  .rankInfo .externalLinkIcon { display: inline; margin-left: 2px; color: #f7d495; font-size: .33rem; line-height: 1; vertical-align: super; }
+  .closeButton { position: relative; min-height: 44px; min-width: 44px; width: 44px; height: 44px; padding: 0; border: 0; color: transparent; background: transparent; font-size: 1.1rem; transform: none; }
+  .closeButton::before { content: ""; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; border: 1px solid #e7c788; background: #202744; transform: translate(-50%, -50%); }
+  .closeButton::after { content: "×"; position: absolute; top: 50%; left: 50%; z-index: 1; width: 24px; height: 24px; display: grid; place-items: center; color: #fff0c9; font-size: 1.1rem; font-weight: 800; line-height: 1; transform: translate(-50%, -50%); }
+  .closeButton:hover::after, .closeButton:focus-visible::after { color: #f5c77e; }
+  .recommendationHud .closeButton, .questionHud .closeButton, .evidenceHud .closeButton, .collectionHud .closeButton { font-size: 1.1rem; font-weight: 800; line-height: 1; }
+  .saveButton { width: 30px; height: 30px; min-width: 30px; min-height: 30px; box-sizing: border-box; transform: none; }
+  .saveButton > span:first-child { font-size: .95rem; }
+  .saveLabel { font-size: .31rem; }
+  .voteControls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; margin: 0; align-self: stretch; }
+  .voteButton { height: 26px; min-height: 26px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0; font-size: .44rem; line-height: 1.1; transform: none; }
+  .neighborComparison { margin: 0; padding: 4px 7px; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; align-content: flex-start; }
+  .recommendationScroll > .neighborComparison { display: none; }
+  .neighborComparisonMobile { display: flex; grid-column: 1; grid-row: 1; }
+  .hudFooter { display: grid; grid-template-columns: minmax(0, 6.5fr) minmax(0, 1.75fr) minmax(0, 1.75fr); grid-template-rows: auto auto; align-items: stretch; flex-shrink: 0; gap: 4px 6px; margin-top: 5px; padding-top: 0; padding-bottom: env(safe-area-inset-bottom); border-top: 0; font-size: .52rem; }
+  .hudSource { grid-column: 1 / -1; grid-row: 2; }
+  .hudActions { display: contents; }
+  .hudActions .originalLinkButton, .hudActions .evidenceButton { width: 100%; min-width: 0; min-height: 0; height: 100%; padding: 3px 4px; white-space: normal; overflow-wrap: anywhere; text-align: center; line-height: 1.25; }
+  .hudActions .originalLinkButton { grid-column: 2; grid-row: 1; }
+  .hudActions .evidenceButton { grid-column: 3; grid-row: 1; }
+  .hudFooter .originalLinkButton, .evidenceButton { min-height: 32px; padding: 3px 7px; font-size: .55rem; }
+  .questionHud { height: max(170px, min(44dvh, 210px)); }
+  .questionHud .dialoguePortrait { top: auto; }
+  .questionHud .hudBody { width: 78%; }
+  .questionForm { width: 86%; flex-direction: row; }
+  .questionForm input, .questionForm button { min-height: 44px; font-size: .82rem; }
+  .questionHint { margin-top: 4px; font-size: .56rem; line-height: 1.2; }
+  .collectionHud { width: min(80vw, calc(100vw - 24px)); height: min(75dvh, calc(100dvh - 24px)); grid-template-columns: 80px minmax(0, 1fr); }
+  .collectionHud .hudBody { min-width: 0; padding: 10px 12px; overflow: hidden; }
+  .collectionSide { gap: 8px; padding: 14px 4px; font-size: .53rem; line-height: 1.2; }
+  .collectionIcon { width: 48px; height: 48px; font-size: 1.3rem; }
+  .collectionHud .eyebrow { margin-bottom: 4px; font-size: .56rem; line-height: 1.2; }
+  .collectionHud h2 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+  .collectionIntro { margin: 8px 0; font-size: .65rem; line-height: 1.3; }
+  .collectionList { min-height: 0; flex: 1 1 auto; grid-auto-rows: max-content; align-content: start; overflow-x: hidden; overflow-y: auto; }
+  .collectionItem { min-width: 0; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 6px; padding: 6px; }
+  .collectionInfo { min-width: 0; overflow: visible; }
+  .collectionInfo strong { overflow: visible; overflow-wrap: anywhere; text-overflow: clip; white-space: normal; font-size: .83rem; line-height: 1.2; }
+  .collectionInfo span, .collectionInfo small { font-size: .6rem; line-height: 1.2; }
+  .collectionActions { grid-column: auto; min-width: 0; display: flex; gap: 4px; flex-shrink: 0; }
+  .collectionActions .saveButton, .collectionActions .deleteButton { width: auto; height: 30px; min-width: 0; min-height: 30px; flex-shrink: 0; padding: 4px 8px; white-space: nowrap; font-size: .6rem; line-height: 1.2; }
+  .collectionItem .rankNumber { font-size: .54rem; }
+  .hudSource { text-align: left; padding-bottom: 0; }
+  .neighborComparisonHeading { flex-wrap: nowrap; min-width: 0; }
+  .neighborComparisonHeading strong { font-size: .52rem; font-weight: 700; line-height: 1.2; }
+  .neighborComparisonHeading span { min-width: 0; overflow-wrap: anywhere; font-size: .43rem; line-height: 1.1; }
+  .neighborComparison p { margin-top: 3px; font-size: .64rem; line-height: 1.2; }
+  .characterSpeechBubble { right: auto; left: 82%; width: 126px; height: 48px; padding: 4px 6px; font-size: .75rem; line-height: 1.2; }
+  .characterSpeechBubble::after { right: auto; left: -10px; bottom: 11px; width: 13px; height: 13px; transform: rotate(225deg); }
+  .characterSpeechBubbleRight { right: auto; left: 82%; }
+  .characterSpeechBubbleRight::after { right: auto; left: -10px; transform: rotate(225deg); }
+  .characterSpeechBubbleLeft { right: 82%; left: auto; }
+  .characterSpeechBubbleLeft::after { right: -10px; left: auto; transform: rotate(45deg); }
 }
 
 @media (max-width: 350px) {
@@ -302,6 +411,7 @@
 .mobileItemButton,
 .questionForm,
 .questionHint,
+.neighborComparison,
 .clearClose,
 .clearAction {
   font-family: var(--font-pixel);
