@@ -25,5 +25,9 @@ require.extensions[".ts"] = (module, filename) => {
 const { buildRoom06SnapshotFromLocalResponse } = require(path.join(root, "lib/server/genrankRoom06.ts"));
 const snapshot = buildRoom06SnapshotFromLocalResponse();
 if (snapshot.length !== 6) throw new Error(`Expected 6 room items, received ${snapshot.length}`);
-fs.writeFileSync(path.join(root, "data/room-06-public-snapshot.json"), `${JSON.stringify(snapshot, null, 2)}\n`);
-console.log(`Exported ${snapshot.length} display fixtures without raw AI answer text.`);
+if (process.argv.includes("--json")) {
+  process.stdout.write(JSON.stringify(snapshot));
+} else {
+  fs.writeFileSync(path.join(root, "data/room-06-public-snapshot.json"), `${JSON.stringify(snapshot, null, 2)}\n`);
+  console.log(`Exported ${snapshot.length} display fixtures without raw AI answer text.`);
+}

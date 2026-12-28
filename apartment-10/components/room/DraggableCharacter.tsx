@@ -13,15 +13,18 @@ type Props = {
   placement: CharacterPlacement;
   sceneRef: RefObject<HTMLDivElement | null>;
   onStorageError?: () => void;
+  showBubble?: boolean;
+  onDoubleClick?: () => void;
 };
 
 type ActiveDrag = { pointerId: number; offsetX: number; offsetY: number };
 
-export function DraggableCharacter({ floor, name, src, placement, sceneRef, onStorageError }: Props) {
+export function DraggableCharacter({ floor, name, src, placement, sceneRef, onStorageError, showBubble = false, onDoubleClick }: Props) {
   const [position, setPosition] = useState<NormalizedPosition>(placement.initial);
   const [dragging, setDragging] = useState(false);
   const positionRef = useRef(position);
   const dragRef = useRef<ActiveDrag | null>(null);
+  const draggedRef = useRef(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -57,6 +60,7 @@ export function DraggableCharacter({ floor, name, src, placement, sceneRef, onSt
       offsetX: event.clientX - (scene.left + current.x * scene.width),
       offsetY: event.clientY - (scene.top + current.y * scene.height),
     };
+    draggedRef.current = false;
     event.currentTarget.setPointerCapture(event.pointerId);
     setDragging(true);
   }
@@ -71,9 +75,15 @@ export function DraggableCharacter({ floor, name, src, placement, sceneRef, onSt
       x: (event.clientX - drag.offsetX - scene.left) / scene.width,
       y: (event.clientY - drag.offsetY - scene.top) / scene.height,
     });
+    draggedRef.current = true;
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onDoubleClick?.();
+      return;
+    }
     const delta = event.shiftKey ? 0.05 : 0.02;
     const direction = {
       ArrowLeft: [-delta, 0],
@@ -108,7 +118,21 @@ export function DraggableCharacter({ floor, name, src, placement, sceneRef, onSt
         onPointerCancel={(event) => finishDrag(event.pointerId)}
         onLostPointerCapture={(event) => finishDrag(event.pointerId)}
         onKeyDown={handleKeyDown}
+        onDoubleClick={() => { if (!draggedRef.current) onDoubleClick?.(); }}
       />
+      {showBubble && (
+        <button
+          className={styles.characterSpeechBubble}
+          type="button"
+          onPointerDown={(event) => event.stopPropagation()}
+          onClick={(event) => event.stopPropagation()}
+          onDoubleClick={(event) => { event.stopPropagation(); onDoubleClick?.(); }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onDoubleClick?.(); }
+          }}
+          aria-label="이선에게 추가 질문하기"
+        ><span>더 궁금한 게 있다면</span><span>나를 두 번 눌러줘!</span></button>
+      )}
     </div>
   );
 }

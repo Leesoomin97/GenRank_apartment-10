@@ -1,6 +1,6 @@
-import { RoomPrototype } from "@/components/room/RoomPrototype";
-import { getRoom06Recommendations } from "@/lib/server/genrankRoom06";
+import { BuildingHome } from "@/components/building/BuildingHome";
+import { Suspense } from "react";
 
 export default function Home() {
-  return <RoomPrototype recommendations={getRoom06Recommendations()} />;
+  return <Suspense><BuildingHome /></Suspense>;
 }

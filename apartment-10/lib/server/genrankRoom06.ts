@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { room06 } from "@/data/rooms";
+import type { RoomConfig } from "@/lib/shared/types";
 import type {
   Recommendation,
   RecommendationCitation,
@@ -9,6 +10,7 @@ import type {
   RecommendationTargetType,
 } from "@/lib/shared/types";
 import { selectRelatedInfoLink } from "./relatedInfoLink";
+import { getRoom06RecommendationsFromDatabase, getRoomRecommendationsFromDatabase } from "./room06Database";
 
 type ApiEntity = {
   id: string;
@@ -209,6 +211,21 @@ export function buildRoom06SnapshotFromLocalResponse(): RecommendationFixture[] 
 
 export function getRoom06Recommendations(): RecommendationFixture[] {
   return JSON.parse(readFileSync(publicSnapshotFile, "utf8")) as RecommendationFixture[];
+}
+
+export async function getRoom06RecommendationsForScreen(): Promise<RecommendationFixture[]> {
+  if (process.env.DATABASE_READ_URL || process.env.DATABASE_URL) {
+    return getRoom06RecommendationsFromDatabase();
+  }
+  return getRoom06Recommendations();
+}
+
+export async function getRoomRecommendationsForScreen(room: RoomConfig): Promise<RecommendationFixture[]> {
+  if (process.env.DATABASE_READ_URL || process.env.DATABASE_URL) {
+    return getRoomRecommendationsFromDatabase(room);
+  }
+  if (room.floor === 6) return getRoom06Recommendations();
+  throw new Error(`No public fallback snapshot is configured for floor ${room.floor}`);
 }
 
 export function getRoom06Recommendation(itemId: string) {

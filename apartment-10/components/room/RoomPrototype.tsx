@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { room06 } from "@/data/rooms";
+import type { RoomConfig } from "@/lib/shared/types";
 import {
   readSavedRecommendations,
   toggleSavedRecommendation,
@@ -10,7 +11,7 @@ import {
   type SavedRecommendation,
 } from "@/lib/shared/collection";
 import { readFloorExploration, writeFloorExploration, type FloorExploration } from "@/lib/shared/exploration";
-import type { Recommendation, RecommendationFixture, RoomItem } from "@/lib/shared/types";
+import type { Recommendation, RecommendationFixture, RoomItem, VoteSummary, VoteType } from "@/lib/shared/types";
 import { CollectionPanel } from "./CollectionPanel";
 import { DialoguePortrait } from "./DialoguePortrait";
 import { DraggableCharacter } from "./DraggableCharacter";
@@ -18,16 +19,16 @@ import { ExplorationClearPanel } from "./ExplorationClearPanel";
 import { Hotspot } from "./Hotspot";
 import { RecommendationEvidence } from "./RecommendationEvidence";
 import { RecommendationHud } from "./RecommendationHud";
+import { AdditionalQuestionHud } from "./AdditionalQuestionHud";
 import styles from "./RoomPrototype.module.css";
 
-const WELCOME_DURATION_MS = 2800;
-const ROOM_ITEM_IDS = room06.items.map((item) => item.id);
-
 type RoomPrototypeProps = {
+  room: RoomConfig;
   recommendations: RecommendationFixture[];
 };
 
-export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
+export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
+  const ROOM_ITEM_IDS = room.items.map((item) => item.id);
   const [welcomeVisible, setWelcomeVisible] = useState(true);
   const [selectedItem, setSelectedItem] = useState<RoomItem | null>(null);
   const [discoveredIds, setDiscoveredIds] = useState<string[]>([]);
@@ -35,12 +36,19 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
   const [collectionOpen, setCollectionOpen] = useState(false);
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [questionOpen, setQuestionOpen] = useState(false);
+  const [questionInput, setQuestionInput] = useState("");
+  const [votes, setVotes] = useState<Record<string, VoteSummary>>({});
+  const [voteStatus, setVoteStatus] = useState("");
+  const [voteBusy, setVoteBusy] = useState(false);
   const [storageMessage, setStorageMessage] = useState("");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const roomSceneRef = useRef<HTMLDivElement>(null);
   const evidenceButtonRef = useRef<HTMLButtonElement>(null);
   const evidenceCloseButtonRef = useRef<HTMLButtonElement>(null);
   const clearCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const questionCloseButtonRef = useRef<HTMLButtonElement>(null);
   const lastItemTriggerRef = useRef<HTMLElement | null>(null);
   const explorationRef = useRef<FloorExploration>({ discoveredIds: [], completed: false });
   const explorationLoadedRef = useRef(false);
@@ -72,16 +80,14 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
     const restoreTimer = window.setTimeout(() => {
       setSavedRecommendations(readSavedRecommendations());
       if (!explorationLoadedRef.current) {
-        const progress = readFloorExploration(room06.floor, ROOM_ITEM_IDS);
+        const progress = readFloorExploration(room.floor, ROOM_ITEM_IDS);
         explorationRef.current = progress;
         explorationLoadedRef.current = true;
         setDiscoveredIds(progress.discoveredIds);
       }
     }, 0);
-    const timer = window.setTimeout(() => setWelcomeVisible(false), WELCOME_DURATION_MS);
     return () => {
       window.clearTimeout(restoreTimer);
-      window.clearTimeout(timer);
     };
   }, []);
 
@@ -133,15 +139,15 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
   }, [clearOpen, handleCloseClear]);
 
   useEffect(() => {
-    if (!selectedItem && !collectionOpen && !clearOpen) return;
+    if (!selectedItem && !collectionOpen && !clearOpen && !questionOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = previousOverflow; };
-  }, [selectedItem, collectionOpen, clearOpen]);
+  }, [selectedItem, collectionOpen, clearOpen, questionOpen]);
 
   const handleSelectItem = (item: RoomItem) => {
     if (!explorationLoadedRef.current) {
-      explorationRef.current = readFloorExploration(room06.floor, ROOM_ITEM_IDS);
+      explorationRef.current = readFloorExploration(room.floor, ROOM_ITEM_IDS);
       explorationLoadedRef.current = true;
     }
     const current = explorationRef.current;
@@ -150,7 +156,7 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
     const nextProgress = { discoveredIds: nextIds, completed: current.completed || firstCompletion };
     explorationRef.current = nextProgress;
     setDiscoveredIds(nextIds);
-    if (!writeFloorExploration(room06.floor, nextProgress)) {
+    if (!writeFloorExploration(room.floor, nextProgress)) {
       setStorageMessage("브라우저 저장소를 사용할 수 없어 탐방 기록을 이 기기에서 유지하지 못해.");
     }
     if (firstCompletion) clearPendingRef.current = true;
@@ -163,6 +169,8 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
     setSelectedItem(item);
   };
 
+  const handleWelcomeContinue = () => setWelcomeVisible(false);
+
   const handleToggleSave = (recommendation: Recommendation) => {
     if (!selectedItem) return;
     const next = toggleSavedRecommendation(
@@ -170,7 +178,7 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
       recommendation,
       selectedItem.id,
       selectedItem.label,
-      room06.floor,
+      room.floor,
     );
     setSavedRecommendations(next);
     setStorageMessage(writeSavedRecommendations(next) ? "보관함에 반영했어." : "브라우저 저장소를 사용할 수 없어. 잠시만 기억해 줘.");
@@ -183,7 +191,7 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
   };
 
   const handleReviewSaved = (itemId: string) => {
-    const item = room06.items.find((roomItem) => roomItem.id === itemId);
+    const item = room.items.find((roomItem) => roomItem.id === itemId);
     if (!item) return;
     setCollectionOpen(false);
     handleSelectItem(item);
@@ -191,11 +199,72 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
 
   const selectedFixture = selectedItem ? recommendations.find((fixture) => fixture.itemId === selectedItem.id) : undefined;
 
+  const handleOpenQuestion = useCallback(() => {
+    setWelcomeVisible(false);
+    setSelectedItem(null);
+    setEvidenceOpen(false);
+    setQuestionOpen(true);
+  }, []);
+
+  const handleCloseQuestion = useCallback(() => {
+    setQuestionOpen(false);
+    window.setTimeout(() => roomSceneRef.current?.querySelector<HTMLButtonElement>("button[class*='characterDragHandle']")?.focus(), 0);
+  }, []);
+
+  const handleQuestionSearch = useCallback(() => {
+    const query = questionInput.trim();
+    if (query) window.open(`https://www.genrank.com/ko-kr/search?q=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
+  }, [questionInput]);
+
+  useEffect(() => {
+    if (!selectedFixture) return;
+    const controller = new AbortController();
+    const entityIds = selectedFixture.recommendations.map((recommendation) => recommendation.id.split(":").slice(2).join(":"));
+    const params = new URLSearchParams({ floor: String(room.floor), itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityIds: entityIds.join(",") });
+    fetch(`/api/votes?${params}`, { signal: controller.signal })
+      .then(async (result) => {
+        const body = await result.json() as { summaries?: Record<string, VoteSummary>; error?: string };
+        if (!result.ok) throw new Error(body.error ?? "투표 정보를 불러오지 못했습니다.");
+        const next: Record<string, VoteSummary> = {};
+        for (const recommendation of selectedFixture.recommendations) {
+          const entityId = recommendation.id.split(":").slice(2).join(":");
+          next[recommendation.id] = body.summaries?.[entityId] ?? { up: 0, down: 0, viewerVote: null };
+        }
+        setVotes(next);
+        setVoteStatus("");
+      })
+      .catch((error: unknown) => { if (!(error instanceof DOMException && error.name === "AbortError")) setVoteStatus(error instanceof Error ? error.message : "투표 정보를 불러오지 못했습니다."); });
+    return () => controller.abort();
+  }, [selectedFixture]);
+
+  const handleVote = useCallback(async (recommendation: Recommendation, voteType: VoteType) => {
+    if (!selectedFixture || voteBusy) return;
+    setVoteBusy(true);
+    try {
+      const entityId = recommendation.id.split(":").slice(2).join(":");
+      const result = await fetch("/api/votes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ floor: room.floor, itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityId, voteType }) });
+      const body = await result.json() as { summary?: VoteSummary; error?: string };
+      if (!result.ok || !body.summary) throw new Error(body.error ?? "투표를 저장하지 못했습니다.");
+      setVotes((current) => ({ ...current, [recommendation.id]: body.summary! }));
+      setVoteStatus("");
+    } catch (error) {
+      setVoteStatus(error instanceof Error ? error.message : "투표를 저장하지 못했습니다.");
+    } finally { setVoteBusy(false); }
+  }, [room.floor, selectedFixture, voteBusy]);
+
+  useEffect(() => {
+    if (!questionOpen) return;
+    const timer = window.setTimeout(() => questionCloseButtonRef.current?.focus(), 0);
+    const handleKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") handleCloseQuestion(); };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => { window.clearTimeout(timer); window.removeEventListener("keydown", handleKeyDown); };
+  }, [questionOpen, handleCloseQuestion]);
+
   return (
     <main className={styles.page}>
       <header className={styles.siteHeader}>
-        <div className={styles.brand}>← <span>Apartment 10</span></div>
-        <h1 className={styles.floorTitle}>6F · ETHAN</h1>
+        <Link className={styles.brand} href="/?return=room" scroll={false} aria-label="아파트로 돌아가기" onClick={() => setLeaving(true)}>← <span>Apartment 10</span></Link>
+        <h1 className={styles.floorTitle}>{room.floor}F · {room.residentCode}</h1>
         <div className={styles.headerStatus}>
           <button
             className={styles.collectionButton}
@@ -209,27 +278,29 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
         </div>
       </header>
 
-      <section className={styles.roomShell} aria-label="6층 이선의 방">
+      <section className={styles.roomShell} aria-label={`${room.floor}층 ${room.residentName}의 방`}>
         <div className={styles.roomStage}>
           <div className={styles.roomScene} ref={roomSceneRef}>
-            <Image className={styles.roomBackground} src={room06.backgroundPath} alt="브루클린 야경이 보이는 이선의 픽셀 아트 작업실" fill priority unoptimized sizes="100vw" />
+            <Image className={styles.roomBackground} src={room.backgroundPath} alt={`${room.floor}층 ${room.residentName}의 픽셀 아트 방`} fill priority unoptimized sizes="100vw" />
             <div className={styles.hotspotLayer} aria-label="방 안의 소품">
-              {room06.items.map((item) => (
+              {room.items.map((item) => (
                 <Hotspot key={item.id} item={item} discovered={discoveredIds.includes(item.id)} onSelect={handleSelectItem} />
               ))}
             </div>
             <DraggableCharacter
-              floor={room06.floor}
-              name="이선"
-              src={room06.characterPath}
-              placement={room06.characterPlacement}
+              floor={room.floor}
+              name={room.residentName}
+              src={room.characterPath}
+              placement={room.characterPlacement}
               sceneRef={roomSceneRef}
               onStorageError={() => setStorageMessage("브라우저 저장소를 사용할 수 없어 캐릭터 위치를 유지하지 못해.")}
+              showBubble={!welcomeVisible && !selectedItem && !collectionOpen && !clearOpen && !questionOpen}
+              onDoubleClick={handleOpenQuestion}
             />
           </div>
         </div>
         <div className={styles.mobileItems} aria-label="6층 소품 바로 선택">
-          {room06.items.map((item) => (
+          {room.items.map((item) => (
             <button key={item.id} className={styles.mobileItemButton} type="button" onClick={() => handleSelectItem(item)} aria-label={`${item.label} 소품 열기`}>
               <Image src={item.assetPath} alt="" width={28} height={28} unoptimized />
               <span>{item.label}</span>
@@ -239,17 +310,27 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
       </section>
 
       <footer className={styles.pageFooter}>
-        <span>빛나는 소품을 눌러 이선의 탐색 노트를 열어 보세요.</span>
+          <span>빛나는 소품을 눌러 {room.residentName}의 탐색 노트를 열어 보세요.</span>
         <span>GenRank 원본 응답 기반 자체 집계 · 공식 종합 순위 아님</span>
         {storageMessage && <span role="status">{storageMessage}</span>}
       </footer>
 
       {welcomeVisible && !selectedItem && !collectionOpen && !clearOpen && (
-        <div className={styles.welcomeHud} aria-live="polite">
-          <span className={styles.nameplate}>이선</span>
-          <p>{room06.welcomeDialogue}</p>
+        <div
+          className={styles.welcomeHud}
+          role="button"
+          tabIndex={0}
+          aria-label="이선의 인사를 닫고 방 탐색 시작"
+          aria-live="polite"
+          onClick={handleWelcomeContinue}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") handleWelcomeContinue();
+          }}
+        >
+          <span className={styles.nameplate}>{room.residentName}</span>
+          <p>{room.welcomeDialogue}</p>
           <div className={styles.portraitAnchor} aria-hidden="true">
-            <DialoguePortrait src={room06.portraitPath} />
+            <DialoguePortrait src={room.portraitPath} />
           </div>
         </div>
       )}
@@ -257,7 +338,8 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
       {selectedItem && selectedFixture && !evidenceOpen && (
         <RecommendationHud
           item={selectedItem}
-          portraitPath={room06.portraitPath}
+          residentName={room.residentName}
+          portraitPath={room.portraitPath}
           fixture={selectedFixture}
           saved={savedRecommendations}
           closeButtonRef={closeButtonRef}
@@ -265,6 +347,9 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
           onClose={handleCloseHud}
           onShowEvidence={() => setEvidenceOpen(true)}
           onToggleSave={handleToggleSave}
+          votes={votes}
+          onVote={handleVote}
+          voteStatus={voteStatus}
         />
       )}
       {selectedItem && selectedFixture && evidenceOpen && (
@@ -279,7 +364,26 @@ export function RoomPrototype({ recommendations }: RoomPrototypeProps) {
         />
       )}
       {clearOpen && (
-        <ExplorationClearPanel floor={room06.floor} residentName="이선" itemCount={room06.items.length} closeButtonRef={clearCloseButtonRef} onClose={handleCloseClear} />
+        <ExplorationClearPanel floor={room.floor} residentName={room.residentName} itemCount={room.items.length} closeButtonRef={clearCloseButtonRef} onClose={handleCloseClear} />
+      )}
+      {questionOpen && (
+        <AdditionalQuestionHud
+          portraitPath={room.portraitPath}
+          residentName={room.residentName}
+          input={questionInput}
+          closeButtonRef={questionCloseButtonRef}
+          onInput={setQuestionInput}
+          onClose={handleCloseQuestion}
+          onSearch={handleQuestionSearch}
+        />
+      )}
+      {leaving && (
+        <div className={styles.navigationLoading} role="status" aria-live="polite">
+          <div className={styles.navigationLoadingHud}>
+            <span className={styles.navigationLoadingNameplate}>APARTMENT 10</span>
+            <p>아파트로 이동 중...</p>
+          </div>
+        </div>
       )}
     </main>
   );

@@ -84,8 +84,9 @@
 .pageFooter [role="status"] { color: #fff0c9; }
 
 .nameplate { display: inline-grid; place-items: center; min-width: 110px; padding: 5px 16px; border: 3px solid #171a31; color: #17213d; background: #f5c77e; box-shadow: 3px 3px 0 #dfad60; font-size: 1.2rem; font-weight: 900; }
-.welcomeHud { position: fixed; right: 0; bottom: 0; left: 0; z-index: 10; min-height: 160px; padding: 22px 28% 20px 32px; border: 4px double #f0cb88; color: #fff3d9; background: #1b203d; box-shadow: inset 0 0 0 3px #12172e; }
+.welcomeHud { position: fixed; right: 0; bottom: 0; left: 0; z-index: 10; min-height: 160px; padding: 22px 28% 20px 32px; border: 4px double #f0cb88; color: #fff3d9; background: #1b203d; box-shadow: inset 0 0 0 3px #12172e; cursor: pointer; }
 .welcomeHud p { margin-top: 14px; font-size: clamp(1rem, 2vw, 1.75rem); }
+.welcomeHud:focus-visible { outline: 3px solid #f5c77e; outline-offset: -8px; }
 .portraitAnchor { position: fixed; right: 0; bottom: 0; left: 0; height: var(--dialogue-hud-height); border: 4px solid transparent; pointer-events: none; }
 
 .hudBackdrop { position: fixed; inset: 0; z-index: 20; background: transparent; }
@@ -101,7 +102,7 @@
 .recommendationHeader h2 { margin: 0; font-size: .9rem; line-height: 1.5; }
 .metaGrid { display: flex; flex-wrap: wrap; flex: 0 0 auto; gap: 2px 10px; margin: 4px 0 7px; color: #d2c3ad; font-size: .66rem; }
 .rankings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 0 0 auto; gap: 10px; }
-.rankCard { position: relative; min-width: 0; min-height: 82px; display: grid; grid-template-columns: 33px minmax(0, 1fr) 42px; align-items: center; gap: 6px; padding: 7px; border: 2px solid #e7c788; background: #19203b; box-shadow: inset 0 0 0 2px #10162c; }
+.rankCard { position: relative; min-width: 0; min-height: 82px; display: grid; grid-template-columns: 33px minmax(0, 1fr) 42px; grid-template-rows: auto auto; align-items: center; gap: 6px; padding: 7px; border: 2px solid #e7c788; background: #19203b; box-shadow: inset 0 0 0 2px #10162c; }
 .rankCardLink { position: absolute; inset: 0; z-index: 1; }
 .rankCard:hover, .rankCard:focus-within { border-color: #f5c77e; box-shadow: inset 0 0 0 2px #10162c, 0 0 8px #f5c77e66; }
 .rankCardLink:focus-visible { outline: 2px solid #f5c77e; outline-offset: 2px; }
@@ -117,6 +118,25 @@
 .saveButton > span:first-child { font-size: 1.35rem; line-height: 1; }
 .saveLabel { font-size: .52rem; }
 .rankSaved .saveButton { color: #9bd1ac; border-color: #9bd1ac; }
+.voteControls { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; gap: 6px; }
+.voteButton { min-height: 32px; flex: 1; border: 1px solid #6d6b86; color: #d8d4c7; background: #202744; cursor: pointer; font: inherit; font-size: .62rem; }
+.voteButton:hover, .voteButton:focus-visible { outline: 2px solid #f5c77e; outline-offset: 1px; }
+.voteButton strong { margin-left: 3px; color: #fff0c9; }
+.voteUpActive { color: #17213d; border-color: #f5c77e; background: #f5c77e; }
+.voteDownActive { color: #fff0c9; border-color: #a76558; background: #713f3c; }
+.voteStatus { margin: 4px 0 0; color: #d1c5b5; font-size: .62rem; }
+.characterSpeechBubble { position: absolute; right: 82%; top: 3%; z-index: 4; width: clamp(280px, 22vw, 340px); height: 76px; display: grid; place-content: center; gap: 2px; padding: 8px 14px; border: 3px solid #e7c788; color: #fff0c9; background: #1b203d; box-shadow: 4px 4px 0 #10162c; cursor: pointer; font: inherit; font-size: clamp(1.125rem, 1.35vw, 1.25rem); line-height: 1.25; text-align: center; }
+.characterSpeechBubble::after { content: ""; position: absolute; right: -12px; bottom: 15px; width: 16px; height: 16px; border-top: 3px solid #e7c788; border-right: 3px solid #e7c788; background: #1b203d; transform: rotate(45deg); }
+.characterSpeechBubble:focus-visible { outline: 2px solid #f5c77e; outline-offset: 2px; }
+.questionHud { height: clamp(260px, 28dvh, 280px); }
+.questionHud .hudBody { width: calc(100% - clamp(240px, 24vw, 400px)); padding-top: 12px; }
+.questionHud .dialoguePortrait { max-height: none; }
+.questionForm { width: 80%; display: flex; gap: 8px; align-items: stretch; }
+.questionForm input { min-width: 0; flex: 1; min-height: 56px; padding: 8px 12px; border: 2px solid #e7c788; color: #fff0c9; background: #12172e; font: inherit; font-size: 1.25rem; }
+.questionForm button { min-height: 56px; padding: 8px 14px; border: 2px solid #e7c788; color: #17213d; background: #f5c77e; cursor: pointer; font: inherit; font-size: 1.25rem; font-weight: 800; white-space: nowrap; }
+.questionForm input:focus-visible, .questionForm button:focus-visible { outline: 2px solid #fff0c9; outline-offset: 2px; }
+.questionHint { margin: 8px 0 0; color: #d1c5b5; font-size: 1rem; line-height: 1.5; }
+.srOnly { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .hudFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: 6px 10px; margin-top: auto; padding-top: 5px; border-top: 1px solid #aa9b85; color: #dfd4c5; font-size: .66rem; }
 .hudFooter a, .citationList a { color: #f7d495; text-decoration: underline; }
 .hudSource { flex: 1 1 230px; min-width: 0; overflow-wrap: anywhere; }
@@ -159,6 +179,11 @@
 .clearPanel > p:not(.clearTitle) { margin: 0 0 20px; font-size: .85rem; }
 .clearAction { min-height: 44px; padding: 8px 20px; border: 2px solid #17213d; color: #f5c77e; background: #17213d; cursor: pointer; font: inherit; font-weight: 800; }
 .clearClose:focus-visible, .clearAction:focus-visible { outline: 3px solid #17213d; outline-offset: 3px; }
+
+.navigationLoading { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: #080c1bbc; }
+.navigationLoadingHud { width: min(620px, 100%); padding: 30px 32px; border: 4px double #f0cb88; color: #fff3d9; background: #1b203d; box-shadow: inset 0 0 0 3px #12172e, 0 0 0 2px #0e1225; text-align: center; }
+.navigationLoadingNameplate { display: inline-block; min-width: 110px; padding: 5px 16px; border: 3px solid #171a31; color: #17213d; background: #f5c77e; box-shadow: 3px 3px 0 #dfad60; font-size: 1.1rem; font-weight: 900; }
+.navigationLoadingHud p { margin: 20px 0 0; color: #fff3d9; font-size: clamp(1.5rem, 3vw, 1.75rem); line-height: 1.5; }
 
 .collectionBackdrop { display: grid; place-items: center; padding: 12px; background: #080c1bbc; }
 .collectionHud { position: relative; width: min(820px, 100%); height: min(580px, 88dvh); display: grid; grid-template-columns: 100px minmax(0, 1fr); }
@@ -214,6 +239,14 @@
   .rankInfo strong { overflow: hidden; display: block; font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; }
   .rankInfo span { font-size: .56rem; }
   .saveButton { min-height: 44px; }
+  .voteButton { min-height: 36px; font-size: .56rem; }
+  .characterSpeechBubble { right: auto; left: 82%; width: 210px; height: 62px; font-size: .78rem; }
+  .characterSpeechBubble::after { right: auto; left: -12px; transform: rotate(225deg); }
+  .questionHud { height: min(280px, 42dvh); }
+  .questionHud .hudBody { width: 100%; }
+  .questionForm { width: 100%; }
+  .questionForm { flex-direction: column; }
+  .questionForm button { width: 100%; }
   .hudFooter { font-size: .58rem; }
   .hudFooter .originalLinkButton, .evidenceButton { min-height: 44px; }
   .evidenceHud { height: min(680px, 85dvh); }
@@ -267,6 +300,8 @@
 .originalLinkButton,
 .collectionButton,
 .mobileItemButton,
+.questionForm,
+.questionHint,
 .clearClose,
 .clearAction {
   font-family: var(--font-pixel);

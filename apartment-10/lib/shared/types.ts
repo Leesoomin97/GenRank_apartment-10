@@ -88,9 +88,19 @@ export type RecommendationFixture = {
   recommendations: Recommendation[];
 };
 
+export type VoteType = "up" | "down";
+
+export type VoteSummary = {
+  up: number;
+  down: number;
+  viewerVote: VoteType | null;
+};
+
 export type RoomConfig = {
   floor: number;
   resident: string;
+  residentName: string;
+  residentCode: string;
   residentRole: string;
   backgroundPath: string;
   characterPath: string;

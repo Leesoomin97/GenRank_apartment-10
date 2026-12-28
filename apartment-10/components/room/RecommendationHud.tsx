@@ -1,13 +1,15 @@
 "use client";
 
 import type { RefObject } from "react";
-import type { RecommendationFixture, RoomItem } from "@/lib/shared/types";
+import type { RecommendationFixture, RoomItem, VoteSummary, VoteType } from "@/lib/shared/types";
 import type { SavedRecommendation } from "@/lib/shared/collection";
 import { DialoguePortrait } from "./DialoguePortrait";
 import styles from "./RoomPrototype.module.css";
+import { VoteControls } from "./VoteControls";
 
 type RecommendationHudProps = {
   item: RoomItem;
+  residentName: string;
   portraitPath: string;
   fixture: RecommendationFixture;
   saved: SavedRecommendation[];
@@ -16,10 +18,14 @@ type RecommendationHudProps = {
   onClose: () => void;
   onShowEvidence: () => void;
   onToggleSave: (recommendation: RecommendationFixture["recommendations"][number]) => void;
+  votes: Record<string, VoteSummary>;
+  onVote: (recommendation: RecommendationFixture["recommendations"][number], voteType: VoteType) => void;
+  voteStatus?: string;
 };
 
 export function RecommendationHud({
   item,
+  residentName,
   portraitPath,
   fixture,
   saved,
@@ -28,13 +34,16 @@ export function RecommendationHud({
   onClose,
   onShowEvidence,
   onToggleSave,
+  votes,
+  onVote,
+  voteStatus,
 }: RecommendationHudProps) {
   return (
     <div className={styles.hudBackdrop} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
       <section className={styles.hud} role="dialog" aria-modal="true" aria-labelledby="recommendation-title">
         <div className={styles.hudBody}>
           <div className={styles.hudTopline}>
-            <span className={styles.nameplate}>이선</span>
+            <span className={styles.nameplate}>{residentName}</span>
             <button ref={closeButtonRef} className={styles.closeButton} type="button" onClick={onClose} aria-label="추천창 닫기">
               닫기 ×
             </button>
@@ -71,6 +80,7 @@ export function RecommendationHud({
                     <button className={styles.saveButton} type="button" onClick={() => onToggleSave(recommendation)} aria-pressed={isSaved} aria-label={`${recommendation.name} ${isSaved ? "저장 해제" : "저장"}`}>
                       <span aria-hidden="true">▣</span><span className={styles.saveLabel}>{isSaved ? "저장됨" : "저장"}</span>
                     </button>
+                    <VoteControls summary={votes[recommendation.id] ?? { up: 0, down: 0, viewerVote: null }} onVote={(voteType) => onVote(recommendation, voteType)} />
                   </article>
                 );
               })}
@@ -78,6 +88,7 @@ export function RecommendationHud({
           ) : (
             <div className={styles.emptyCollection}>최근 4주 언급 데이터가 없어 표시할 자체 순위가 없어.</div>
           )}
+          {voteStatus && <p className={styles.voteStatus} role="status">{voteStatus}</p>}
           <div className={styles.hudFooter}>
             <span className={styles.hudSource}>출처: GenRank.com · 측정 기간 {fixture.periodStart} ~ {fixture.periodEnd}</span>
             <div className={styles.hudActions}>

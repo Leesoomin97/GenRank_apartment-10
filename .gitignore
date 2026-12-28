@@ -39,5 +39,10 @@ Desktop.ini
 # Private reference material
 /references/
 
+# Local Supabase CA certificates
+/supabase-ca/
+
 # Local GenRank API response fixtures (may contain unpublished source data)
 /apartment-10/data/api-responses/
+# Generated GenRank-derived snapshot; keep it local and use the database in deployed environments.
+/apartment-10/data/room-06-public-snapshot.json

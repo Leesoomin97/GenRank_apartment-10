@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "6층 이선의 작업실 | Apartment 10",
-  description: "Apartment 10의 6층 이선의 작업실에서 GenRank 데이터 기반 추천을 탐색합니다.",
+  title: "APARTMENT 10 | 브루클린 아파트 취향 탐방",
+  description: "브루클린의 10층 아파트를 탐험하며 이웃의 취향과 GenRank 추천을 만나보세요.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
