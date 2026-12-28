@@ -286,7 +286,7 @@
   .evidenceHud { height: min(680px, 85dvh); }
 }
 
-@media (max-width: 900px) and (orientation: landscape) and (pointer: coarse) {
+@media (max-width: 1100px) and (min-height: 320px) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
   .page { --dialogue-hud-height: max(220px, min(68dvh, 300px)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .siteHeader { flex-basis: 39px; gap: 8px; padding: 0 8px; }
   .brand, .floorTitle, .collectionButton { font-size: .72rem; }
