@@ -1,8 +1,9 @@
 import { createRequire } from "node:module";
-import { randomUUID } from "node:crypto";
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { NextResponse } from "next/server";
 import type pg from "pg";
+import { getRoomConfig } from "@/data/rooms";
 import type { VoteSummary, VoteType } from "@/lib/shared/types";
 
 const nodeRequire = createRequire(`${process.cwd()}/package.json`);
@@ -10,7 +11,43 @@ const { Client } = nodeRequire("p" + "g") as { Client: typeof pg.Client };
 type VoteClient = { query: <Row = Record<string, unknown>>(text: string, values?: unknown[]) => Promise<{ rows: Row[] }> };
 const COOKIE_NAME = "apartment_vote_id";
 const MAX_ENTITY_IDS = 3;
+const MAX_REQUEST_BODY_BYTES = 4096;
+const MAX_ITEM_ID_LENGTH = 100;
+const MAX_QUESTION_SLUG_LENGTH = 100;
+const MAX_ENTITY_ID_LENGTH = 200;
+const ITEM_ID_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}._-]{0,99}$/u;
+const QUESTION_SLUG_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}._-]{0,99}$/u;
+const ENTITY_ID_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N}._:/-]{0,199}$/u;
+const VOTE_BODY_KEYS = new Set(["floor", "itemId", "questionSlug", "entityId", "weekStart", "voteType"]);
+const LOCAL_ORIGINS = new Set(["http://localhost:3000", "http://127.0.0.1:3000", "http://[::1]:3000"]);
+const WEEK_START_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const ANONYMOUS_TOKEN_VERSION = "v1";
+const ANONYMOUS_TOKEN_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
+const ANONYMOUS_TOKEN_CLOCK_SKEW_SECONDS = 60;
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 30;
+const RATE_LIMIT_MAX_KEYS = 10_000;
+const RATE_LIMIT_CLEANUP_INTERVAL_MS = 5_000;
 const requestTimes = new Map<string, number[]>();
+let lastRateLimitCleanup = 0;
+
+class RequestValidationError extends Error {}
+
+class RequestBodyTooLargeError extends Error {}
+
+class ServerConfigurationError extends Error {}
+
+class MeasurementConflictError extends Error {}
+
+function isValidWeekStart(value: string) {
+  if (!WEEK_START_PATTERN.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+function publicError(message: string, status: number, identity?: AnonymousIdentity, extraHeaders?: Record<string, string>) {
+  return response({ error: message }, status, identity, extraHeaders);
+}
 
 type RecommendationRow = {
   id: number;
@@ -30,21 +67,25 @@ function dbOptions(connectionString: string) {
     connectionString: string;
     connectionTimeoutMillis: number;
     query_timeout: number;
+    statement_timeout: number;
+    lock_timeout: number;
     ssl: { rejectUnauthorized: boolean; ca?: string };
   } = {
     connectionString: url.toString(),
     connectionTimeoutMillis: 10000,
     query_timeout: 15000,
+    statement_timeout: 15000,
+    lock_timeout: 5000,
     ssl: { rejectUnauthorized: true },
   };
   if (process.env.SUPABASE_CA_CERT_PATH) options.ssl.ca = readFileSync(process.env.SUPABASE_CA_CERT_PATH, "utf8");
   return options;
 }
 
-function response(body: unknown, status = 200, anonymousId?: string, newlyIssued = false) {
-  const result = NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
-  if (newlyIssued && anonymousId) {
-    result.cookies.set(COOKIE_NAME, anonymousId, {
+function response(body: unknown, status = 200, identity?: AnonymousIdentity, extraHeaders?: Record<string, string>) {
+  const result = NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...extraHeaders } });
+  if (identity?.newlyIssued) {
+    result.cookies.set(COOKIE_NAME, identity.token, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
@@ -55,33 +96,235 @@ function response(body: unknown, status = 200, anonymousId?: string, newlyIssued
   return result;
 }
 
-function getAnonymousId(request: Request) {
-  const cookieHeader = request.headers.get("cookie") ?? "";
-  const match = cookieHeader.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${COOKIE_NAME}=`));
-  const existing = match?.slice(COOKIE_NAME.length + 1);
-  if (existing && /^[0-9a-f-]{36}$/i.test(existing)) return { id: existing, newlyIssued: false };
-  return { id: randomUUID(), newlyIssued: true };
+function rateLimitedResponse(identity?: AnonymousIdentity) {
+  return response(
+    { error: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요." },
+    429,
+    identity,
+    { "Retry-After": String(Math.ceil(RATE_LIMIT_WINDOW_MS / 1000)) },
+  );
 }
 
-function allowRequest(anonymousId: string) {
+function getCookieSecret() {
+  const secret = process.env.APARTMENT_COOKIE_SECRET;
+  if (!secret || Buffer.byteLength(secret, "utf8") < 32) {
+    throw new ServerConfigurationError("APARTMENT_COOKIE_SECRET is not configured safely");
+  }
+  return secret;
+}
+
+function signAnonymousToken(payload: string, secret: string) {
+  return createHmac("sha256", secret).update(payload).digest("base64url");
+}
+
+function verifyAnonymousToken(token: string, secret: string, nowSeconds = Math.floor(Date.now() / 1000)) {
+  const [version, id, issuedAtValue, signature] = token.split(".");
+  if (
+    version !== ANONYMOUS_TOKEN_VERSION ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id ?? "") ||
+    !/^\d{10,}$/.test(issuedAtValue ?? "") ||
+    !signature
+  ) return null;
+
+  const issuedAt = Number(issuedAtValue);
+  const age = nowSeconds - issuedAt;
+  if (!Number.isSafeInteger(issuedAt) || age < -ANONYMOUS_TOKEN_CLOCK_SKEW_SECONDS || age > ANONYMOUS_TOKEN_MAX_AGE_SECONDS) return null;
+
+  const payload = `${version}.${id}.${issuedAtValue}`;
+  const expected = Buffer.from(signAnonymousToken(payload, secret), "utf8");
+  const received = Buffer.from(signature, "utf8");
+  if (expected.length !== received.length || !timingSafeEqual(expected, received)) return null;
+  return id;
+}
+
+function issueAnonymousToken(id: string, secret: string, nowSeconds = Math.floor(Date.now() / 1000)) {
+  const payload = `${ANONYMOUS_TOKEN_VERSION}.${id}.${nowSeconds}`;
+  return `${payload}.${signAnonymousToken(payload, secret)}`;
+}
+
+type AnonymousIdentity = { id: string; token: string; newlyIssued: boolean; rateLimitKey: string };
+
+function getAnonymousId(request: Request): AnonymousIdentity {
+  const secret = getCookieSecret();
+  const cookieHeader = request.headers.get("cookie") ?? "";
+  const match = cookieHeader.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${COOKIE_NAME}=`));
+  const existingToken = match?.slice(COOKIE_NAME.length + 1);
+  const existingId = existingToken ? verifyAnonymousToken(existingToken, secret) : null;
+  if (existingId && existingToken) return { id: existingId, token: existingToken, newlyIssued: false, rateLimitKey: existingId };
+
+  const id = randomUUID();
+  return { id, token: issueAnonymousToken(id, secret), newlyIssued: true, rateLimitKey: "unverified" };
+}
+
+function normalizeConfiguredOrigin(value: string) {
+  try {
+    const origin = new URL(value.trim());
+    if (origin.protocol !== "http:" && origin.protocol !== "https:") return null;
+    return origin.origin;
+  } catch {
+    return null;
+  }
+}
+
+function trustedOrigins() {
+  const configured = (process.env.APARTMENT_ALLOWED_ORIGINS ?? "")
+    .split(",")
+    .map((value) => normalizeConfiguredOrigin(value))
+    .filter((value): value is string => Boolean(value));
+  if (configured.length > 0) return new Set(configured);
+  return process.env.NODE_ENV === "production" ? new Set<string>() : LOCAL_ORIGINS;
+}
+
+function isTrustedWriteOrigin(request: Request) {
+  const allowed = trustedOrigins();
+  const originHeader = request.headers.get("origin");
+  if (originHeader) {
+    const origin = normalizeConfiguredOrigin(originHeader);
+    return Boolean(origin && allowed.has(origin));
+  }
+
+  const referer = request.headers.get("referer");
+  if (!referer) return false;
+  try {
+    return allowed.has(new URL(referer).origin);
+  } catch {
+    return false;
+  }
+}
+
+function cleanupRateLimitEntries(now: number) {
+  if (now - lastRateLimitCleanup < RATE_LIMIT_CLEANUP_INTERVAL_MS) return;
+  lastRateLimitCleanup = now;
+  for (const [key, times] of requestTimes) {
+    const recent = times.filter((time) => now - time < RATE_LIMIT_WINDOW_MS);
+    if (recent.length === 0) requestTimes.delete(key);
+    else requestTimes.set(key, recent);
+  }
+}
+
+function allowRequest(rateLimitKey: string) {
   const now = Date.now();
-  const recent = (requestTimes.get(anonymousId) ?? []).filter((time) => now - time < 60_000);
-  if (recent.length >= 30) return false;
+  cleanupRateLimitEntries(now);
+  const existing = requestTimes.get(rateLimitKey);
+  if (!existing && requestTimes.size >= RATE_LIMIT_MAX_KEYS) return false;
+  const recent = (existing ?? []).filter((time) => now - time < RATE_LIMIT_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) return false;
   recent.push(now);
-  requestTimes.set(anonymousId, recent);
+  requestTimes.set(rateLimitKey, recent);
   return true;
 }
 
 function parseInput(url: URL) {
-  const floor = Number(url.searchParams.get("floor"));
+  const allowedKeys = new Set(["floor", "itemId", "questionSlug", "weekStart", "entityIds"]);
+  for (const key of url.searchParams.keys()) {
+    if (!allowedKeys.has(key) || url.searchParams.getAll(key).length !== 1) return null;
+  }
+  const floorValue = url.searchParams.get("floor") ?? "";
+  const floor = Number(floorValue);
   const itemId = url.searchParams.get("itemId")?.trim() ?? "";
   const questionSlug = url.searchParams.get("questionSlug")?.trim() ?? "";
+  const weekStart = url.searchParams.get("weekStart")?.trim() ?? "";
   const entityIds = [...new Set((url.searchParams.get("entityIds") ?? "").split(",").map((value) => value.trim()).filter(Boolean))];
-  if (!Number.isInteger(floor) || floor < 1 || floor > 10 || !itemId || !questionSlug || entityIds.length === 0 || entityIds.length > MAX_ENTITY_IDS || entityIds.some((id) => id.length > 200)) return null;
-  return { floor, itemId, questionSlug, entityIds };
+  if (
+    !/^(?:[1-9]|10)$/.test(floorValue) ||
+    !getRoomConfig(floor) ||
+    !ITEM_ID_PATTERN.test(itemId) ||
+    itemId.length > MAX_ITEM_ID_LENGTH ||
+    !QUESTION_SLUG_PATTERN.test(questionSlug) ||
+    questionSlug.length > MAX_QUESTION_SLUG_LENGTH ||
+    !isValidWeekStart(weekStart) ||
+    entityIds.length === 0 ||
+    entityIds.length > MAX_ENTITY_IDS ||
+    entityIds.some((id) => id.length > MAX_ENTITY_ID_LENGTH || !ENTITY_ID_PATTERN.test(id))
+  ) return null;
+  return { floor, itemId, questionSlug, weekStart, entityIds };
 }
 
-async function findRecommendations(client: VoteClient, floor: number, itemId: string, questionSlug: string, entityIds: string[]) {
+async function readJsonBody(request: Request): Promise<unknown> {
+  const contentType = request.headers.get("content-type")?.split(";", 1)[0].trim().toLowerCase();
+  if (contentType !== "application/json") throw new RequestValidationError("JSON 요청만 허용됩니다.");
+
+  const contentLength = request.headers.get("content-length");
+  if (contentLength && (!/^\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BODY_BYTES)) {
+    throw new RequestBodyTooLargeError("요청 본문이 너무 큽니다.");
+  }
+
+  if (!request.body) throw new RequestValidationError("요청 본문이 없습니다.");
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_REQUEST_BODY_BYTES) throw new RequestBodyTooLargeError("요청 본문이 너무 큽니다.");
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  try {
+    const bytes = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes)) as unknown;
+  } catch {
+    throw new RequestValidationError("요청 형식이 올바르지 않습니다.");
+  }
+}
+
+function parseVoteBody(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new RequestValidationError("요청 형식이 올바르지 않습니다.");
+  const body = value as Record<string, unknown>;
+  if (Object.keys(body).some((key) => !VOTE_BODY_KEYS.has(key))) throw new RequestValidationError("허용되지 않은 요청 필드입니다.");
+  const floor = body.floor;
+  const itemId = body.itemId;
+  const questionSlug = body.questionSlug;
+  const entityId = body.entityId;
+  const weekStart = body.weekStart;
+  const voteType = body.voteType;
+  if (
+    typeof floor !== "number" ||
+    !Number.isInteger(floor) ||
+    !getRoomConfig(floor) ||
+    typeof itemId !== "string" ||
+    itemId.length === 0 ||
+    itemId.length > MAX_ITEM_ID_LENGTH ||
+    !ITEM_ID_PATTERN.test(itemId) ||
+    typeof questionSlug !== "string" ||
+    questionSlug.length === 0 ||
+    questionSlug.length > MAX_QUESTION_SLUG_LENGTH ||
+    !QUESTION_SLUG_PATTERN.test(questionSlug) ||
+    typeof weekStart !== "string" ||
+    !isValidWeekStart(weekStart) ||
+    typeof entityId !== "string" ||
+    entityId.length === 0 ||
+    entityId.length > MAX_ENTITY_ID_LENGTH ||
+    !ENTITY_ID_PATTERN.test(entityId) ||
+    (voteType !== "up" && voteType !== "down" && voteType !== null)
+  ) throw new RequestValidationError("투표 정보가 올바르지 않습니다.");
+  return { floor, itemId, questionSlug, entityId, weekStart, voteType } as const;
+}
+
+async function assertCurrentPublishedWeek(client: VoteClient, questionSlug: string, requestedWeekStart: string) {
+  const result = await client.query<{ week_start: string | null }>(`
+    select max(measurement.week_start)::text as week_start
+    from apartment_data.question_measurements measurement
+    join apartment_data.questions question on question.id = measurement.question_id
+    join apartment_data.sync_runs run on run.id = measurement.sync_run_id and run.status = 'published'
+    where question.slug = $1
+  `, [questionSlug]);
+  if (result.rows[0]?.week_start !== requestedWeekStart) {
+    throw new MeasurementConflictError("The displayed recommendation measurement is no longer current");
+  }
+}
+
+async function findRecommendations(client: VoteClient, floor: number, itemId: string, questionSlug: string, weekStart: string, entityIds: string[]) {
   const result = await client.query<RecommendationRow>(`
     select recommendation.id, recommendation.entity_id, recommendation.measurement_id,
            recommendation.question_id, measurement.week_start::text
@@ -108,9 +351,10 @@ async function findRecommendations(client: VoteClient, floor: number, itemId: st
           and current_measurement.week_start = measurement.week_start
           and current_run.status = 'published'
       )
+      and measurement.week_start = $5::date
       and recommendation.entity_id = any($4::text[])
-  `, [floor, itemId, questionSlug, entityIds]);
-  if (result.rows.length !== entityIds.length) throw new Error("검증된 추천 대상만 투표할 수 있습니다.");
+  `, [floor, itemId, questionSlug, entityIds, weekStart]);
+  if (result.rows.length !== entityIds.length) throw new RequestValidationError("검증된 추천 대상만 투표할 수 있습니다.");
   return result.rows;
 }
 
@@ -163,33 +407,57 @@ async function summaries(client: VoteClient, rows: RecommendationRow[], anonymou
 }
 
 export async function GET(request: Request) {
-  const identity = getAnonymousId(request);
-  if (!allowRequest(identity.id)) return response({ error: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요." }, 429, identity.id, identity.newlyIssued);
   const input = parseInput(new URL(request.url));
-  if (!input) return response({ error: "투표 조회 정보가 올바르지 않습니다." }, 400, identity.id, identity.newlyIssued);
+  if (!input) return publicError("투표 조회 정보가 올바르지 않습니다.", 400);
+  let identity: AnonymousIdentity;
+  try {
+    identity = getAnonymousId(request);
+  } catch (error) {
+    if (error instanceof ServerConfigurationError) return publicError("투표 기능을 사용할 수 없습니다.", 503);
+    return publicError("투표 정보를 불러오지 못했습니다.", 503);
+  }
+  if (!allowRequest(identity.rateLimitKey)) return rateLimitedResponse(identity);
   try {
     const result = await withVoteClient(async (client) => {
-      const rows = await findRecommendations(client, input.floor, input.itemId, input.questionSlug, input.entityIds);
+      await assertCurrentPublishedWeek(client, input.questionSlug, input.weekStart);
+      const rows = await findRecommendations(client, input.floor, input.itemId, input.questionSlug, input.weekStart, input.entityIds);
       return summaries(client, rows, identity.id);
     });
-    return response({ summaries: result }, 200, identity.id, identity.newlyIssued);
+    return response({ summaries: result }, 200, identity);
   } catch (error) {
-    return response({ error: error instanceof Error ? error.message : "투표 정보를 불러오지 못했습니다." }, 503, identity.id, identity.newlyIssued);
+    if (error instanceof MeasurementConflictError) return publicError("추천 데이터가 변경되었습니다. 다시 열어 주세요.", 409, identity);
+    if (error instanceof RequestValidationError) return publicError(error.message, 400, identity);
+    return publicError("투표 정보를 불러오지 못했습니다.", 503, identity);
   }
 }
 
 export async function POST(request: Request) {
-  const identity = getAnonymousId(request);
-  if (!allowRequest(identity.id)) return response({ error: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요." }, 429, identity.id, identity.newlyIssued);
-  let body: { floor?: number; itemId?: string; questionSlug?: string; entityId?: string; voteType?: VoteType };
-  try { body = await request.json(); } catch { return response({ error: "요청 형식이 올바르지 않습니다." }, 400, identity.id, identity.newlyIssued); }
-  if (!Number.isInteger(body.floor) || body.floor! < 1 || body.floor! > 10 || !body.itemId || !body.questionSlug || !body.entityId || !["up", "down"].includes(body.voteType ?? "")) return response({ error: "투표 정보가 올바르지 않습니다." }, 400, identity.id, identity.newlyIssued);
+  if (!isTrustedWriteOrigin(request)) return publicError("허용되지 않은 출처의 요청입니다.", 403);
+  let body: ReturnType<typeof parseVoteBody>;
+  try {
+    body = parseVoteBody(await readJsonBody(request));
+  } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) return publicError("요청 본문이 너무 큽니다.", 413);
+    if (error instanceof RequestValidationError) {
+      const status = error.message === "JSON 요청만 허용됩니다." ? 415 : 400;
+      return publicError(error.message, status);
+    }
+    return publicError("요청 형식이 올바르지 않습니다.", 400);
+  }
+  let identity: AnonymousIdentity;
+  try {
+    identity = getAnonymousId(request);
+  } catch (error) {
+    if (error instanceof ServerConfigurationError) return publicError("투표 기능을 사용할 수 없습니다.", 503);
+    return publicError("투표를 저장하지 못했습니다.", 503);
+  }
+  if (!allowRequest(identity.rateLimitKey)) return rateLimitedResponse(identity);
   try {
     const result = await withVoteClient(async (client) => {
-      const rows = await findRecommendations(client, body.floor!, body.itemId!, body.questionSlug!, [body.entityId!]);
+      await assertCurrentPublishedWeek(client, body.questionSlug, body.weekStart);
+      const rows = await findRecommendations(client, body.floor, body.itemId, body.questionSlug, body.weekStart, [body.entityId]);
       const recommendation = rows[0];
-      const current = await client.query<{ vote_type: VoteType }>("select vote_type from apartment_data.item_votes where recommendation_id = $1 and anonymous_id = $2::uuid and week_start = $3::date", [recommendation.id, identity.id, recommendation.week_start]);
-      if (current.rows[0]?.vote_type === body.voteType) {
+      if (body.voteType === null) {
         await client.query("delete from apartment_data.item_votes where recommendation_id = $1 and anonymous_id = $2::uuid and week_start = $3::date", [recommendation.id, identity.id, recommendation.week_start]);
       } else {
         await client.query(`
@@ -199,12 +467,14 @@ export async function POST(request: Request) {
           do update set vote_type = excluded.vote_type, updated_at = now()
         `, [recommendation.id, recommendation.measurement_id, recommendation.question_id, recommendation.week_start, identity.id, body.voteType]);
       }
-      const all = await findRecommendations(client, body.floor!, body.itemId!, body.questionSlug!, [body.entityId!]);
+      const all = await findRecommendations(client, body.floor, body.itemId, body.questionSlug, body.weekStart, [body.entityId]);
       const summary = await summaries(client, all, identity.id);
-      return summary[body.entityId!];
+      return summary[body.entityId];
     });
-    return response({ summary: result }, 200, identity.id, identity.newlyIssued);
+    return response({ summary: result }, 200, identity);
   } catch (error) {
-    return response({ error: error instanceof Error ? error.message : "투표를 저장하지 못했습니다." }, 503, identity.id, identity.newlyIssued);
+    if (error instanceof MeasurementConflictError) return publicError("추천 데이터가 변경되었습니다. 다시 열어 주세요.", 409, identity);
+    if (error instanceof RequestValidationError) return publicError(error.message, 400, identity);
+    return publicError("투표를 저장하지 못했습니다.", 503, identity);
   }
 }

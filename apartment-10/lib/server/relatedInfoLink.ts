@@ -1,4 +1,5 @@
 import type { RecommendationTargetType, RelatedInfoLink } from "@/lib/shared/types";
+import { isAllowedExternalUrl } from "@/lib/shared/safeUrl";
 
 type SourceCitation = { title: string; url: string; type?: string };
 type SourceResponse = {
@@ -102,7 +103,7 @@ export function selectRelatedInfoLink({ name, targetType, weekStart, responses }
       } catch {
         continue;
       }
-      if (url.protocol !== "https:" && url.protocol !== "http:") continue;
+      if (!isAllowedExternalUrl(citation.url)) continue;
       const match = matchTitle(name, targetType, citation.title, variants);
       const source = classifySource(citation, url, targetType, variants);
       if (!match || !source) continue;

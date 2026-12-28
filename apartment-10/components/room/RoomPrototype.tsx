@@ -14,6 +14,7 @@ import {
 import { readFloorExploration, writeFloorExploration, type FloorExploration } from "@/lib/shared/exploration";
 import type { Recommendation, RecommendationFixture, RoomItem, VoteSummary, VoteType } from "@/lib/shared/types";
 import type { VoteComparisonLoadState } from "@/lib/shared/voteComparison";
+import { isAllowedExternalUrl } from "@/lib/shared/safeUrl";
 import { CollectionPanel } from "./CollectionPanel";
 import { DialoguePortrait } from "./DialoguePortrait";
 import { DraggableCharacter } from "./DraggableCharacter";
@@ -58,8 +59,12 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
   const explorationLoadedRef = useRef(false);
   const clearPendingRef = useRef(false);
   const evidenceReturnRef = useRef(false);
+  const voteRequestVersionRef = useRef(0);
 
   const handleCloseHud = useCallback(() => {
+    voteRequestVersionRef.current += 1;
+    setVoteBusy(false);
+    setVoteLoadState("idle");
     setSelectedItem(null);
     setEvidenceOpen(false);
     if (clearPendingRef.current) {
@@ -150,6 +155,8 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
   }, [selectedItem, collectionOpen, clearOpen, questionOpen]);
 
   const handleSelectItem = useCallback((item: RoomItem) => {
+    voteRequestVersionRef.current += 1;
+    setVoteBusy(false);
     if (!explorationLoadedRef.current) {
       explorationRef.current = readFloorExploration(room.floor, ROOM_ITEM_IDS);
       explorationLoadedRef.current = true;
@@ -218,6 +225,8 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
   const selectedFixture = selectedItem ? recommendations.find((fixture) => fixture.itemId === selectedItem.id) : undefined;
 
   const handleOpenQuestion = useCallback(() => {
+    voteRequestVersionRef.current += 1;
+    setVoteBusy(false);
     setWelcomeVisible(false);
     setSelectedItem(null);
     setEvidenceOpen(false);
@@ -231,15 +240,17 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
 
   const handleQuestionSearch = useCallback(() => {
     const query = questionInput.trim();
-    if (query) window.open(`https://www.genrank.com/ko-kr/search?q=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
+    const searchUrl = `https://www.genrank.com/ko-kr/search?q=${encodeURIComponent(query)}`;
+    if (query && isAllowedExternalUrl(searchUrl, "genrank")) window.open(searchUrl, "_blank", "noopener,noreferrer");
   }, [questionInput]);
 
   useEffect(() => {
+    const requestVersion = ++voteRequestVersionRef.current;
     if (!selectedFixture) return;
     const controller = new AbortController();
     const loadingTimer = window.setTimeout(() => setVoteLoadState("loading"), 0);
     const entityIds = selectedFixture.recommendations.map((recommendation) => recommendation.id.split(":").slice(2).join(":"));
-    const params = new URLSearchParams({ floor: String(room.floor), itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityIds: entityIds.join(",") });
+    const params = new URLSearchParams({ floor: String(room.floor), itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, weekStart: selectedFixture.measuredAt, entityIds: entityIds.join(",") });
     fetch(`/api/votes?${params}`, { signal: controller.signal })
       .then(async (result) => {
         const body = await result.json() as { summaries?: Record<string, VoteSummary>; error?: string };
@@ -249,12 +260,13 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
           const entityId = recommendation.id.split(":").slice(2).join(":");
           next[recommendation.id] = body.summaries?.[entityId] ?? { up: 0, down: 0, viewerVote: null };
         }
+        if (requestVersion !== voteRequestVersionRef.current) return;
         setVotes(next);
         setVoteLoadState("success");
         setVoteStatus("");
       })
       .catch((error: unknown) => {
-        if (!(error instanceof DOMException && error.name === "AbortError")) {
+        if (requestVersion === voteRequestVersionRef.current && !(error instanceof DOMException && error.name === "AbortError")) {
           setVoteLoadState("error");
           setVoteStatus(error instanceof Error ? error.message : "투표 정보를 불러오지 못했습니다.");
         }
@@ -262,22 +274,27 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
     return () => {
       window.clearTimeout(loadingTimer);
       controller.abort();
+      voteRequestVersionRef.current += 1;
     };
   }, [room.floor, selectedFixture]);
 
-  const handleVote = useCallback(async (recommendation: Recommendation, voteType: VoteType) => {
+  const handleVote = useCallback(async (recommendation: Recommendation, voteType: VoteType | null) => {
     if (!selectedFixture || voteBusy) return;
+    const requestVersion = ++voteRequestVersionRef.current;
     setVoteBusy(true);
     try {
       const entityId = recommendation.id.split(":").slice(2).join(":");
-      const result = await fetch("/api/votes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ floor: room.floor, itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityId, voteType }) });
+      const result = await fetch("/api/votes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ floor: room.floor, itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityId, weekStart: selectedFixture.measuredAt, voteType }) });
       const body = await result.json() as { summary?: VoteSummary; error?: string };
       if (!result.ok || !body.summary) throw new Error(body.error ?? "투표를 저장하지 못했습니다.");
+      if (requestVersion !== voteRequestVersionRef.current) return;
       setVotes((current) => ({ ...current, [recommendation.id]: body.summary! }));
       setVoteStatus("");
     } catch (error) {
-      setVoteStatus(error instanceof Error ? error.message : "투표를 저장하지 못했습니다.");
-    } finally { setVoteBusy(false); }
+      if (requestVersion === voteRequestVersionRef.current) setVoteStatus(error instanceof Error ? error.message : "투표를 저장하지 못했습니다.");
+    } finally {
+      if (requestVersion === voteRequestVersionRef.current) setVoteBusy(false);
+    }
   }, [room.floor, selectedFixture, voteBusy]);
 
   useEffect(() => {
@@ -378,6 +395,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
           votes={votes}
           voteLoadState={voteLoadState}
           onVote={handleVote}
+          voteBusy={voteBusy}
           voteStatus={voteStatus}
         />
       )}

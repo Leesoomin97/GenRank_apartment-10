@@ -214,14 +214,14 @@ export function getRoom06Recommendations(): RecommendationFixture[] {
 }
 
 export async function getRoom06RecommendationsForScreen(): Promise<RecommendationFixture[]> {
-  if (process.env.DATABASE_READ_URL || process.env.DATABASE_URL) {
+  if (process.env.DATABASE_READ_URL) {
     return getRoom06RecommendationsFromDatabase();
   }
   return getRoom06Recommendations();
 }
 
 export async function getRoomRecommendationsForScreen(room: RoomConfig): Promise<RecommendationFixture[]> {
-  if (process.env.DATABASE_READ_URL || process.env.DATABASE_URL) {
+  if (process.env.DATABASE_READ_URL) {
     return getRoomRecommendationsFromDatabase(room);
   }
   if (room.floor === 6) return getRoom06Recommendations();

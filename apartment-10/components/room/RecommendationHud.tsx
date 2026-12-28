@@ -7,6 +7,7 @@ import { buildVoteComparison, type VoteComparisonLoadState } from "@/lib/shared/
 import { DialoguePortrait } from "./DialoguePortrait";
 import styles from "./RoomPrototype.module.css";
 import { VoteControls } from "./VoteControls";
+import { isAllowedExternalUrl } from "@/lib/shared/safeUrl";
 
 type RecommendationHudProps = {
   item: RoomItem;
@@ -21,7 +22,8 @@ type RecommendationHudProps = {
   onToggleSave: (recommendation: RecommendationFixture["recommendations"][number]) => void;
   votes: Record<string, VoteSummary>;
   voteLoadState: VoteComparisonLoadState;
-  onVote: (recommendation: RecommendationFixture["recommendations"][number], voteType: VoteType) => void;
+  onVote: (recommendation: RecommendationFixture["recommendations"][number], voteType: VoteType | null) => void;
+  voteBusy: boolean;
   voteStatus?: string;
 };
 
@@ -39,6 +41,7 @@ export function RecommendationHud({
   votes,
   voteLoadState,
   onVote,
+  voteBusy,
   voteStatus,
 }: RecommendationHudProps) {
   const comparison = buildVoteComparison({ recommendations: fixture.recommendations, votes, loadState: voteLoadState });
@@ -64,14 +67,14 @@ export function RecommendationHud({
                   const isSaved = saved.some((savedItem) => savedItem.id === recommendation.id);
                   return (
                     <article className={`${styles.rankCard} ${isSaved ? styles.rankSaved : ""}`} key={recommendation.id}>
-                      <a className={styles.rankCardLink} href={recommendation.relatedLink.url} target="_blank" rel="noopener noreferrer" aria-label={`${recommendation.name} 관련 정보 새 탭에서 열기${recommendation.relatedLink.isFallback ? " (네이버 통합검색)" : ""}`} title="관련 정보 보기 · 추천의 직접 인용 근거는 아닙니다" />
+                      {isAllowedExternalUrl(recommendation.relatedLink.url, recommendation.relatedLink.type === "naver_search" ? "naverSearch" : "external") && <a className={styles.rankCardLink} href={recommendation.relatedLink.url} target="_blank" rel="noopener noreferrer" aria-label={`${recommendation.name} 관련 정보 새 탭에서 열기${recommendation.relatedLink.isFallback ? " (네이버 통합검색)" : ""}`} title="관련 정보 보기 · 추천의 직접 인용 근거는 아닙니다" />}
                       <span className={styles.rankNumber}>{recommendation.rank}</span>
                       <div className={styles.rankInfo}>
                         <div className={styles.rankNameRow}><strong>{recommendation.name}</strong><span className={styles.externalLinkIcon} aria-hidden="true">↗</span></div>
                         <span>최근 4주 {recommendation.fourWeekMentionCount}회 언급</span>
                       </div>
                       <button className={styles.saveButton} type="button" onClick={() => onToggleSave(recommendation)} aria-pressed={isSaved} aria-label={`${recommendation.name} ${isSaved ? "저장 해제" : "저장"}`}><span aria-hidden="true">▣</span><span className={styles.saveLabel}>{isSaved ? "저장됨" : "저장"}</span></button>
-                      <VoteControls summary={votes[recommendation.id] ?? { up: 0, down: 0, viewerVote: null }} onVote={(voteType) => onVote(recommendation, voteType)} />
+                      <VoteControls summary={votes[recommendation.id] ?? { up: 0, down: 0, viewerVote: null }} disabled={voteBusy} onVote={(voteType) => onVote(recommendation, voteType)} />
                     </article>
                   );
                 })}
@@ -90,7 +93,7 @@ export function RecommendationHud({
             </section>
             <span className={styles.hudSource}>출처: GenRank.com · 측정 기간 {fixture.periodStart} ~ {fixture.periodEnd}</span>
             <div className={styles.hudActions}>
-              <a className={styles.originalLinkButton} href={fixture.detailUrl} target="_blank" rel="noreferrer">GenRank 원본 질문</a>
+              {isAllowedExternalUrl(fixture.detailUrl, "genrank") && <a className={styles.originalLinkButton} href={fixture.detailUrl} target="_blank" rel="noopener noreferrer">GenRank 원본 질문</a>}
               <button ref={evidenceButtonRef} className={styles.evidenceButton} type="button" onClick={onShowEvidence}>추천 근거 보기</button>
             </div>
           </div>

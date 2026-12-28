@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import type { RefObject } from "react";
 import type { RecommendationFixture } from "@/lib/shared/types";
 import styles from "./RoomPrototype.module.css";
+import { isAllowedExternalUrl } from "@/lib/shared/safeUrl";
 
 type RecommendationEvidenceProps = {
   fixture: RecommendationFixture;
@@ -77,7 +78,7 @@ export function RecommendationEvidence({ fixture, closeButtonRef, onClose }: Rec
                 <ul className={styles.citationList}>
                   {fixture.citations.map((citation) => (
                     <li key={citation.url}>
-                      <a href={citation.url} target="_blank" rel="noreferrer">{citation.title}</a>
+                      {isAllowedExternalUrl(citation.url) ? <a href={citation.url} target="_blank" rel="noopener noreferrer">{citation.title}</a> : <span>{citation.title}</span>}
                       <small>{citation.url}</small>
                     </li>
                   ))}
@@ -85,7 +86,7 @@ export function RecommendationEvidence({ fixture, closeButtonRef, onClose }: Rec
               ) : <p>이 답변에 기록된 인용 출처가 없습니다.</p>}
             </section>
             <p className={styles.evidenceSource}>
-              <a href={fixture.detailUrl} target="_blank" rel="noreferrer">GenRank 원본 질문 페이지 ↗</a>
+              {isAllowedExternalUrl(fixture.detailUrl, "genrank") && <a href={fixture.detailUrl} target="_blank" rel="noopener noreferrer">GenRank 원본 질문 페이지 ↗</a>}
             </p>
           </div>
         </div>

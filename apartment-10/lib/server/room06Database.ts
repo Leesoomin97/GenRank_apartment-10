@@ -19,11 +19,15 @@ function createClientOptions(connectionString: string) {
     connectionString: string;
     connectionTimeoutMillis: number;
     query_timeout: number;
+    statement_timeout: number;
+    lock_timeout: number;
     ssl: { rejectUnauthorized: boolean; ca?: string };
   } = {
     connectionString: url.toString(),
     connectionTimeoutMillis: 10000,
     query_timeout: 15000,
+    statement_timeout: 15000,
+    lock_timeout: 5000,
     ssl: { rejectUnauthorized: true },
   };
   if (process.env.SUPABASE_CA_CERT_PATH) {
@@ -58,9 +62,7 @@ type DatabaseRow = {
   stored_recommendations: DatabaseRecommendation[];
 };
 
-const connectionString = process.env.DATABASE_READ_URL || (
-  process.env.NODE_ENV === "production" ? undefined : process.env.DATABASE_URL
-);
+const connectionString = process.env.DATABASE_READ_URL;
 
 function toFixture(row: DatabaseRow): RecommendationFixture {
   return {
@@ -91,7 +93,7 @@ function toFixture(row: DatabaseRow): RecommendationFixture {
 
 export async function getRoomRecommendationsFromDatabase(room: RoomConfig): Promise<RecommendationFixture[]> {
   if (!connectionString) {
-    throw new Error("DATABASE_READ_URL is required in production; administrator DATABASE_URL fallback is disabled");
+    throw new Error("DATABASE_READ_URL is required; administrator DATABASE_URL fallback is disabled");
   }
   const readUsername = decodeURIComponent(new URL(connectionString).username);
   if (!/^apartment_reader_login\.[a-z0-9]+$/.test(readUsername)) {
