@@ -50,6 +50,10 @@
   .floorNavigation { right: clamp(8px, 4vw, 28px); gap: clamp(30px, 10vh, 64px); }
   .floorNavigation button { width: clamp(82px, 18vh, 112px); height: clamp(82px, 18vh, 112px); }
 }
+@media (orientation: landscape) and (max-height: 700px) {
+  .floorNavigation { right: clamp(8px, 4vw, 28px); gap: clamp(30px, 10vh, 64px); }
+  .floorNavigation button { width: clamp(82px, 18vh, 112px); height: clamp(82px, 18vh, 112px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .floorHotspot { transition: none; }
 }

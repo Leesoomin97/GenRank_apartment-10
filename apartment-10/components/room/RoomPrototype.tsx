@@ -40,7 +40,6 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
   const [collectionOpen, setCollectionOpen] = useState(false);
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const [clearOpen, setClearOpen] = useState(false);
-  const [leaving, setLeaving] = useState(false);
   const [questionOpen, setQuestionOpen] = useState(false);
   const [questionInput, setQuestionInput] = useState("");
   const [votes, setVotes] = useState<Record<string, VoteSummary>>({});
@@ -308,7 +307,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
   return (
     <main className={styles.page}>
       <header className={styles.siteHeader}>
-        <Link className={styles.brand} href="/?return=room" scroll={false} aria-label="아파트로 돌아가기" onClick={() => setLeaving(true)}>← <span>Apartment 10</span></Link>
+        <Link className={styles.brand} href="/?return=room" scroll={false} aria-label="아파트로 돌아가기">← <span>Apartment 10</span></Link>
         <h1 className={styles.floorTitle}>{room.floor}F · {room.residentCode}</h1>
         <div className={styles.headerStatus}>
           <button
@@ -423,14 +422,6 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
           onClose={handleCloseQuestion}
           onSearch={handleQuestionSearch}
         />
-      )}
-      {leaving && (
-        <div className={styles.navigationLoading} role="status" aria-live="polite">
-          <div className={styles.navigationLoadingHud}>
-            <span className={styles.navigationLoadingNameplate}>APARTMENT 10</span>
-            <p>아파트로 이동 중...</p>
-          </div>
-        </div>
       )}
     </main>
   );

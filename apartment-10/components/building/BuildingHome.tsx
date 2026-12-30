@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
+import { GiftQuiz } from "./GiftQuiz";
 import styles from "./BuildingHome.module.css";
 
 type FloorWindow = {
@@ -91,6 +92,7 @@ export function BuildingHome() {
 
   return (
     <main className={styles.page}>
+      <GiftQuiz />
       <div className={styles.semanticIntro}>
         APARTMENT 10 · 과연 모두가 AI의 추천에 만족할까요? 열 명의 이웃과 함께 제품과 서비스를 탐색하며 AI 추천 결과를 확인해 보세요. 추천·비추천 투표로 브루클린 이웃들과 다른 유저들의 선택을 도와주세요. 불이 켜진 창문을 눌러 이웃을 만나보세요.
       </div>
