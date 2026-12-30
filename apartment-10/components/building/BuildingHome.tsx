@@ -94,19 +94,19 @@ export function BuildingHome() {
     <main className={styles.page}>
       <GiftQuiz />
       <div className={styles.semanticIntro}>
-        APARTMENT 10 · 과연 모두가 AI의 추천에 만족할까요? 열 명의 이웃과 함께 제품과 서비스를 탐색하며 AI 추천 결과를 확인해 보세요. 추천·비추천 투표로 브루클린 이웃들과 다른 유저들의 선택을 도와주세요. 불이 켜진 창문을 눌러 이웃을 만나보세요.
+        APARTMENT-10 · 선물이 고민이라면 이웃에게 물어보세요. 친구와 닮은 이웃의 방을 둘러보며 선물 아이디어를 발견해 보세요. AI가 추천한 브랜드와 방문객들의 평가가 당신의 선택을 도와줄 거예요. 편지봉투를 열고 친구와 닮은 이웃을 찾아보세요.
       </div>
       <section className={styles.buildingSection} aria-label="Apartment 10 층 선택">
         <div className={styles.buildingFrame}>
           <Image data-building-image className={styles.buildingImage} src="/assets/building/apartment-exterior.png" alt="저녁의 브루클린 10층 아파트 외관" width={887} height={1774} priority unoptimized sizes="100vw" />
           <header className={styles.introOverlay}>
-              <h1>APARTMENT 10</h1>
-              <p className={styles.subtitle}>과연 모두가 AI의 추천에 만족할까요?</p>
+              <h1>APARTMENT-10</h1>
+              <p className={styles.subtitle}>선물이 고민이라면 이웃에게 물어보세요.</p>
               <div className={styles.copy}>
-                <p>열 명의 이웃과 함께 제품과 서비스를 탐색하며 AI 추천 결과를 확인해 보세요.</p>
-                <p>추천·비추천 투표로 브루클린 이웃들과 다른 유저들의 선택을 도와주세요.</p>
+                <p>친구와 닮은 이웃의 방을 둘러보며 선물 아이디어를 발견해 보세요.</p>
+                <p>AI가 추천한 브랜드와 방문객들의 평가가 당신의 선택을 도와줄 거예요.</p>
               </div>
-              <p className={styles.guide}>불이 켜진 창문을 눌러 이웃을 만나보세요.</p>
+              <p className={styles.guide}>편지봉투를 열고 친구와 닮은 이웃을 찾아보세요.</p>
           </header>
           <div className={styles.hotspots}>
             {floorWindows.map((floorWindow) => <FloorHotspot key={floorWindow.floor} windowData={floorWindow} />)}
