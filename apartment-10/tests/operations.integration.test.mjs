@@ -79,7 +79,7 @@ function fakeApi(week, { dropout = false, missing = false } = {}) {
     requests++;
     const pathName = new URL(url).pathname;
     const data = pathName.endsWith("/runs")
-      ? { runs: [{ week_start: week, scope: "national", language: "ko", status: "completed" }] }
+      ? { runs: [{ week_start: week, language: "ko", status: "completed" }] }
       : (() => {
           const slugs = new URL(url).searchParams.get("slugs").split(",");
           const absent = missing && slugs.includes("test-question-01") ? "test-question-01" : null;

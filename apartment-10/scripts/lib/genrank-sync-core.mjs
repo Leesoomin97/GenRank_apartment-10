@@ -17,7 +17,8 @@ export function isWeek(value) {
 export function newestCompletedRun(payload, currentWeek) {
   if (!payload || !Array.isArray(payload.runs)) throw new SyncError("BAD_RUNS_RESPONSE");
   const completed = payload.runs.filter((run) => run && run.status === "completed" &&
-    run.scope === "national" && (run.language === "ko" || run.language === null) && isWeek(run.week_start));
+    (run.scope == null || run.scope === "national") &&
+    (run.language === "ko" || run.language === null) && isWeek(run.week_start));
   return completed.sort((a, b) => b.week_start.localeCompare(a.week_start))[0]?.week_start > currentWeek
     ? completed[0].week_start : null;
 }

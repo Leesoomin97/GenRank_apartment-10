@@ -31,12 +31,28 @@ const bulk = (entry = result()) => ({ results: [entry], missing: [], unchanged: 
 
 test("only a newer completed national Korean run is eligible", () => {
   const runs = { runs: [
-    { week_start: week, status: "running", scope: "national", language: "ko" },
+    { week_start: week, status: "running", language: "ko" },
     { week_start: "2026-12-27", status: "completed", scope: "national", language: "ko" },
   ] };
   assert.equal(newestCompletedRun(runs, "2026-12-27"), null);
   runs.runs[0].status = "completed";
   assert.equal(newestCompletedRun(runs, "2026-12-27"), week);
+});
+
+test("omitted scope is accepted but an explicit non-national scope is rejected", () => {
+  assert.equal(newestCompletedRun({ runs: [{ week_start: week, status: "completed", language: "ko" }] }, "2026-12-27"), week);
+  assert.equal(newestCompletedRun({ runs: [{ week_start: week, status: "completed", scope: "regional", language: "ko" }] }, "2026-12-27"), null);
+  assert.equal(newestCompletedRun({ runs: [{ week_start: week, status: "completed", scope: "national", language: "ko" }] }, "2026-12-27"), week);
+});
+
+test("newest completed week is selected and same or invalid weeks are skipped", () => {
+  const runs = { runs: [
+    { week_start: "not-a-date", status: "completed", language: "ko" },
+    { week_start: "2027-01-03", status: "completed", language: "ko" },
+    { week_start: "2026-12-27", status: "completed", language: "ko" },
+  ] };
+  assert.equal(newestCompletedRun(runs, "2026-12-20"), "2027-01-03");
+  assert.equal(newestCompletedRun(runs, "2027-01-03"), null);
 });
 
 test("bulk validation rejects missing, stale, changed and malformed questions", () => {
