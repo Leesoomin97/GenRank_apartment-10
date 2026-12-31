@@ -10,6 +10,7 @@ import { VoteControls } from "./VoteControls";
 import { isAllowedExternalUrl } from "@/lib/shared/safeUrl";
 
 type RecommendationHudProps = {
+  cumulativeVotesEnabled: boolean;
   item: RoomItem;
   residentName: string;
   portraitPath: string;
@@ -28,6 +29,7 @@ type RecommendationHudProps = {
 };
 
 export function RecommendationHud({
+  cumulativeVotesEnabled,
   item,
   residentName,
   portraitPath,
@@ -81,14 +83,14 @@ export function RecommendationHud({
               </div>
             ) : <div className={styles.emptyCollection}>최근 4주 언급 데이터가 없어 표시할 자체 순위가 없어.</div>}
             <section className={styles.neighborComparison} aria-label="이웃들의 선택 비교">
-              <div className={styles.neighborComparisonHeading}><strong>이웃들의 선택</strong><span>이번 측정 주차 · 추천−비추천 기준 · 전체 유효 투표 {comparison.totalVotes === null ? "확인 중" : `${comparison.totalVotes}건`}</span></div>
+              <div className={styles.neighborComparisonHeading}><strong>이웃들의 선택</strong><span>{cumulativeVotesEnabled ? "전체 누적 평가" : "이번 측정 주차"} · 추천−비추천 기준 · 전체 유효 투표 {comparison.totalVotes === null ? "확인 중" : `${comparison.totalVotes}건`}</span></div>
               <p>{comparison.message}</p>
             </section>
             {voteStatus && <p className={styles.voteStatus} role="status">{voteStatus}</p>}
           </div>
           <div className={styles.hudFooter}>
             <section className={`${styles.neighborComparison} ${styles.neighborComparisonMobile}`} aria-label="이웃들의 선택 비교">
-              <div className={styles.neighborComparisonHeading}><strong>이웃들의 선택</strong><span>이번 측정 주차 · 추천−비추천 기준 · 전체 유효 투표 {comparison.totalVotes === null ? "확인 중" : `${comparison.totalVotes}건`}</span></div>
+              <div className={styles.neighborComparisonHeading}><strong>이웃들의 선택</strong><span>{cumulativeVotesEnabled ? "전체 누적 평가" : "이번 측정 주차"} · 추천−비추천 기준 · 전체 유효 투표 {comparison.totalVotes === null ? "확인 중" : `${comparison.totalVotes}건`}</span></div>
               <p>{comparison.message}</p>
             </section>
             <span className={styles.hudSource}>출처: GenRank.com · 측정 기간 {fixture.periodStart} ~ {fixture.periodEnd}</span>

@@ -28,9 +28,10 @@ import styles from "./RoomPrototype.module.css";
 type RoomPrototypeProps = {
   room: RoomConfig;
   recommendations: RecommendationFixture[];
+  cumulativeVotesEnabled: boolean;
 };
 
-export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
+export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }: RoomPrototypeProps) {
   const router = useRouter();
   const ROOM_ITEM_IDS = useMemo(() => room.items.map((item) => item.id), [room.items]);
   const [welcomeVisible, setWelcomeVisible] = useState(true);
@@ -381,6 +382,7 @@ export function RoomPrototype({ room, recommendations }: RoomPrototypeProps) {
 
       {selectedItem && selectedFixture && !evidenceOpen && (
         <RecommendationHud
+          cumulativeVotesEnabled={cumulativeVotesEnabled}
           item={selectedItem}
           residentName={room.residentName}
           portraitPath={room.portraitPath}

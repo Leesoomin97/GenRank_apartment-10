@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { RoomPrototype } from "@/components/room/RoomPrototype";
 import { getRoomConfig } from "@/data/rooms";
 import { getRoomRecommendationsForScreen } from "@/lib/server/genrankRoom06";
@@ -17,9 +18,10 @@ export async function generateMetadata({ params }: FloorPageProps): Promise<Meta
 }
 
 async function FloorContent({ floor }: { floor: string }) {
+  await connection();
   if (!/^(?:[1-9]|10)$/.test(floor)) notFound();
   const room = getRoomConfig(Number(floor));
-  if (room) return <RoomPrototype room={room} recommendations={await getRoomRecommendationsForScreen(room)} />;
+  if (room) return <RoomPrototype room={room} recommendations={await getRoomRecommendationsForScreen(room)} cumulativeVotesEnabled={process.env.APARTMENT_CUMULATIVE_VOTES === "true"} />;
   return (
     <main className={styles.page}>
       <section className={styles.panel}>

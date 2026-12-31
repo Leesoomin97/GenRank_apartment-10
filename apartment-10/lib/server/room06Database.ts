@@ -141,6 +141,12 @@ export async function getRoomRecommendationsFromDatabase(room: RoomConfig): Prom
       where run.status = 'published'
         and run.language = 'ko'
         and run.region = 'national'
+        and run.id = (
+          select latest.id from apartment_data.sync_runs latest
+          where latest.status = 'published' and latest.language = 'ko' and latest.region = 'national'
+          order by latest.week_start desc, latest.published_at desc, latest.id desc
+          limit 1
+        )
         and mapping.floor = $1
       order by mapping.item_id
     `, [room.floor]);

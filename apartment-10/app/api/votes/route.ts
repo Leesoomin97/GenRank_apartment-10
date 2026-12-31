@@ -23,6 +23,7 @@ const LOCAL_ORIGINS = new Set(["http://localhost:3000", "http://127.0.0.1:3000",
 const WEEK_START_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const ANONYMOUS_TOKEN_VERSION = "v1";
 const ANONYMOUS_TOKEN_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
+const ANONYMOUS_TOKEN_RENEW_AFTER_SECONDS = 60 * 60 * 24 * 30;
 const ANONYMOUS_TOKEN_CLOCK_SKEW_SECONDS = 60;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 30;
@@ -52,6 +53,8 @@ function publicError(message: string, status: number, identity?: AnonymousIdenti
 type RecommendationRow = {
   id: number;
   entity_id: string;
+  floor: number;
+  item_id: string;
   measurement_id: number;
   question_id: number;
   week_start: string;
@@ -150,7 +153,12 @@ function getAnonymousId(request: Request): AnonymousIdentity {
   const match = cookieHeader.split(";").map((part) => part.trim()).find((part) => part.startsWith(`${COOKIE_NAME}=`));
   const existingToken = match?.slice(COOKIE_NAME.length + 1);
   const existingId = existingToken ? verifyAnonymousToken(existingToken, secret) : null;
-  if (existingId && existingToken) return { id: existingId, token: existingToken, newlyIssued: false, rateLimitKey: existingId };
+  if (existingId && existingToken) {
+    const issuedAt = Number(existingToken.split(".")[2]);
+    const renew = Math.floor(Date.now() / 1000) - issuedAt >= ANONYMOUS_TOKEN_RENEW_AFTER_SECONDS;
+    return { id: existingId, token: renew ? issueAnonymousToken(existingId, secret) : existingToken,
+      newlyIssued: renew, rateLimitKey: existingId };
+  }
 
   const id = randomUUID();
   return { id, token: issueAnonymousToken(id, secret), newlyIssued: true, rateLimitKey: "unverified" };
@@ -327,7 +335,8 @@ async function assertCurrentPublishedWeek(client: VoteClient, questionSlug: stri
 async function findRecommendations(client: VoteClient, floor: number, itemId: string, questionSlug: string, weekStart: string, entityIds: string[]) {
   const result = await client.query<RecommendationRow>(`
     select recommendation.id, recommendation.entity_id, recommendation.measurement_id,
-           recommendation.question_id, measurement.week_start::text
+           recommendation.question_id, measurement.week_start::text,
+           mapping.floor, mapping.item_id
     from apartment_data.item_recommendations recommendation
     join apartment_data.item_question_mappings mapping on mapping.id = recommendation.mapping_id
     join apartment_data.questions question on question.id = recommendation.question_id
@@ -368,6 +377,7 @@ async function withVoteClient<T>(callback: (client: VoteClient) => Promise<T>) {
   try {
     await client.query("begin");
     await client.query("set local role apartment_vote_writer");
+    await client.query("select pg_advisory_xact_lock_shared(hashtext($1),hashtext($2))", ["apartment10-publication", "ko:national"]);
     const result = await callback(client);
     await client.query("commit");
     return result;
@@ -380,6 +390,28 @@ async function withVoteClient<T>(callback: (client: VoteClient) => Promise<T>) {
 }
 
 async function summaries(client: VoteClient, rows: RecommendationRow[], anonymousId: string) {
+  if (process.env.APARTMENT_CUMULATIVE_VOTES === "true") {
+    const keys = rows.map((row) => row.entity_id);
+    const first = rows[0];
+    const totals = await client.query<{ entity_id: string; vote_type: VoteType; count: number }>(`
+      select entity_id, vote_type, count(*)::int as count
+      from apartment_data.item_entity_votes
+      where floor=$1 and item_id=$2 and entity_id=any($3::text[])
+      group by entity_id, vote_type
+    `, [first.floor, first.item_id, keys]);
+    const viewer = await client.query<{ entity_id: string; vote_type: VoteType }>(`
+      select entity_id, vote_type from apartment_data.item_entity_votes
+      where floor=$1 and item_id=$2 and entity_id=any($3::text[]) and anonymous_id=$4::uuid
+    `, [first.floor, first.item_id, keys, anonymousId]);
+    const output: Record<string, VoteSummary> = {};
+    for (const entityId of keys) output[entityId] = { up: 0, down: 0, viewerVote: null };
+    for (const row of totals.rows) {
+      if (row.vote_type === "up") output[row.entity_id].up = row.count;
+      else output[row.entity_id].down = row.count;
+    }
+    for (const row of viewer.rows) output[row.entity_id].viewerVote = row.vote_type;
+    return output;
+  }
   const result = await client.query<{ recommendation_id: number; vote_type: VoteType; count: number }>(`
     select recommendation_id, vote_type, count(*)::int as count
     from apartment_data.item_votes
@@ -457,7 +489,21 @@ export async function POST(request: Request) {
       await assertCurrentPublishedWeek(client, body.questionSlug, body.weekStart);
       const rows = await findRecommendations(client, body.floor, body.itemId, body.questionSlug, body.weekStart, [body.entityId]);
       const recommendation = rows[0];
-      if (body.voteType === null) {
+      if (process.env.APARTMENT_CUMULATIVE_VOTES === "true") {
+        await client.query("select pg_advisory_xact_lock(hashtext($1),hashtext($2))", [identity.id, `${recommendation.floor}:${recommendation.item_id}:${body.entityId}`]);
+        if (body.voteType === null) {
+          await client.query(`delete from apartment_data.item_entity_votes
+            where floor=$1 and item_id=$2 and entity_id=$3 and anonymous_id=$4::uuid`,
+          [recommendation.floor, recommendation.item_id, body.entityId, identity.id]);
+        } else {
+          await client.query(`insert into apartment_data.item_entity_votes
+            (floor,item_id,entity_id,anonymous_id,vote_type,first_vote_week,last_vote_week)
+            values ($1,$2,$3,$4::uuid,$5,$6::date,$6::date)
+            on conflict (anonymous_id,floor,item_id,entity_id)
+            do update set vote_type=excluded.vote_type,last_vote_week=excluded.last_vote_week,updated_at=now()`,
+          [recommendation.floor, recommendation.item_id, body.entityId, identity.id, body.voteType, recommendation.week_start]);
+        }
+      } else if (body.voteType === null) {
         await client.query("delete from apartment_data.item_votes where recommendation_id = $1 and anonymous_id = $2::uuid and week_start = $3::date", [recommendation.id, identity.id, recommendation.week_start]);
       } else {
         await client.query(`

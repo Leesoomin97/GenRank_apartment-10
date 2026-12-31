@@ -1,0 +1,35 @@
+name: GenRank weekly data check
+
+on:
+  schedule:
+    # 09:00 KST daily. Scheduled runs use the default branch only.
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apartment-10-genrank-sync
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apartment-10
+    env:
+      GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+      DATABASE_SYNC_URL: ${{ secrets.DATABASE_SYNC_URL }}
+      SUPABASE_CA_CERT_B64: ${{ secrets.SUPABASE_CA_CERT_B64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: apartment-10/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run sync:genrank
