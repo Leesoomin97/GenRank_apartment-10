@@ -31,6 +31,7 @@ APARTMENT-10은 브루클린의 10층 아파트를 탐색하는 게임형 선물
 - 5개 문항의 선물 취향 테스트와 가중치 기반 주민 매칭
 - 층별 6개씩, 총 60개 아이템과 GenRank 질문 매핑
 - 최근 4주 `cells_4w` 언급 합산 기반 추천 TOP 3
+- 방의 추가 질문 HUD에서 제품·서비스·카테고리를 입력하는 자유검색
 - GenRank 원본 질문, 추천 근거, AI 서비스별 응답과 인용 링크 확인
 - 익명 사용자의 추천·비추천·취소 및 누적 평가
 - 브라우저별 내 취향 보관함과 탐방 기록
@@ -45,7 +46,8 @@ APARTMENT-10은 브루클린의 10층 아파트를 탐색하는 게임형 선물
   TypeScript, CSS Modules
 - **Server**: Next.js Server Components, Route Handler, 서버 전용 `pg` 클라이언트
 - **Database**: PostgreSQL / Supabase Free를 전제로 한 `apartment_data` 스키마
-- **Data source**: GenRank API v2를 서버 전용 갱신 작업에서 사용
+- **자동 갱신 데이터**: GenRank API v2를 서버 전용 갱신 작업에서 사용
+- **자유검색 링크**: 방에서 입력한 검색어를 검증된 GenRank 검색 페이지로 연결
 - **Scheduler**: [`.github/workflows/genrank-sync.yml`](../.github/workflows/genrank-sync.yml)의
   GitHub Actions workflow. 예약 실행은 기본 브랜치에서만 작동하며, Secrets 등록과 활성화는
   운영 승인 후 진행해야 합니다.
@@ -109,19 +111,22 @@ DB 모드에서는 `item_question_mappings`가 아이템과 질문을 연결하�
 
 - Node.js 26.x (`.node-version` 기준 26.13.1)
 - npm 11.x
-- 프로젝트 루트: `D:\Genrank\apartment-10`
+- 프로젝트 루트: 저장소를 clone한 뒤의 `apartment-10` 디렉터리
 
 ```powershell
-cd D:\Genrank\apartment-10
-$env:npm_config_cache = 'D:\npm-cache'
-$env:TEMP = 'D:\npm-temp'
-$env:TMP = 'D:\npm-temp'
+cd apartment-10
 npm install
 npm run dev
 ```
 
+npm 캐시와 임시 경로를 별도로 지정해야 하는 경우에는 각 운영체제의 사용자별 경로를
+현재 셸 세션에서만 설정합니다. 저장소가 특정 드라이브나 절대 경로를 요구하지는 않습니다.
+
 개발 서버 기본 주소는 `http://localhost:3000`입니다. `.env.local`이 있으면 Next.js와
 동기화 스크립트가 로컬 환경변수를 읽을 수 있지만, 실제 값은 출력·커밋·문서화하지 않습니다.
+
+`DATABASE_READ_URL`이 없으면 로컬에서는 6층 공개 snapshot fallback만 사용할 수 있습니다.
+10개 층 전체의 추천 데이터는 DB 연결과 published 데이터가 필요합니다.
 
 ### 환경변수
 
@@ -223,6 +228,14 @@ route에서 `notFound()` 처리합니다. 아이템 route의 metadata에는 아�
 - JSON content type, 4KB 본문, 입력 길이·형식·현재 published 주차·추천 참조를 검증합니다.
 - 허용 origin이 아니면 POST를 거부하고, 응답은 `Cache-Control: no-store`를 사용합니다.
 - 익명 쿠키, 요청 제한, SQL parameter binding, 내부 오류 비노출을 적용합니다.
+
+### 자유검색
+
+방의 [AdditionalQuestionHud](./components/room/AdditionalQuestionHud.tsx)에서 검색어를
+입력하면 클라이언트가 앞뒤 공백을 제거하고 `encodeURIComponent`로 URL 인코딩합니다.
+그 결과는 `https://www.genrank.com/ko-kr/search?q=...` 형식의 허용된 GenRank URL인지
+검증한 뒤 새 탭으로 엽니다. 검색어를 APARTMENT-10 서버나 별도 LLM에 보내지 않으며,
+자체 검색 결과 목록을 생성하지 않습니다. 검색어가 비어 있으면 이동하지 않습니다.
 
 ## UX·안정성·보안
 

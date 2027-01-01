@@ -107,6 +107,15 @@ canonical과 OG/Twitter URL은 `APARTMENT_SITE_URL`이 설정된 경우에만 �
 6층 공개 snapshot이 전달됩니다. `/api/votes`는 추천의 현재 공개 주차를 다시 검증한 뒤 사용자 평가만
 읽고 씁니다.
 
+### 자유검색 경로
+
+`components/room/AdditionalQuestionHud.tsx`의 추가 질문 form은 검색어를 `RoomPrototype`에
+전달합니다. `handleQuestionSearch`는 빈 입력을 제외하고 `encodeURIComponent`로 검색어를
+인코딩한 `https://www.genrank.com/ko-kr/search?q=...` URL을 만들며, `safeUrl.ts`의 GenRank
+host·경로 검증을 통과한 경우에만 `window.open`으로 새 탭을 엽니다. APARTMENT-10 서버가
+검색 결과를 수집하거나 별도 LLM 검색을 수행하는 구조가 아니므로, 이 기능은 GenRank 자유검색
+페이지로의 안전한 연결입니다.
+
 ## 4. 투표 API 흐름
 
 ```mermaid
