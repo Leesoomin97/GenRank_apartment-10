@@ -307,3 +307,70 @@ API 키 발급: https://www.genrank.com/api-key
 - `fix/<기능명>`: 오류 수정용 작업 브랜치.
 - 기능 개발은 `develop`에서 작업 브랜치를 생성하고, 검증을 완료한 뒤 `develop`으로 병합한다.
 - 사용자 승인 없이 `main`에서 직접 개발하거나 `main`으로 병합하지 않는다.
+
+## 17. 현재 구현 기준 지침 (2027-01-02)
+
+이 절은 이 문서의 초기 기획 단계 설명과 현재 저장소의 상태가 다를 때 적용하는
+현재 구현 기준이다. 코드와 테스트가 확인한 동작을 우선하며, 구현되지 않은 기능을
+문서상 구현된 것으로 표현하지 않는다.
+
+### 서비스 목적과 현재 핵심 기능
+
+- APARTMENT-10은 10개 층의 캐릭터 방을 탐색하고, 방의 6개 아이템을 선택해
+  저장된 GenRank 추천 데이터를 확인하는 인터랙티브 서비스다.
+- 선물 취향 테스트, 주민 결과 화면, 층별 방 탐색, 추천 TOP 3, 추천 근거,
+  GenRank 원본 링크, 익명 추천·비추천 평가, 내 취향 보관함을 제공한다.
+- 아이템별 안정적인 URL(`/floor/{floor}/{itemId}`), 서버 렌더링 metadata,
+  `robots.txt`, `sitemap.xml`, 방 데이터 조회 오류 화면과 재시도 경로가 구현되어 있다.
+- 일반 사용자 요청에서 GenRank API를 직접 호출하지 않는다. 공개된 데이터는 서버의
+  저장 데이터 또는 로컬 공개 스냅샷을 통해 제공되며, 갱신 작업은 별도 스크립트가 담당한다.
+
+### 현재 저장소 구조와 역할
+
+- `apartment-10/app/`: App Router 페이지, 층·아이템 라우트, metadata, loading/error,
+  robots/sitemap, 투표 Route Handler.
+- `apartment-10/components/building/`: 메인 건물 화면과 선물 취향 테스트 UI.
+- `apartment-10/components/room/`: 방 화면, 캐릭터, 아이템 핫스팟, 추천 HUD,
+  근거·추가 질문·보관함·투표 UI.
+- `apartment-10/lib/shared/`: 브라우저와 서버가 공유하는 타입, URL 검증, 아이템 경로,
+  LocalStorage 형식, 탐방·저장·투표 비교 순수 로직.
+- `apartment-10/lib/server/`: PostgreSQL 조회, 추천 데이터 변환, 서버 전용 링크·DB 로직.
+- `apartment-10/data/`: 층·캐릭터·아이템 설정 및 공개 데이터 스냅샷.
+- `apartment-10/scripts/`: GenRank 동기화, 데이터 검증·이관·스냅샷 생성 스크립트.
+- `apartment-10/supabase/migrations/`: 버전 관리되는 DB 스키마·권한·무결성 migration.
+- `apartment-10/tests/`: 동기화 단위 테스트와 운영 흐름 통합 테스트.
+- `apartment-10/public/assets/`: 공개 픽셀 아트와 폰트. 비밀 데이터와 API 원본 응답은 두지 않는다.
+
+### 개발 및 검증 명령
+
+프로젝트 루트는 `D:\Genrank\apartment-10`이다. npm 캐시와 임시 경로는 기존 로컬 지침을
+따르며, 환경변수 원문이나 인증정보를 명령 출력에 포함하지 않는다.
+
+```powershell
+npm run dev
+npm run lint
+npm exec --no -- tsc --noEmit
+npm run build
+npm run test:sync
+npm run test:integration
+npm run start
+git diff --check
+```
+
+`test:integration`은 격리된 테스트 DB에서만 실행한다. 운영 DB를 대상으로 테스트 투표,
+부하 테스트, migration 재실행을 하지 않는다. 브라우저 검증은 실제 viewport와 터치 입력
+조건을 기록하고, 확인하지 못한 기종·상태는 통과로 보고하지 않는다.
+
+### 변경·운영·보안 원칙
+
+- 요청된 범위의 파일만 수정하고, 확정된 픽셀 UI·반응형 규칙·데이터 매핑을 보존한다.
+- 공개 추천 데이터와 측정 주차는 원자적으로 갱신하고, 수집 실패 시 직전 정상 `published`
+  데이터를 유지한다. 읽기·투표·갱신 계정은 분리하고 최소 권한을 유지한다.
+- GenRank API 키, DB URL, 관리자 자격증명, cookie secret, TLS 인증서는 서버 전용
+  환경변수로만 관리한다. `.env.local`과 실제 값은 Git·브라우저·로그·문서에 포함하지 않는다.
+- 외부 URL은 허용된 프로토콜·호스트를 파서로 검증하고, 투표·쿠키·RLS·SQL 파라미터
+  바인딩의 기존 방어를 약화시키지 않는다.
+- Git 작업은 현재 작업 브랜치에서 명시적으로 관련 파일만 stage한다. 사용자 승인 없이
+  reset, force push, 기존 커밋 삭제, 브랜치 병합, 배포, 유료 서비스 변경을 하지 않는다.
+- 코드 변경 후 lint, TypeScript, production build, diff check와 영향 범위 회귀 검증 결과를
+  보고한다. 문서만 변경한 경우에도 diff check와 변경 파일 검토를 수행한다.
