@@ -15,6 +15,7 @@ import { readFloorExploration, writeFloorExploration, type FloorExploration } fr
 import type { Recommendation, RecommendationFixture, RoomItem, VoteSummary, VoteType } from "@/lib/shared/types";
 import type { VoteComparisonLoadState } from "@/lib/shared/voteComparison";
 import { isAllowedExternalUrl } from "@/lib/shared/safeUrl";
+import { itemRoute } from "@/lib/shared/itemRoute";
 import { CollectionPanel } from "./CollectionPanel";
 import { DialoguePortrait } from "./DialoguePortrait";
 import { DraggableCharacter } from "./DraggableCharacter";
@@ -29,13 +30,14 @@ type RoomPrototypeProps = {
   room: RoomConfig;
   recommendations: RecommendationFixture[];
   cumulativeVotesEnabled: boolean;
+  initialItemId?: string;
 };
 
-export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }: RoomPrototypeProps) {
+export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, initialItemId }: RoomPrototypeProps) {
   const router = useRouter();
   const ROOM_ITEM_IDS = useMemo(() => room.items.map((item) => item.id), [room.items]);
-  const [welcomeVisible, setWelcomeVisible] = useState(true);
-  const [selectedItem, setSelectedItem] = useState<RoomItem | null>(null);
+  const [welcomeVisible, setWelcomeVisible] = useState(!initialItemId);
+  const [selectedItem, setSelectedItem] = useState<RoomItem | null>(() => room.items.find((item) => item.id === initialItemId) ?? null);
   const [discoveredIds, setDiscoveredIds] = useState<string[]>([]);
   const [savedRecommendations, setSavedRecommendations] = useState<SavedRecommendation[]>([]);
   const [collectionOpen, setCollectionOpen] = useState(false);
@@ -67,13 +69,16 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }:
     setVoteLoadState("idle");
     setSelectedItem(null);
     setEvidenceOpen(false);
+    if (window.location.pathname !== `/floor/${room.floor}`) {
+      window.history.pushState(null, "", `/floor/${room.floor}`);
+    }
     if (clearPendingRef.current) {
       clearPendingRef.current = false;
       setClearOpen(true);
     } else {
       window.setTimeout(() => lastItemTriggerRef.current?.focus(), 0);
     }
-  }, []);
+  }, [room.floor]);
 
   const handleCloseEvidence = useCallback(() => {
     evidenceReturnRef.current = true;
@@ -154,7 +159,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }:
     return () => { document.body.style.overflow = previousOverflow; };
   }, [selectedItem, collectionOpen, clearOpen, questionOpen]);
 
-  const handleSelectItem = useCallback((item: RoomItem) => {
+  const handleSelectItem = useCallback((item: RoomItem, historyMode: "push" | "replace" | "none" = "push") => {
     voteRequestVersionRef.current += 1;
     setVoteBusy(false);
     if (!explorationLoadedRef.current) {
@@ -178,7 +183,45 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }:
     setWelcomeVisible(false);
     setEvidenceOpen(false);
     setSelectedItem(item);
+    const path = itemRoute(room.floor, item.id);
+    if (historyMode !== "none" && window.location.pathname !== path) {
+      if (historyMode === "replace") window.history.replaceState(null, "", path);
+      else window.history.pushState(null, "", path);
+    }
   }, [ROOM_ITEM_IDS, room.floor]);
+
+  useEffect(() => {
+    if (!initialItemId) return;
+    const item = room.items.find((candidate) => candidate.id === initialItemId);
+    if (!item) return;
+    const timer = window.setTimeout(() => handleSelectItem(item, "none"), 0);
+    return () => window.clearTimeout(timer);
+  }, [handleSelectItem, initialItemId, room.items]);
+
+  useEffect(() => {
+    const syncFromHistory = () => {
+      const base = `/floor/${room.floor}`;
+      let itemId: string | null = null;
+      if (window.location.pathname.startsWith(`${base}/`)) {
+        try {
+          itemId = decodeURIComponent(window.location.pathname.slice(base.length + 1));
+        } catch {
+          itemId = null;
+        }
+      }
+      const item = room.items.find((candidate) => candidate.id === itemId);
+      if (item) handleSelectItem(item, "none");
+      else {
+        voteRequestVersionRef.current += 1;
+        setVoteBusy(false);
+        setVoteLoadState("idle");
+        setSelectedItem(null);
+        setEvidenceOpen(false);
+      }
+    };
+    window.addEventListener("popstate", syncFromHistory);
+    return () => window.removeEventListener("popstate", syncFromHistory);
+  }, [handleSelectItem, room.floor, room.items]);
 
   const handleWelcomeContinue = () => setWelcomeVisible(false);
 
@@ -203,7 +246,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }:
 
   const handleReviewSaved = (savedItem: SavedRecommendation) => {
     if (savedItem.floor !== room.floor) {
-      router.push(`/floor/${savedItem.floor}?itemId=${encodeURIComponent(savedItem.itemId)}`);
+      router.push(itemRoute(savedItem.floor, savedItem.itemId));
       return;
     }
     const item = room.items.find((roomItem) => roomItem.id === savedItem.itemId);
@@ -217,8 +260,8 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }:
     if (!itemId) return;
     const item = room.items.find((roomItem) => roomItem.id === itemId);
     if (!item) return;
-    window.history.replaceState(null, "", `/floor/${room.floor}`);
-    const timer = window.setTimeout(() => handleSelectItem(item), 0);
+    window.history.replaceState(null, "", itemRoute(room.floor, item.id));
+    const timer = window.setTimeout(() => handleSelectItem(item, "none"), 0);
     return () => window.clearTimeout(timer);
   }, [handleSelectItem, room.floor, room.items]);
 
@@ -230,8 +273,11 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled }:
     setWelcomeVisible(false);
     setSelectedItem(null);
     setEvidenceOpen(false);
+    if (window.location.pathname !== `/floor/${room.floor}`) {
+      window.history.pushState(null, "", `/floor/${room.floor}`);
+    }
     setQuestionOpen(true);
-  }, []);
+  }, [room.floor]);
 
   const handleCloseQuestion = useCallback(() => {
     setQuestionOpen(false);
