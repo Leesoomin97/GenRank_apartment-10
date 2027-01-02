@@ -52,6 +52,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
   const [questionInput, setQuestionInput] = useState("");
   const [votes, setVotes] = useState<Record<string, VoteSummary>>({});
   const [voteLoadState, setVoteLoadState] = useState<VoteComparisonLoadState>("idle");
+  const [voteRefreshKey, setVoteRefreshKey] = useState(0);
   const [voteStatus, setVoteStatus] = useState("");
   const [voteBusy, setVoteBusy] = useState(false);
   const [pendingVote, setPendingVote] = useState<PendingVote | null>(null);
@@ -68,6 +69,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
   const clearPendingRef = useRef(false);
   const evidenceReturnRef = useRef(false);
   const voteRequestVersionRef = useRef(0);
+  const voteGetInFlightRef = useRef<number | null>(null);
 
   const handleCloseHud = useCallback(() => {
     voteRequestVersionRef.current += 1;
@@ -297,6 +299,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
     const loadingTimer = window.setTimeout(() => setVoteLoadState("loading"), 0);
     const entityIds = selectedFixture.recommendations.map((recommendation) => recommendation.id.split(":").slice(2).join(":"));
     const params = new URLSearchParams({ floor: String(room.floor), itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, weekStart: selectedFixture.measuredAt, entityIds: entityIds.join(",") });
+    voteGetInFlightRef.current = requestVersion;
     fetch(`/api/votes?${params}`, { signal: controller.signal })
       .then(async (result) => {
         const body = await result.json() as { summaries?: Record<string, VoteSummary>; error?: string };
@@ -316,19 +319,23 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
           setVoteLoadState("error");
           setVoteStatus(error instanceof Error ? error.message : "투표 정보를 불러오지 못했습니다.");
         }
+      })
+      .finally(() => {
+        if (voteGetInFlightRef.current === requestVersion) voteGetInFlightRef.current = null;
       });
     return () => {
       window.clearTimeout(loadingTimer);
       controller.abort();
+      if (voteGetInFlightRef.current === requestVersion) voteGetInFlightRef.current = null;
       voteRequestVersionRef.current += 1;
     };
-  }, [room.floor, selectedFixture]);
+  }, [room.floor, selectedFixture, voteRefreshKey]);
 
   const handleVote = useCallback(async (recommendation: Recommendation, voteType: VoteType | null) => {
     if (!selectedFixture || voteBusy) return;
     const buttonVoteType = voteType ?? votes[recommendation.id]?.viewerVote;
     if (!buttonVoteType) return;
-    const requestVersion = ++voteRequestVersionRef.current;
+    const requestVersion = voteRequestVersionRef.current;
     setVoteBusy(true);
     setPendingVote({ recommendationId: recommendation.id, buttonVoteType });
     try {
@@ -338,6 +345,10 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
       if (!result.ok || !body.summary) throw new Error(body.error ?? "투표를 저장하지 못했습니다.");
       if (requestVersion !== voteRequestVersionRef.current) return;
       setVotes((current) => ({ ...current, [recommendation.id]: body.summary! }));
+      if (voteLoadState !== "success" && voteGetInFlightRef.current === null) {
+        setVoteLoadState("loading");
+        setVoteRefreshKey((current) => current + 1);
+      }
       setVoteStatus("");
     } catch (error) {
       if (requestVersion === voteRequestVersionRef.current) setVoteStatus(error instanceof Error ? error.message : "투표를 저장하지 못했습니다.");
@@ -347,7 +358,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
         setPendingVote(null);
       }
     }
-  }, [room.floor, selectedFixture, voteBusy, votes]);
+  }, [room.floor, selectedFixture, voteBusy, voteLoadState, votes]);
 
   useEffect(() => {
     if (!questionOpen) return;
