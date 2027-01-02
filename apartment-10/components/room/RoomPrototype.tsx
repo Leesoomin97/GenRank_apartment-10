@@ -191,14 +191,6 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
   }, [ROOM_ITEM_IDS, room.floor]);
 
   useEffect(() => {
-    if (!initialItemId) return;
-    const item = room.items.find((candidate) => candidate.id === initialItemId);
-    if (!item) return;
-    const timer = window.setTimeout(() => handleSelectItem(item, "none"), 0);
-    return () => window.clearTimeout(timer);
-  }, [handleSelectItem, initialItemId, room.items]);
-
-  useEffect(() => {
     const syncFromHistory = () => {
       const base = `/floor/${room.floor}`;
       let itemId: string | null = null;
