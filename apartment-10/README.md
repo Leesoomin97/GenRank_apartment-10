@@ -5,8 +5,9 @@
 GenRank 기반 브랜드 추천과 다른 방문자의 평가를 함께 확인할 수 있습니다.
 
 > 이 문서는 현재 저장소의 코드와 migration을 기준으로 작성되었습니다. 로컬 fallback,
-> Production 배포, 운영 DB, GitHub Actions 예약 실행처럼 실행 조건이 다른 항목은 구분해서
-> 설명합니다. 확인되지 않은 운영 동작은 완료된 것으로 표현하지 않습니다.
+> Production 배포, 운영 DB, GitHub Actions 자동 갱신처럼 실행 조건이 다른 항목은 구분해서
+> 설명합니다. Secrets와 `GENRANK_SYNC_ENABLED=true` 설정 및 main 브랜치 최초 수동 실행은 완료되었지만,
+> 신규 주차 전체 수집·published 전환과 최초 예약 실행은 아직 검증되지 않았습니다.
 
 ## 서비스 소개
 
@@ -49,12 +50,15 @@ APARTMENT-10은 브루클린의 10층 아파트를 탐색하는 게임형 선물
 - **자동 갱신 데이터**: GenRank API v2를 서버 전용 갱신 작업에서 사용
 - **자유검색 링크**: 방에서 입력한 검색어를 검증된 GenRank 검색 페이지로 연결
 - **Scheduler**: [`.github/workflows/genrank-sync.yml`](../.github/workflows/genrank-sync.yml)의
-  GitHub Actions workflow. 예약 실행은 기본 브랜치에서만 작동하며, Secrets 등록과 활성화는
-  운영 승인 후 진행해야 합니다.
+  GitHub Actions workflow. 예약 실행은 기본 브랜치에서만 작동하며, Secrets 등록과
+  `GENRANK_SYNC_ENABLED=true` 설정 및 main 브랜치 최초 수동 실행은 완료되었습니다.
+  수동 실행은 `sync_skipped: no new completed week`로 종료되었으며, 신규 주차 전체 수집·published
+  전환과 최초 예약 실행 결과는 아직 검증되지 않았습니다.
 - **Client storage**: 추천 보관함과 탐방 상태는 브라우저 LocalStorage에 저장
 - **Deployment**: Vercel Production에 [https://apartment-10.vercel.app/](https://apartment-10.vercel.app/)
   로 배포되어 있으며, 현재 기능 기준 커밋은 `d5199d0`입니다. Supabase 운영 DB와
-  GitHub Actions 예약 실행은 별도 운영 설정으로 관리합니다.
+  GitHub Actions 예약 실행은 활성화되어 있지만, 신규 주차 전체 수집·published 전환과 최초 예약
+  실행 성공 여부는 별도로 검증해야 합니다.
 
 ```mermaid
 flowchart LR
@@ -202,7 +206,8 @@ npm run sync:genrank
 GitHub Actions workflow는 매일 00:00 UTC(한국 09:00)를 예약하고 수동 `workflow_dispatch`도
 지원합니다. 예약 실행은 기본 브랜치에서만 동작하고, `GENRANK_API_KEY`, `DATABASE_SYNC_URL`,
 `SUPABASE_CA_CERT_B64` Secrets가 필요합니다. 현재 브랜치에서 workflow 파일이 존재하는 것과
-운영 예약 실행이 활성화된 것은 별개의 상태입니다.
+운영 예약 실행은 현재 활성화되어 있지만, 신규 주차 수집과 published 전환 성공 여부는 별도로
+검증해야 합니다.
 
 ## API 및 URL
 
@@ -253,7 +258,8 @@ route에서 `notFound()` 처리합니다. 아이템 route의 metadata에는 아�
 
 현재 서비스는 [https://apartment-10.vercel.app/](https://apartment-10.vercel.app/)에서
 Vercel Production으로 제공되며, `d5199d0` 기준의 기능과 문서 상태를 반영합니다.
-Production 배포 완료와 GitHub Actions 자동 갱신 활성화는 별개의 상태입니다.
+Production 배포와 GitHub Actions 자동 갱신 설정은 완료되었습니다. 다만 신규 주차 수집·published
+전환과 최초 예약 실행 성공은 아직 검증되지 않았습니다.
 
 운영 전환 시 최소한 다음 순서를 지킵니다.
 
@@ -261,11 +267,11 @@ Production 배포 완료와 GitHub Actions 자동 갱신 활성화는 별개의 
 2. migration 및 권한·RLS preflight
 3. `APARTMENT_SITE_URL`, DB 역할별 URL, cookie secret, API key, CA 인증서 설정
 4. HTTPS 응답·CSP·canonical·sitemap·robots 확인
-5. GitHub Actions Secrets 등록 및 기본 브랜치 workflow 수동 실행
+5. GitHub Actions Secrets·Repository Variable 등록 및 기본 브랜치 workflow 수동 실행(완료)
 6. 첫 자동 갱신에서 `sync_runs`의 성공·실패·published 상태 확인
 
-자동 갱신 스크립트와 workflow는 구현되어 있지만, 예약 실행 활성화와 첫 운영 성공 실행은
-아직 별도 확인 대상입니다.
+자동 갱신 스크립트와 workflow는 운영 설정이 완료되었습니다. 최초 수동 실행은 신규 주차가 없어
+정상 종료했지만, 신규 주차 수집·published 전환과 최초 예약 실행 성공은 아직 별도 확인 대상입니다.
 
 배포 환경별 origin은 `APARTMENT_SITE_URL`에 입력합니다. 현재 확인된 Production 주소는
 [https://apartment-10.vercel.app/](https://apartment-10.vercel.app/)이며, 다른 환경의 주소는

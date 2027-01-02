@@ -126,7 +126,7 @@ flowchart LR
 현재 Production 서비스는 `d5199d0` 기준으로 Vercel에 배포되어 있습니다.
 익명 누적 평가, 추천·비추천 변경 및 취소, 아이템별 독립 URL, 자유검색과 PC·모바일
 반응형 UI를 실제 서비스에서 사용할 수 있습니다. GenRank 자동 갱신 코드는 준비되어
-있지만, GitHub Actions Secrets 등록과 예약 실행 활성화는 배포 상태와 별도로 관리합니다.
+있지만, GitHub Actions Secrets와 `GENRANK_SYNC_ENABLED=true` 설정 및 main 브랜치 최초 수동 실행은 완료되었습니다. 해당 실행은 `sync_skipped: no new completed week`로 종료되어 신규 주차 전체 수집과 published 전환은 아직 검증되지 않았습니다. 매일 오전 9시 KST 예약 실행은 활성화되어 있으나 최초 예약 실행의 성공 여부는 아직 확인 전입니다.
 
 ## 관련 문서
 

@@ -3,8 +3,10 @@
 문서 기준일: 2027-01-02
 
 이 문서는 [README.md](./README.md)의 요약을 보완해 현재 코드·migration·동기화 workflow의
-책임과 데이터 경계를 설명합니다. Production은 `d5199d0` 기준으로 배포되어 있지만, 실제
-운영 DB 값과 GitHub Actions 예약 실행 상태는 별도로 확인해야 합니다.
+책임과 데이터 경계를 설명합니다. Production은 `d5199d0` 기준으로 배포되어 있습니다. GitHub Actions
+Secrets와 `GENRANK_SYNC_ENABLED=true` 설정 및 main 브랜치 최초 수동 실행은 완료되었습니다.
+최초 수동 실행은 `sync_skipped: no new completed week`로 종료되었으므로 신규 주차의 전체
+수집·검증·published 전환과 최초 예약 실행 성공은 아직 검증되지 않았습니다.
 
 ## 1. 전체 구조
 
@@ -178,8 +180,9 @@ flowchart TD
 
 GitHub Actions는 [`genrank-sync.yml`](../.github/workflows/genrank-sync.yml)에서 매일
 `0 0 * * *`(UTC 00:00, KST 09:00) 실행되고 수동 실행도 지원합니다. GitHub 예약 실행은
-기본 브랜치 workflow에만 적용됩니다. 자동 갱신 스크립트와 workflow는 구현되어 있지만,
-현재 Production 배포 완료와 Secrets 등록·예약 활성화·실제 첫 성공 실행은 서로 다른 검증 단계입니다.
+기본 브랜치 workflow에만 적용됩니다. 자동 갱신 스크립트와 workflow는 운영 설정이 완료되었고,
+최초 수동 실행은 신규 주차가 없어 건너뛰었습니다. 신규 주차의 전체 수집·검증·published 전환과
+최초 예약 실행 성공은 아직 검증 대상입니다.
 
 ## 6. DB 주요 테이블과 관계
 
@@ -250,8 +253,9 @@ Production origin은 [https://apartment-10.vercel.app/](https://apartment-10.ver
 - `SUPABASE_CA_CERT_B64` 또는 worker에서 사용할 CA 설정
 
 관리 migration에는 `DATABASE_ADMIN_URL`을 사용하되 운영 웹 런타임에 넣지 않습니다.
-`.env.example`에는 변수명과 빈 값만 둡니다. GitHub Actions Secrets 등록과 예약 실행은
-운영 승인 후 수행합니다.
+`.env.example`에는 변수명과 빈 값만 둡니다. GitHub Actions Secrets·Repository Variable 등록과
+예약 실행 설정은 완료되었으며, 신규 주차 수집·published 전환과 최초 예약 실행 성공은 아직 검증되지
+않았습니다.
 
 ## 9. 캐시·성능·비용 경계
 
@@ -271,7 +275,7 @@ Production origin은 [https://apartment-10.vercel.app/](https://apartment-10.ver
 오류·보안 응답 구조입니다. 다음은 운영 환경에서 별도 확인해야 합니다.
 
 - 실제 Supabase schema·권한·published 데이터와 migration 적용 이력
-- 실제 GenRank API quota와 첫 자동 갱신 성공
-- GitHub Actions Secrets·기본 브랜치 schedule 활성화
+- 실제 GenRank API quota와 신규 주차 전체 수집·published 전환 성공
+- GitHub Actions 최초 예약 실행 성공 및 `sync_runs` 기록
 - 실제 Vercel HTTPS/HSTS, CSP 브라우저 호환성, canonical·sitemap 공개 응답
 - iOS Safari·Android Chrome 실기기와 PC 확대율별 시각 검증
