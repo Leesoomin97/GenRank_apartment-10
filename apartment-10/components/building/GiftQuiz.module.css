@@ -205,8 +205,9 @@
   .resultActions .textButton { min-width: 0; min-height: 30px; padding: 5px 6px; font-size: clamp(.5rem, 1.7vh, .68rem); }
 }
 
-@media (max-width: 1100px) and (min-height: 320px) and (max-height: 700px) and (orientation: landscape) and (pointer: coarse) {
-  .resultView { row-gap: 6px; }
+@media (max-width: 1100px) and (max-height: 700px) and (orientation: landscape) and (pointer: coarse) {
+  .resultView { grid-template-rows: auto auto auto; row-gap: 6px; overflow-y: auto; scrollbar-width: thin; }
+  .resultGrid { align-content: start; overflow: visible; }
   .resultActions { flex-wrap: nowrap; }
   .resultActions .textButton { width: auto; max-width: 244px; flex: 1 1 0; }
 }
