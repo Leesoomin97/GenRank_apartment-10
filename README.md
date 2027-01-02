@@ -104,8 +104,8 @@ flowchart LR
   V --> P[(PostgreSQL<br/>published 추천 데이터)]
   P --> N[Next.js]
   N --> U[사용자 화면]
-  U --> A[/api/votes]
-  A --> E[(item_votes<br/>item_entity_votes)]
+  U --> A["/api/votes"]
+  A --> E[("item_votes<br/>item_entity_votes")]
   U --> L[(LocalStorage<br/>보관함·탐방 기록)]
 ```
 
@@ -121,12 +121,17 @@ flowchart LR
 - **서비스 데모**: [APARTMENT-10](https://apartment-10.vercel.app/)
 - **시연 영상**: 제작 후 링크를 추가할 예정입니다.
 
-## 배포 상태
+## 배포 및 운영
 
-현재 Production 서비스는 `d5199d0` 기준으로 Vercel에 배포되어 있습니다.
-익명 누적 평가, 추천·비추천 변경 및 취소, 아이템별 독립 URL, 자유검색과 PC·모바일
-반응형 UI를 실제 서비스에서 사용할 수 있습니다. GenRank 자동 갱신 코드는 준비되어
-있지만, GitHub Actions Secrets와 `GENRANK_SYNC_ENABLED=true` 설정 및 main 브랜치 최초 수동 실행은 완료되었습니다. 해당 실행은 `sync_skipped: no new completed week`로 종료되어 신규 주차 전체 수집과 published 전환은 아직 검증되지 않았습니다. 매일 오전 9시 KST 예약 실행은 활성화되어 있으나 최초 예약 실행의 성공 여부는 아직 확인 전입니다.
+APARTMENT-10은 Vercel과 Supabase를 기반으로 정식 배포되었으며, 별도의 회원가입 없이 PC와 모바일에서 이용할 수 있습니다.
+
+- 서비스 배포: Vercel
+- 데이터베이스: Supabase PostgreSQL
+- 데이터 자동 갱신: GitHub Actions, 매일 오전 9시(KST)
+- 운영 안정성: 신규 추천 데이터 검증 실패 시 기존 데이터 유지
+- 사용자 평가: 추천 순위 및 측정 주차 변경에도 기존 누적 평가 보존
+
+GitHub Actions를 통해 GenRank의 최신 측정 주차를 매일 확인하고, 신규 데이터가 발견되면 전체 추천 데이터를 수집·검증한 후 공개합니다. 신규 데이터가 없거나 갱신에 실패하면 기존 추천 데이터를 유지합니다.
 
 ## 관련 문서
 
