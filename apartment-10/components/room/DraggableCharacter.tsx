@@ -18,31 +18,12 @@ type Props = {
 };
 
 type ActiveDrag = { pointerId: number; offsetX: number; offsetY: number };
-type TouchTap = { time: number; x: number; y: number };
-
 export function DraggableCharacter({ floor, name, src, placement, sceneRef, onStorageError, showBubble = false, onDoubleClick }: Props) {
   const [position, setPosition] = useState<NormalizedPosition>(placement.initial);
   const [dragging, setDragging] = useState(false);
   const positionRef = useRef(position);
   const dragRef = useRef<ActiveDrag | null>(null);
   const draggedRef = useRef(false);
-  const lastTouchTapRef = useRef<TouchTap | null>(null);
-
-  function handleTouchTap(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== "touch" || draggedRef.current) return;
-    const now = Date.now();
-    const previous = lastTouchTapRef.current;
-    const isDoubleTap = previous && now - previous.time <= 360 && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) <= 28;
-    if (isDoubleTap) {
-      lastTouchTapRef.current = null;
-      event.preventDefault();
-      event.stopPropagation();
-      onDoubleClick?.();
-    } else {
-      lastTouchTapRef.current = { time: now, x: event.clientX, y: event.clientY };
-    }
-  }
-
   useEffect(() => {
     const timer = window.setTimeout(() => {
       const restored = readCharacterPosition(floor, placement);
@@ -131,7 +112,14 @@ export function DraggableCharacter({ floor, name, src, placement, sceneRef, onSt
         aria-label={`${name} 전신 캐릭터 이동 (드래그 또는 방향키)`}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={(event) => { finishDrag(event.pointerId); handleTouchTap(event); }}
+        onPointerUp={(event) => {
+          const wasDragged = draggedRef.current;
+          finishDrag(event.pointerId);
+          if (event.pointerType === "touch" && !wasDragged) {
+            event.preventDefault();
+            onDoubleClick?.();
+          }
+        }}
         onPointerCancel={(event) => finishDrag(event.pointerId)}
         onLostPointerCapture={(event) => finishDrag(event.pointerId)}
         onKeyDown={handleKeyDown}
@@ -149,7 +137,6 @@ export function DraggableCharacter({ floor, name, src, placement, sceneRef, onSt
               onDoubleClick?.();
               return;
             }
-            handleTouchTap(event);
           }}
           onClick={(event) => event.stopPropagation()}
           onDoubleClick={(event) => { event.stopPropagation(); onDoubleClick?.(); }}
