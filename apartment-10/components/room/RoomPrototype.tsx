@@ -69,7 +69,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
   const clearPendingRef = useRef(false);
   const evidenceReturnRef = useRef(false);
   const voteRequestVersionRef = useRef(0);
-  const voteGetInFlightRef = useRef<number | null>(null);
+  const voteMutationVersionRef = useRef(0);
 
   const handleCloseHud = useCallback(() => {
     voteRequestVersionRef.current += 1;
@@ -294,12 +294,12 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
 
   useEffect(() => {
     const requestVersion = ++voteRequestVersionRef.current;
+    const mutationVersion = voteMutationVersionRef.current;
     if (!selectedFixture) return;
     const controller = new AbortController();
     const loadingTimer = window.setTimeout(() => setVoteLoadState("loading"), 0);
     const entityIds = selectedFixture.recommendations.map((recommendation) => recommendation.id.split(":").slice(2).join(":"));
     const params = new URLSearchParams({ floor: String(room.floor), itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, weekStart: selectedFixture.measuredAt, entityIds: entityIds.join(",") });
-    voteGetInFlightRef.current = requestVersion;
     fetch(`/api/votes?${params}`, { signal: controller.signal })
       .then(async (result) => {
         const body = await result.json() as { summaries?: Record<string, VoteSummary>; error?: string };
@@ -309,7 +309,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
           const entityId = recommendation.id.split(":").slice(2).join(":");
           next[recommendation.id] = body.summaries?.[entityId] ?? { up: 0, down: 0, viewerVote: null };
         }
-        if (requestVersion !== voteRequestVersionRef.current) return;
+        if (requestVersion !== voteRequestVersionRef.current || mutationVersion !== voteMutationVersionRef.current) return;
         setVotes(next);
         setVoteLoadState("success");
         setVoteStatus("");
@@ -319,14 +319,10 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
           setVoteLoadState("error");
           setVoteStatus(error instanceof Error ? error.message : "투표 정보를 불러오지 못했습니다.");
         }
-      })
-      .finally(() => {
-        if (voteGetInFlightRef.current === requestVersion) voteGetInFlightRef.current = null;
       });
     return () => {
       window.clearTimeout(loadingTimer);
       controller.abort();
-      if (voteGetInFlightRef.current === requestVersion) voteGetInFlightRef.current = null;
       voteRequestVersionRef.current += 1;
     };
   }, [room.floor, selectedFixture, voteRefreshKey]);
@@ -336,6 +332,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
     const buttonVoteType = voteType ?? votes[recommendation.id]?.viewerVote;
     if (!buttonVoteType) return;
     const requestVersion = voteRequestVersionRef.current;
+    const mutationVersion = ++voteMutationVersionRef.current;
     setVoteBusy(true);
     setPendingVote({ recommendationId: recommendation.id, buttonVoteType });
     try {
@@ -343,15 +340,21 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
       const result = await fetch("/api/votes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ floor: room.floor, itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityId, weekStart: selectedFixture.measuredAt, voteType }) });
       const body = await result.json() as { summary?: VoteSummary; error?: string };
       if (!result.ok || !body.summary) throw new Error(body.error ?? "투표를 저장하지 못했습니다.");
-      if (requestVersion !== voteRequestVersionRef.current) return;
+      if (requestVersion !== voteRequestVersionRef.current || mutationVersion !== voteMutationVersionRef.current) return;
       setVotes((current) => ({ ...current, [recommendation.id]: body.summary! }));
-      if (voteLoadState !== "success" && voteGetInFlightRef.current === null) {
+      if (voteLoadState !== "success") {
         setVoteLoadState("loading");
         setVoteRefreshKey((current) => current + 1);
       }
       setVoteStatus("");
     } catch (error) {
-      if (requestVersion === voteRequestVersionRef.current) setVoteStatus(error instanceof Error ? error.message : "투표를 저장하지 못했습니다.");
+      if (requestVersion === voteRequestVersionRef.current) {
+        setVoteStatus(error instanceof Error ? error.message : "투표를 저장하지 못했습니다.");
+        if (voteLoadState !== "success") {
+          setVoteLoadState("loading");
+          setVoteRefreshKey((current) => current + 1);
+        }
+      }
     } finally {
       if (requestVersion === voteRequestVersionRef.current) {
         setVoteBusy(false);
