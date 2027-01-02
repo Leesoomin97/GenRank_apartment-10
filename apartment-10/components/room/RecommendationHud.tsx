@@ -23,6 +23,7 @@ type RecommendationHudProps = {
   onToggleSave: (recommendation: RecommendationFixture["recommendations"][number]) => void;
   votes: Record<string, VoteSummary>;
   voteLoadState: VoteComparisonLoadState;
+  pendingVote: { recommendationId: string; buttonVoteType: VoteType } | null;
   onVote: (recommendation: RecommendationFixture["recommendations"][number], voteType: VoteType | null) => void;
   voteBusy: boolean;
   voteStatus?: string;
@@ -42,6 +43,7 @@ export function RecommendationHud({
   onToggleSave,
   votes,
   voteLoadState,
+  pendingVote,
   onVote,
   voteBusy,
   voteStatus,
@@ -76,7 +78,7 @@ export function RecommendationHud({
                         <span>최근 4주 {recommendation.fourWeekMentionCount}회 언급</span>
                       </div>
                       <button className={styles.saveButton} type="button" onClick={() => onToggleSave(recommendation)} aria-pressed={isSaved} aria-label={`${recommendation.name} ${isSaved ? "저장 해제" : "저장"}`}><span aria-hidden="true">▣</span><span className={styles.saveLabel}>{isSaved ? "저장됨" : "저장"}</span></button>
-                      <VoteControls summary={votes[recommendation.id] ?? { up: 0, down: 0, viewerVote: null }} disabled={voteBusy} onVote={(voteType) => onVote(recommendation, voteType)} />
+                      <VoteControls summary={votes[recommendation.id] ?? { up: 0, down: 0, viewerVote: null }} pendingVoteType={pendingVote?.recommendationId === recommendation.id ? pendingVote.buttonVoteType : null} disabled={voteBusy} onVote={(voteType) => onVote(recommendation, voteType)} />
                     </article>
                   );
                 })}

@@ -33,6 +33,11 @@ type RoomPrototypeProps = {
   initialItemId?: string;
 };
 
+type PendingVote = {
+  recommendationId: string;
+  buttonVoteType: VoteType;
+};
+
 export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, initialItemId }: RoomPrototypeProps) {
   const router = useRouter();
   const ROOM_ITEM_IDS = useMemo(() => room.items.map((item) => item.id), [room.items]);
@@ -49,6 +54,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
   const [voteLoadState, setVoteLoadState] = useState<VoteComparisonLoadState>("idle");
   const [voteStatus, setVoteStatus] = useState("");
   const [voteBusy, setVoteBusy] = useState(false);
+  const [pendingVote, setPendingVote] = useState<PendingVote | null>(null);
   const [storageMessage, setStorageMessage] = useState("");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const roomSceneRef = useRef<HTMLDivElement>(null);
@@ -66,6 +72,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
   const handleCloseHud = useCallback(() => {
     voteRequestVersionRef.current += 1;
     setVoteBusy(false);
+    setPendingVote(null);
     setVoteLoadState("idle");
     setSelectedItem(null);
     setEvidenceOpen(false);
@@ -162,6 +169,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
   const handleSelectItem = useCallback((item: RoomItem, historyMode: "push" | "replace" | "none" = "push") => {
     voteRequestVersionRef.current += 1;
     setVoteBusy(false);
+    setPendingVote(null);
     if (!explorationLoadedRef.current) {
       explorationRef.current = readFloorExploration(room.floor, ROOM_ITEM_IDS);
       explorationLoadedRef.current = true;
@@ -318,8 +326,11 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
 
   const handleVote = useCallback(async (recommendation: Recommendation, voteType: VoteType | null) => {
     if (!selectedFixture || voteBusy) return;
+    const buttonVoteType = voteType ?? votes[recommendation.id]?.viewerVote;
+    if (!buttonVoteType) return;
     const requestVersion = ++voteRequestVersionRef.current;
     setVoteBusy(true);
+    setPendingVote({ recommendationId: recommendation.id, buttonVoteType });
     try {
       const entityId = recommendation.id.split(":").slice(2).join(":");
       const result = await fetch("/api/votes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ floor: room.floor, itemId: selectedFixture.itemId, questionSlug: selectedFixture.questionSlug, entityId, weekStart: selectedFixture.measuredAt, voteType }) });
@@ -331,9 +342,12 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
     } catch (error) {
       if (requestVersion === voteRequestVersionRef.current) setVoteStatus(error instanceof Error ? error.message : "투표를 저장하지 못했습니다.");
     } finally {
-      if (requestVersion === voteRequestVersionRef.current) setVoteBusy(false);
+      if (requestVersion === voteRequestVersionRef.current) {
+        setVoteBusy(false);
+        setPendingVote(null);
+      }
     }
-  }, [room.floor, selectedFixture, voteBusy]);
+  }, [room.floor, selectedFixture, voteBusy, votes]);
 
   useEffect(() => {
     if (!questionOpen) return;
@@ -433,6 +447,7 @@ export function RoomPrototype({ room, recommendations, cumulativeVotesEnabled, i
           onToggleSave={handleToggleSave}
           votes={votes}
           voteLoadState={voteLoadState}
+          pendingVote={pendingVote}
           onVote={handleVote}
           voteBusy={voteBusy}
           voteStatus={voteStatus}
