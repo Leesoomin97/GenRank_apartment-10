@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
 import type pg from "pg";
 import { room06 } from "@/data/rooms";
+import { getSupabaseCaCertificate } from "@/lib/server/supabaseTls";
 import type { RecommendationFixture, RoomConfig } from "@/lib/shared/types";
 
 const nodeRequire = createRequire(`${process.cwd()}/package.json`);
@@ -30,9 +30,8 @@ function createClientOptions(connectionString: string) {
     lock_timeout: 5000,
     ssl: { rejectUnauthorized: true },
   };
-  if (process.env.SUPABASE_CA_CERT_PATH) {
-    options.ssl.ca = readFileSync(process.env.SUPABASE_CA_CERT_PATH, "utf8");
-  }
+  const ca = getSupabaseCaCertificate();
+  if (ca) options.ssl.ca = ca;
   return options;
 }
 

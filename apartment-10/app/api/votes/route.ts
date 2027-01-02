@@ -1,9 +1,9 @@
 import { createRequire } from "node:module";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { NextResponse } from "next/server";
 import type pg from "pg";
 import { getRoomConfig } from "@/data/rooms";
+import { getSupabaseCaCertificate } from "@/lib/server/supabaseTls";
 import type { VoteSummary, VoteType } from "@/lib/shared/types";
 
 const nodeRequire = createRequire(`${process.cwd()}/package.json`);
@@ -81,7 +81,8 @@ function dbOptions(connectionString: string) {
     lock_timeout: 5000,
     ssl: { rejectUnauthorized: true },
   };
-  if (process.env.SUPABASE_CA_CERT_PATH) options.ssl.ca = readFileSync(process.env.SUPABASE_CA_CERT_PATH, "utf8");
+  const ca = getSupabaseCaCertificate();
+  if (ca) options.ssl.ca = ca;
   return options;
 }
 
