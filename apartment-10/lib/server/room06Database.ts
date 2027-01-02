@@ -1,11 +1,9 @@
-import { createRequire } from "node:module";
-import type pg from "pg";
+import pg from "pg";
 import { room06 } from "@/data/rooms";
 import { getSupabaseCaCertificate } from "@/lib/server/supabaseTls";
 import type { RecommendationFixture, RoomConfig } from "@/lib/shared/types";
 
-const nodeRequire = createRequire(`${process.cwd()}/package.json`);
-const { Client } = nodeRequire("p" + "g") as { Client: typeof pg.Client };
+const { Client } = pg;
 
 function createClientOptions(connectionString: string) {
   const url = new URL(connectionString);

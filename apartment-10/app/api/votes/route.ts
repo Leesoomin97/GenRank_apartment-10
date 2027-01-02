@@ -1,13 +1,11 @@
-import { createRequire } from "node:module";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import pg from "pg";
 import { NextResponse } from "next/server";
-import type pg from "pg";
 import { getRoomConfig } from "@/data/rooms";
 import { getSupabaseCaCertificate } from "@/lib/server/supabaseTls";
 import type { VoteSummary, VoteType } from "@/lib/shared/types";
 
-const nodeRequire = createRequire(`${process.cwd()}/package.json`);
-const { Client } = nodeRequire("p" + "g") as { Client: typeof pg.Client };
+const { Client } = pg;
 type VoteClient = { query: <Row = Record<string, unknown>>(text: string, values?: unknown[]) => Promise<{ rows: Row[] }> };
 const COOKIE_NAME = "apartment_vote_id";
 const MAX_ENTITY_IDS = 3;
