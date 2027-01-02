@@ -140,6 +140,7 @@
 .characterSpeechBubbleRight { right: auto; left: 82%; }
 .characterSpeechBubbleRight::after { right: auto; left: -12px; transform: rotate(225deg); }
 .characterSpeechBubble:focus-visible { outline: 2px solid #f5c77e; outline-offset: 2px; }
+.mobileSearchHint { display: none; }
 .questionHud { height: clamp(260px, 28dvh, 280px); }
 .questionHud .hudBody { width: calc(100% - clamp(240px, 24vw, 400px)); padding-top: 12px; }
 .questionHud .dialoguePortrait { max-height: none; }
@@ -258,6 +259,8 @@
   .characterSpeechBubbleRight::after { right: auto; left: -12px; transform: rotate(225deg); }
   .characterSpeechBubbleLeft { right: 82%; left: auto; }
   .characterSpeechBubbleLeft::after { right: -12px; left: auto; transform: rotate(45deg); }
+  .desktopSearchHint { display: none; }
+  .mobileSearchHint { display: block; }
   .questionHud { height: min(280px, 42dvh); }
   .questionHud .hudBody { width: 100%; }
   .questionForm { width: 100%; }
