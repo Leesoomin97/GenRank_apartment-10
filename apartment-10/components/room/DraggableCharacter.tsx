@@ -144,7 +144,7 @@ export function DraggableCharacter({ floor, name, src, placement, sceneRef, onSt
             if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onDoubleClick?.(); }
           }}
           aria-label="이선에게 추가 질문하기"
-        ><span className={styles.desktopSearchHint}>더 궁금한 게 있다면</span><span className={styles.desktopSearchHint}>나를 두 번 눌러줘!</span><span className={styles.mobileSearchHint}>더 궁금한 게 있다면</span><span className={styles.mobileSearchHint}>말풍선을 눌러줘!</span></button>
+        ><span className={styles.desktopSearchHint}>더 궁금한 게 있다면</span><span className={styles.desktopSearchHint}>말풍선을 눌러줘!</span><span className={styles.mobileSearchHint}>더 궁금한 게 있다면</span><span className={styles.mobileSearchHint}>말풍선을 눌러줘!</span></button>
       )}
     </div>
   );
