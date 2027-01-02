@@ -5,8 +5,8 @@
 GenRank 기반 브랜드 추천과 다른 방문자의 평가를 함께 확인할 수 있습니다.
 
 > 이 문서는 현재 저장소의 코드와 migration을 기준으로 작성되었습니다. 로컬 fallback,
-> 운영 DB, GitHub Actions 예약 실행처럼 실행 조건이 다른 항목은 구분해서 설명합니다.
-> 실제 배포 완료나 운영 데이터 검증이 확인되지 않은 항목은 완료된 것으로 표현하지 않습니다.
+> Production 배포, 운영 DB, GitHub Actions 예약 실행처럼 실행 조건이 다른 항목은 구분해서
+> 설명합니다. 확인되지 않은 운영 동작은 완료된 것으로 표현하지 않습니다.
 
 ## 서비스 소개
 
@@ -52,8 +52,9 @@ APARTMENT-10은 브루클린의 10층 아파트를 탐색하는 게임형 선물
   GitHub Actions workflow. 예약 실행은 기본 브랜치에서만 작동하며, Secrets 등록과 활성화는
   운영 승인 후 진행해야 합니다.
 - **Client storage**: 추천 보관함과 탐방 상태는 브라우저 LocalStorage에 저장
-- **Deployment target**: Vercel + Supabase를 전제로 하되, 이 저장소 문서만으로 실제 배포 완료를
-  의미하지 않습니다.
+- **Deployment**: Vercel Production에 [https://apartment-10.vercel.app/](https://apartment-10.vercel.app/)
+  로 배포되어 있으며, 현재 기능 기준 커밋은 `d5199d0`입니다. Supabase 운영 DB와
+  GitHub Actions 예약 실행은 별도 운영 설정으로 관리합니다.
 
 ```mermaid
 flowchart LR
@@ -250,8 +251,9 @@ route에서 `notFound()` 처리합니다. 아이템 route의 metadata에는 아�
 
 ## 배포 및 운영 상태
 
-현재 저장소는 Vercel + Supabase 배포를 전제로 구성되어 있지만, 이 문서 작성만으로 실제
-배포·도메인·Secrets·예약 실행이 완료되었다고 보지 않습니다.
+현재 서비스는 [https://apartment-10.vercel.app/](https://apartment-10.vercel.app/)에서
+Vercel Production으로 제공되며, `d5199d0` 기준의 기능과 문서 상태를 반영합니다.
+Production 배포 완료와 GitHub Actions 자동 갱신 활성화는 별개의 상태입니다.
 
 운영 전환 시 최소한 다음 순서를 지킵니다.
 
@@ -262,7 +264,12 @@ route에서 `notFound()` 처리합니다. 아이템 route의 metadata에는 아�
 5. GitHub Actions Secrets 등록 및 기본 브랜치 workflow 수동 실행
 6. 첫 자동 갱신에서 `sync_runs`의 성공·실패·published 상태 확인
 
-운영 도메인은 `APARTMENT_SITE_URL`에 입력하며 이 저장소에는 임의의 실제 도메인을 기록하지 않습니다.
+자동 갱신 스크립트와 workflow는 구현되어 있지만, 예약 실행 활성화와 첫 운영 성공 실행은
+아직 별도 확인 대상입니다.
+
+배포 환경별 origin은 `APARTMENT_SITE_URL`에 입력합니다. 현재 확인된 Production 주소는
+[https://apartment-10.vercel.app/](https://apartment-10.vercel.app/)이며, 다른 환경의 주소는
+해당 환경 설정으로 관리합니다.
 
 ## 향후 개선 방향
 

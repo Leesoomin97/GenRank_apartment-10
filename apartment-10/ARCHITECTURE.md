@@ -3,8 +3,8 @@
 문서 기준일: 2027-01-02
 
 이 문서는 [README.md](./README.md)의 요약을 보완해 현재 코드·migration·동기화 workflow의
-책임과 데이터 경계를 설명합니다. 실제 운영 환경에서 아직 확인하지 않은 배포 상태나 DB 값은
-구현 완료로 간주하지 않습니다.
+책임과 데이터 경계를 설명합니다. Production은 `d5199d0` 기준으로 배포되어 있지만, 실제
+운영 DB 값과 GitHub Actions 예약 실행 상태는 별도로 확인해야 합니다.
 
 ## 1. 전체 구조
 
@@ -178,8 +178,8 @@ flowchart TD
 
 GitHub Actions는 [`genrank-sync.yml`](../.github/workflows/genrank-sync.yml)에서 매일
 `0 0 * * *`(UTC 00:00, KST 09:00) 실행되고 수동 실행도 지원합니다. GitHub 예약 실행은
-기본 브랜치 workflow에만 적용됩니다. 현재 workflow 파일 존재, Secrets 등록, 기본 브랜치 활성화,
-실제 첫 성공 실행은 서로 다른 검증 단계입니다.
+기본 브랜치 workflow에만 적용됩니다. 자동 갱신 스크립트와 workflow는 구현되어 있지만,
+현재 Production 배포 완료와 Secrets 등록·예약 활성화·실제 첫 성공 실행은 서로 다른 검증 단계입니다.
 
 ## 6. DB 주요 테이블과 관계
 
@@ -229,7 +229,8 @@ erDiagram
 ## 8. 배포 구성과 운영 환경변수
 
 배포 대상은 Next.js 앱을 Vercel에 연결하고 PostgreSQL을 Supabase에 두는 구성입니다.
-실제 배포 origin은 임의로 저장하지 않고 `APARTMENT_SITE_URL`로 주입합니다. 웹 런타임과
+Production origin은 [https://apartment-10.vercel.app/](https://apartment-10.vercel.app/)이며,
+환경별 canonical·sitemap·robots origin은 `APARTMENT_SITE_URL`로 주입합니다. 웹 런타임과
 동기화 worker는 서로 다른 DB URL을 사용해야 합니다.
 
 ### 웹 런타임
